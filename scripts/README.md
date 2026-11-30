@@ -5,14 +5,13 @@ small utility scripts used by this dotfiles setup.
 ## files
 
 - `obsidian-sync.sh` → auto-commit/pull/push for `~/Documents/obsidian-vault` on login/logout.
-- `nvidia-chat.sh` → one-shot call to a hosted NVIDIA NIM model; prompt on stdin, needs `NVIDIA_API_KEY`.
-- `copilot-chat.sh` → one-shot call to the logged-in GitHub Copilot CLI; prompt on stdin, model defaults to `auto`.
+- `ask-model.sh` → one-shot, read-only call to any model in the agent lineup (Claude Code, Codex, or opencode, picked by model id); prompt on stdin.
 
 ## usage
 
 ```bash
 ~/.dotfiles/scripts/obsidian-sync.sh login
 ~/.dotfiles/scripts/obsidian-sync.sh logout
-echo "review this diff" | ~/.dotfiles/scripts/nvidia-chat.sh nvidia/nemotron-3-ultra-550b-a55b
-echo "review this diff" | ~/.dotfiles/scripts/copilot-chat.sh auto
+echo "review this diff" | ~/.dotfiles/scripts/ask-model.sh gpt-6.2-sol
+echo "review this diff" | ~/.dotfiles/scripts/ask-model.sh opencode-go/kimi-k3.1-pro
 ```
