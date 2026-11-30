@@ -62,9 +62,10 @@ pi
 
 ### Defaults
 
-- **Provider**: `opencode-go`
-- **Model**: `deepseek-v4-flash`
-- **Thinking**: `high`
+- **Provider**: `anthropic` (run `/login` in pi once)
+- **Model**: `claude-opus-5-5`
+- **Thinking**: `minimal`
+- **Subagents**: scout on `oc-sdk-go/deepseek-v4.1-flash`, researcher on `oc-sdk-go/kimi-k3.1-pro`, worker on `anthropic/claude-opus-5-5`. `oc-sdk-go` comes from `pi-opencode-bridge`; pi's built-in `opencode-go` catalog lags behind
 
 ## What stays local
 

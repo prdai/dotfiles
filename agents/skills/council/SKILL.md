@@ -23,8 +23,8 @@ Do not convene for routine edits, formatting, single-file fixes, factual
 lookups, brainstorming without stakes, or anything cheap to reverse.
 
 The agent proposes, the user confirms. State which criterion matched and the cost
-(four voices, two rounds, eight model calls: four on the NVIDIA free tier and
-four Copilot calls), then wait for an explicit yes. Manual triggers: "council",
+(four voices, two rounds, eight model calls across the Claude subscription,
+ChatGPT Pro, and OpenCode Go), then wait for an explicit yes. Manual triggers: "council",
 "council this", "run the council", "critical check", "pressure-test this".
 
 ## Before a review round
@@ -36,27 +36,20 @@ implementation and explore new ideas, skip fixes to code being replaced.
 
 ## Voices
 
-Two voices run on the NVIDIA hosted NIM API through
-`~/.dotfiles/scripts/nvidia-chat.sh`, which reads `NVIDIA_API_KEY` from
-`~/.dotfiles/.env`. Two voices run on the GitHub Copilot CLI through
-`~/.dotfiles/scripts/copilot-chat.sh`, using the logged-in Copilot account.
+Every voice runs through `~/.dotfiles/scripts/ask-model.sh`, which routes by
+model id to Claude Code, Codex, or opencode, each in read-only mode.
 
-| Voice | Provider | Model | Notes |
+| Voice | Account | Model | Notes |
 |---|---|---|---|
-| 1 | NVIDIA NIM | `nvidia/nemotron-3-ultra-550b-a55b` | 550B MoE, ~2s, strongest fast model |
-| 2 | NVIDIA NIM | `moonshotai/kimi-k3.1-pro` | frontier reasoning, ~2min, slowest |
-| 3 | GitHub Copilot | `auto` | Copilot Fusion picks the model; uses AI credits |
-| 4 | GitHub Copilot | `auto` | same Fusion router as voice 3 |
+| 1 | Claude subscription | `claude-opus-5-5` | fresh headless session, no chair context |
+| 2 | ChatGPT Pro | `gpt-6.2-sol` | through Codex, read-only sandbox |
+| 3 | OpenCode Go | `opencode-go/kimi-k3.1-pro` | slowest; minutes are normal |
+| 4 | OpenCode Go | `opencode-go/deepseek-v4.1-flash` | cheapest and fastest voice |
 
-The NVIDIA pair spans two unrelated families, which is the point. The two
-Copilot seats share one Auto router, so they are two samples of the same lineage,
-not two independent families. On the Copilot Student plan `auto` is the only
-usable model: every specific id in `/model` is gated. Do not claim four distinct
-families.
-
-NVIDIA model ids are the upstream ids. Availability is per key: some catalog
-models return `404 Function ... not found for account`. If a voice fails that
-way, report it and continue with the voices that answered.
+The four voices are four unrelated families: Claude, GPT, Kimi, and DeepSeek. The
+Claude voice is a separate session, so it shares no context with the chair, but
+it does share the chair's training. Keep that in mind when it sides with the
+chair.
 
 A project overrides the lineup in its `AGENTS.md` with:
 
@@ -64,15 +57,15 @@ A project overrides the lineup in its `AGENTS.md` with:
 Council: model, model, model, model
 ```
 
-Prefix a member with `copilot/` to run it through Copilot; anything else runs on
-NVIDIA NIM. For example:
+Members are `ask-model.sh` model ids, for example:
 
 ```
-Council: nvidia/nemotron-3-ultra-550b-a55b, moonshotai/kimi-k3.1-pro, copilot/auto, copilot/auto
+Council: claude-opus-5-5, gpt-6.2-astra, opencode-go/kimi-k3.1-pro, opencode-go/deepseek-v4.1-flash
 ```
 
 Use the override when it is in context. If the user names council members, use
-those. The chair is the agent reading this skill. Never delegate the chair. If a
+those. Members must come from the lineup in `AGENTS.md` → "Models and Routing".
+The chair is the agent reading this skill. Never delegate the chair. If a
 named member is unavailable, report it instead of substituting.
 
 ## Build the blind input
@@ -112,20 +105,21 @@ Run all four in parallel, one background job each:
 ```bash
 mkdir -p /tmp/council
 brief=/tmp/council/brief.md
-~/.dotfiles/scripts/nvidia-chat.sh nvidia/nemotron-3-ultra-550b-a55b < "$brief" > /tmp/council/voice-1.md 2>&1 &
-~/.dotfiles/scripts/nvidia-chat.sh moonshotai/kimi-k3.1-pro < "$brief" > /tmp/council/voice-2.md 2>&1 &
-~/.dotfiles/scripts/copilot-chat.sh auto < "$brief" > /tmp/council/voice-3.md 2>&1 &
-~/.dotfiles/scripts/copilot-chat.sh auto < "$brief" > /tmp/council/voice-4.md 2>&1 &
+ask=~/.dotfiles/scripts/ask-model.sh
+"$ask" claude-opus-5-5 < "$brief" > /tmp/council/voice-1.md 2> /tmp/council/voice-1.err &
+"$ask" gpt-6.2-sol < "$brief" > /tmp/council/voice-2.md 2> /tmp/council/voice-2.err &
+"$ask" opencode-go/kimi-k3.1-pro < "$brief" > /tmp/council/voice-3.md 2> /tmp/council/voice-3.err &
+"$ask" opencode-go/deepseek-v4.1-flash < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
 wait
 ```
 
-Neither script caps tokens and both run to their own stop. Kimi is the slowest
-by far; several minutes is normal, not a hang. If a call exits non-zero, its
-error sits in that voice file: report it and continue with the others. Do not
+No voice caps tokens; each runs to its own stop. Kimi is the slowest by far;
+several minutes is normal, not a hang. If a call exits non-zero, its error sits
+in that voice's `.err` file: report it and continue with the others. Do not
 retry more than once.
 
 Keep the four outputs separate and labelled by voice. If one provider cannot run
-at all (`NVIDIA_API_KEY` unset, Copilot not logged in, network down), report that
+at all (Claude, Codex, or opencode not logged in, network down), report that
 gap; do not invent answers for the missing voices.
 
 ## Round 2: anonymized peer review
@@ -200,10 +194,10 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Nemotron 3 Ultra | 7/10 | 9/10 |
+| Claude Opus 5.5 | 7/10 | 9/10 |
+| GPT 6.2 Sol | 7/10 | 9/10 |
 | Kimi K3.1 Pro | 7/10 | 9/10 |
-| Copilot Auto A | 7/10 | 9/10 |
-| Copilot Auto B | 8/10 | 9/10 |
+| DeepSeek v4.1 Flash | 8/10 | 9/10 |
 ```
 
 Use the real delegate names. If a delegate gives no score, write `no score`; do
@@ -224,11 +218,9 @@ Retry a failed voice at most once.
 ## Cost
 
 Eight model calls across a two-round pass: four independent answers, then four
-reviews. The two NVIDIA voices run free on the NIM tier and share its roughly
-40 requests/minute budget. The two Copilot voices draw on the 200-credit monthly
-allowance of the Copilot Student plan, so a full pass costs about 4 credits;
-roughly 50 passes per month, and NVIDIA keeps working after Copilot credits run
-out. Do not run the council twice for the same decision without new evidence. If
-a model is unavailable, report the gap instead of reaching for a paid provider.
+reviews. Opus draws on the Claude subscription and GPT Sol on ChatGPT Pro. Kimi
+and DeepSeek bill OpenCode Go per token; Kimi costs the most of the two. Do not run the council twice for the same decision without new evidence. If
+a model is unavailable, report the gap instead of reaching for a model outside
+the lineup.
 
 Origin: adapted from Karpathy's LLM Council by way of aiwithremy/claude-skills-llm-council and gcpdev/llm-council-skill, merged with t3dotgg/tstack council.

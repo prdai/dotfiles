@@ -1,7 +1,7 @@
 {
   "autoMode": {
     "enabled": true,
-    "classifierModel": "opencode-go/deepseek-v4-flash",
+    "classifierModel": "oc-sdk-go/deepseek-v4.1-flash",
     "classifierReasoningLevel": "low",
     "classifyReadOnlyTools": false,
     "allowInsideWorkingDirectory": true,

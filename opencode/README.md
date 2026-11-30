@@ -76,7 +76,7 @@ repo skills are not duplicated outside `agents/skills/`.
 |---|---|---|
 | `coding-style` | this repo | prdai's personal code style, required for all code / commit / PR work |
 | `goal` | this repo | goal-mode entry point for frontends that list skills but not plugin slash commands (T3 Code v0.0.42 lists only `/compact`) |
-| `council` | this repo (adapted from aiwithremy, gcpdev, t3dotgg/tstack) | three-model critical review with blind peer review, a verified chair verdict, and a round loop |
+| `council` | this repo (adapted from aiwithremy, gcpdev, t3dotgg/tstack) | four-model critical review (Opus, GPT Sol, Kimi, DeepSeek) with blind peer review, a verified chair verdict, and a round loop |
 | `leaving-pr-comments` | t3dotgg/tstack | attribution format for authorized agent comments |
 | `better-ui` | jakubkrehel/skills (MIT) | values-first UI polish: concentric radii, optical alignment, surfaces, icons, hit areas |
 | `emil-design-eng` | emilkowalski/skills (MIT) | Emil Kowalski's design-engineering philosophy and taste |

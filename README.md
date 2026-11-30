@@ -54,6 +54,12 @@ for s in ~/.agents/skills/*/; do
   ln -sfn "${s%/}" ~/.codex/skills/"$(basename "$s")"
 done
 
+# claude code: main agent; ~/.claude also holds state, so link files, not the dir
+mkdir -p ~/.claude
+ln -sf ~/.dotfiles/claude/settings.json ~/.claude/settings.json
+ln -sf ~/.dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
+ln -sfn ~/.dotfiles/claude/agents ~/.claude/agents
+
 # t3 code desktop config (app + launcher: see t3code/README.md)
 cp ~/.dotfiles/t3code/userdata/*.json ~/.t3/userdata/
 
@@ -66,8 +72,9 @@ source ~/.bashrc   # or: source ~/.zshrc
 | path | purpose |
 |------|---------|
 | `aerospace/` | aerospace tiling window manager config for macos |
-| `agents/` | shared agent rules (AGENTS.md) + vendored skills, referenced by opencode, pi, and T3 Code |
+| `agents/` | shared agent rules (AGENTS.md: model lineup, routing, review rounds) + vendored skills, referenced by Claude Code, opencode, pi, and T3 Code |
 | `bash/` | bash config, aliases, prompt, helper functions |
+| `claude/` | Claude Code config: Opus 5.5 main model, CLAUDE.md importing the shared rules, `reviewer` subagent |
 | `btop/` | btop system monitor config |
 | `fish/` | fish environment setup snippets |
 | `ghostty/` | primary terminal emulator config |
@@ -78,7 +85,7 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
 | `opencode/` | opencode agentic CLI/TUI config + codex desktop theme |
-| `scripts/` | utility scripts (currently obsidian vault sync) |
+| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls |
 | `swaync/` | sway notification center config/theme/icons |
 | `systemd/` | user services (currently obsidian sync service) |
 | `t3code/` | T3 Code desktop config + AppImage launcher templates |

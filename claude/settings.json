@@ -1,0 +1,7 @@
+{
+  "model": "claude-opus-5-5[1m]",
+  "effortLevel": "low",
+  "tui": "default",
+  "theme": "dark",
+  "agentPushNotifEnabled": true
+}

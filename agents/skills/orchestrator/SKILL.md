@@ -14,7 +14,7 @@ Never start implementing until you are **100% certain** of what needs to be done
 
 **Fill knowledge gaps with:**
 - **`ask_user_question`** — ambiguous requirements, preference between approaches, any detail that would materially change the implementation. One question per call. Never guess what the user wants.
-- **`subagent` scout** — how the codebase works, what patterns exist, which files are involved. Tools: `read`, `grep`, `find`, `ls`. Fast and cheap (Haiku).
+- **`subagent` scout** — how the codebase works, what patterns exist, which files are involved. Tools: `read`, `grep`, `find`, `ls`. Fast and cheap (DeepSeek v4.1 Flash).
 - **`subagent` researcher** — API docs, library behavior, migration guides, external knowledge. Tools: `web_search`, `web_fetch`.
 - **`subagent` worker** — isolated code changes. Tools: `read`, `write`, `edit`, `safe_bash`. Use when the change is well-specified and doesn't need back-and-forth.
 
@@ -42,7 +42,7 @@ Your context window is a finite, non-renewable resource. Every file you read dir
 
 ### Orchestrate Multi-Change Work
 
-The orchestrator owns the context and the plan; there is no ledger file. Its main job is talking to the user: ask the questions agents cannot ask, relay answers into briefs, and bring their questions back. Delegate when work splits into independent pieces, keep small or atomic edits inline, and stay in the loop with agents between steps: pass new context, answer questions, steer or re-brief as work changes. Check on their traces while they run, review every reply yourself before reporting, and spawn agents at or below the orchestrator's reasoning level, never above. Serialize changes that share a file, region, or resource. See `AGENTS.md` → "Orchestrate Multi-Change Work".
+The orchestrator owns the context and the plan; there is no ledger file. Its main job is talking to the user: ask the questions agents cannot ask, relay answers into briefs, and bring their questions back. Delegate when work splits into independent pieces, keep small or atomic edits inline, and stay in the loop with agents between steps: pass new context, answer questions, steer or re-brief as work changes. Check on their traces while they run, review every reply yourself before reporting, route each agent to a model by task type, and send non-Claude output through a Claude review round before trusting it. Serialize changes that share a file, region, or resource. See `AGENTS.md` → "Orchestrate Multi-Change Work", "Models and Routing", and "Review Rounds".
 
 ### When a Subagent Does Not Fit
 

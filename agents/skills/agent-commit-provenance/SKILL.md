@@ -18,7 +18,7 @@ One trailer per tool that actually contributed. Use the official identity, never
 | Cursor | `Co-authored-by: Cursor <cursoragent@cursor.com>` |
 | Everything else | `Co-authored-by: Codex <codex@openai.com>` |
 
-- OpenCode, pi, Gemini CLI, Copilot, and unknown harnesses have no official identity of their own. Attribute them to Codex.
+- OpenCode, pi, Gemini CLI, and unknown harnesses have no official identity of their own. Attribute them to Codex.
 - Drop variants such as `Claude Sonnet 5`, `Claude Opus 4.8 (1M context)`, and `OpenAI Codex`. Same tool, same line.
 - Never attribute a tool that did not touch the commit. Never add attribution prose such as "Generated with ..."; the `writing-style` skill bans it.
 

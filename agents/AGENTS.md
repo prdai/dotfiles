@@ -124,7 +124,35 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 - **Write self-contained briefs.** Exact scope, repository and paths, constraints, verification step, and report format. A child has none of your context.
 - **Reconcile at the end.** Account for every dispatched change: done, blocked, or dropped with a stated reason. Silently forgetting the last task is a failure.
 - **Review every reply yourself.** Read each child's output, cross-check it against the source, and only then report. Do not relay unreviewed work. A child that hits a real decision returns options instead of guessing.
-- **Match or lower the reasoning level.** Spawn agents on a model at or below the orchestrator's reasoning level, never above. Give the cheapest model that can do the task the job.
+- **Route by task type.** Pick the subagent model from "Models and Routing" below. Give the cheapest model that can do the task the job.
+
+## Models and Routing
+
+Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Use only these five models. Do not use or suggest anything else, including GitHub Copilot, NVIDIA NIM, or older Claude, GPT, and DeepSeek ids.
+
+| Model | Account | Job |
+|---|---|---|
+| `claude-opus-5-5` | Claude subscription | Main thread in every harness, Claude subagents, and the reviewer for all non-Claude output |
+| `gpt-6.2-sol` | ChatGPT Pro | Code: well-specified implementation, refactors, tests |
+| `gpt-6.2-astra` | ChatGPT Pro | Hard code: design-heavy changes, tricky debugging. About 4x Sol's API price, so use it only when Sol falls short |
+| `opencode-go/kimi-k3.1-pro` | OpenCode Go | Research: docs, library behavior, multi-source synthesis |
+| `opencode-go/deepseek-v4.1-flash` | OpenCode Go | Cheap lookups: scouting, grep-and-summarize, classification, titles |
+
+How to spawn a non-Claude subagent:
+
+- **In T3 Code**, use `delegate_task` with the `codex` provider for GPT or `opencode` for the OpenCode Go models. The child runs as a thread the user can watch.
+- **Elsewhere**, use the CLI. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"` or `opencode run -m opencode-go/<model> "<brief>"`, in the background.
+- Claude subagents use the harness's native tool on `claude-opus-5-5`.
+
+## Review Rounds
+
+Output from GPT, Kimi, or DeepSeek is untrusted until a Claude review passes it.
+
+- **Who reviews:** a Claude Opus subagent (the `reviewer` agent in Claude Code) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
+- **What it checks:** every factual claim against its source, every code change against the brief and the diff, and every check the producer says it ran, which the reviewer reruns itself. It reports findings with evidence and a pass or fail verdict.
+- **Loop:** on a fail, send the findings back to the producer, or fix them inline when they are small, then review again. Stop after three rounds and bring what is still open to the user with both sides.
+- **Main thread:** reads the reviewer's verdict, spot-checks at least one finding or claim against the source, and only then reports to the user. Say what was reviewed and what was not.
+- Claude-produced work still gets the main thread's own review under "Review every reply yourself". A separate review round is required only for non-Claude output.
 
 ## Speedrunner
 
