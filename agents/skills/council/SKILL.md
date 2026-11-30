@@ -44,9 +44,9 @@ model id to Claude Code, Codex, or opencode, each in read-only mode.
 | 1 | Claude subscription | `claude-opus-5-5` | fresh headless session, no chair context |
 | 2 | ChatGPT Pro | `gpt-6.2-sol` | through Codex, read-only sandbox |
 | 3 | OpenCode Go | `opencode-go/kimi-k3.1-pro` | slowest; minutes are normal |
-| 4 | OpenCode Go | `opencode-go/gemini-4-argon` | most expensive OpenCode Go model |
+| 4 | OpenCode Go | `opencode-go/deepseek-v4.1-flash` | cheapest and fastest voice |
 
-The four voices are four unrelated families: Claude, GPT, Kimi, and Gemini. The
+The four voices are four unrelated families: Claude, GPT, Kimi, and DeepSeek. The
 Claude voice is a separate session, so it shares no context with the chair, but
 it does share the chair's training. Keep that in mind when it sides with the
 chair.
@@ -109,7 +109,7 @@ ask=~/.dotfiles/scripts/ask-model.sh
 "$ask" claude-opus-5-5 < "$brief" > /tmp/council/voice-1.md 2> /tmp/council/voice-1.err &
 "$ask" gpt-6.2-sol < "$brief" > /tmp/council/voice-2.md 2> /tmp/council/voice-2.err &
 "$ask" opencode-go/kimi-k3.1-pro < "$brief" > /tmp/council/voice-3.md 2> /tmp/council/voice-3.err &
-"$ask" opencode-go/gemini-4-argon < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
+"$ask" opencode-go/deepseek-v4.1-flash < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
 wait
 ```
 
@@ -197,7 +197,7 @@ Rounds: 2
 | Claude Opus 5.5 | 7/10 | 9/10 |
 | GPT 6.2 Sol | 7/10 | 9/10 |
 | Kimi K3.1 Pro | 7/10 | 9/10 |
-| Gemini 4 Argon | 8/10 | 9/10 |
+| DeepSeek v4.1 Flash | 8/10 | 9/10 |
 ```
 
 Use the real delegate names. If a delegate gives no score, write `no score`; do
@@ -219,8 +219,7 @@ Retry a failed voice at most once.
 
 Eight model calls across a two-round pass: four independent answers, then four
 reviews. Opus draws on the Claude subscription and GPT Sol on ChatGPT Pro. Kimi
-and Argon bill OpenCode Go per token, and Argon is the most expensive model on
-it. Do not run the council twice for the same decision without new evidence. If
+and DeepSeek bill OpenCode Go per token; Kimi costs the most of the two. Do not run the council twice for the same decision without new evidence. If
 a model is unavailable, report the gap instead of reaching for a model outside
 the lineup.
 

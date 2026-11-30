@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews output produced by a non-Claude subagent (GPT, Kimi, Argon, DeepSeek) against its source before the main thread trusts it. Use for every review round in AGENTS.md "Review Rounds". Read-only; returns findings and a pass or fail verdict.
+description: Reviews output produced by a non-Claude subagent (GPT, Kimi, DeepSeek) against its source before the main thread trusts it. Use for every review round in AGENTS.md "Review Rounds". Read-only; returns findings and a pass or fail verdict.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: claude-opus-5-5
 ---

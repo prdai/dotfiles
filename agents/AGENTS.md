@@ -128,7 +128,7 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 
 ## Models and Routing
 
-Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Use only these six models. Do not use or suggest anything else, including GitHub Copilot, NVIDIA NIM, or older Claude, GPT, and DeepSeek ids.
+Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Use only these five models. Do not use or suggest anything else, including GitHub Copilot, NVIDIA NIM, or older Claude, GPT, and DeepSeek ids.
 
 | Model | Account | Job |
 |---|---|---|
@@ -136,7 +136,6 @@ Claude is the main thread. Other model families run as subagents, and their outp
 | `gpt-6.2-sol` | ChatGPT Pro | Code: well-specified implementation, refactors, tests |
 | `gpt-6.2-astra` | ChatGPT Pro | Hard code: design-heavy changes, tricky debugging. About 4x Sol's API price, so use it only when Sol falls short |
 | `opencode-go/kimi-k3.1-pro` | OpenCode Go | Research: docs, library behavior, multi-source synthesis |
-| `opencode-go/gemini-4-argon` | OpenCode Go | Research over very large inputs. The most expensive OpenCode Go model, so use it only when Kimi falls short |
 | `opencode-go/deepseek-v4.1-flash` | OpenCode Go | Cheap lookups: scouting, grep-and-summarize, classification, titles |
 
 How to spawn a non-Claude subagent:
@@ -147,7 +146,7 @@ How to spawn a non-Claude subagent:
 
 ## Review Rounds
 
-Output from GPT, Kimi, Argon, or DeepSeek is untrusted until a Claude review passes it.
+Output from GPT, Kimi, or DeepSeek is untrusted until a Claude review passes it.
 
 - **Who reviews:** a Claude Opus subagent (the `reviewer` agent in Claude Code) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
 - **What it checks:** every factual claim against its source, every code change against the brief and the diff, and every check the producer says it ran, which the reviewer reruns itself. It reports findings with evidence and a pass or fail verdict.

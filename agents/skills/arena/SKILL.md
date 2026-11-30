@@ -59,7 +59,7 @@ After all candidates complete, spawn one read-only judge. The judge must come
 from a provider other than the one running this agent.
 
 - Parent on Claude: prefer Codex `gpt-6.2-astra`, then OpenCode Go
-  `opencode-go/gemini-4-argon`.
+  `opencode-go/kimi-k3.1-pro`.
 - Parent on Codex or OpenCode Go: prefer Claude `claude-opus-5-5`.
 
 Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`.

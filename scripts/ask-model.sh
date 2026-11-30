@@ -4,7 +4,7 @@
 # Usage: ask-model.sh <model>
 #   claude-opus-5-5             Claude Code, plan mode
 #   gpt-6.2-sol | gpt-6.2-astra Codex CLI, read-only sandbox (ChatGPT Pro)
-#   opencode-go/<model>         opencode plan agent: deepseek-v4.1-flash, kimi-k3.1-pro, gemini-4-argon
+#   opencode-go/<model>         opencode plan agent: deepseek-v4.1-flash, kimi-k3.1-pro
 set -euo pipefail
 
 # The CLIs are mise shims; keep its activation banner out of the answer.
