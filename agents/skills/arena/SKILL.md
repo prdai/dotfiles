@@ -22,9 +22,9 @@ Every candidate gets the same prompt, so the prompt is the contract.
 3. Pick the runners.
    - Call `orchestrator_capabilities` once per thread before the first
      `delegate_task`, then choose models from its catalog.
-   - Default trio, one candidate per provider, same as Council: Codex
-     `gpt-6-luna`, Antigravity `gemini-3.8-flash-high`, OpenCode Go
-     `opencode-go/mimo-v2.6-flash`.
+   - Default trio, one candidate per provider: Claude `claude-opus-5-5`, Codex
+     `gpt-6.2-sol`, OpenCode Go `opencode-go/kimi-k3.1-pro`. Runners come only
+     from the lineup in `AGENTS.md` → "Models and Routing".
    - A project overrides the trio in its `AGENTS.md` with
      `Arena: providerInstanceId:model:option=value, ...`. Use the override when it
      is in context.
@@ -58,12 +58,11 @@ dropout.
 After all candidates complete, spawn one read-only judge. The judge must come
 from a provider other than the one running this agent.
 
-- Parent on OpenCode Go: prefer Antigravity `gemini-3.8-flash-high`, then Codex
-  `gpt-6-luna`.
-- Parent on Codex: prefer Antigravity `gemini-3.8-flash-high`, then OpenCode Go
-  `opencode-go/mimo-v2.6-flash`.
-- Parent on Antigravity: prefer Codex `gpt-6-luna`, then OpenCode Go
-  `opencode-go/mimo-v2.6-flash`.
+- Parent on Claude: prefer Codex `gpt-6.2-astra`, then OpenCode Go
+  `opencode-go/gemini-4-argon`.
+- Parent on Codex or OpenCode Go: prefer Claude `claude-opus-5-5`.
+
+Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`.
 
 If the parent's model cannot be determined, try the providers in catalog order
 and say the vendor check did not run. If every candidate judge provider is
@@ -101,7 +100,9 @@ was under-specified: reframe and re-run rather than averaging the divergence.
 ## Phase F: Verify
 
 Verify the synthesized artifact like any other output: run the checks, compare
-against the rubric, and report what was and was not verified. If verification
+against the rubric, and report what was and was not verified. When the base or
+any graft came from a non-Claude runner, run a review round on the result per
+`AGENTS.md` → "Review Rounds" before reporting. If verification
 finds a problem the arena missed, either Phase A was wrong (reframe and re-run)
 or a candidate caught it and you missed the graft (go back to Phase E). Do not
 paper over it.
