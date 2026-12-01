@@ -4,6 +4,7 @@
 # Usage: ask-model.sh <model>
 #   claude-opus-5-5             Claude Code, plan mode
 #   gpt-6.2-sol | gpt-6.2-astra Codex CLI, read-only sandbox (ChatGPT Pro)
+#   gemini-4-neon               Gemini CLI, plan (read-only) mode
 #   opencode-go/<model>         opencode plan agent: deepseek-v4.1-flash, kimi-k3.1-pro
 set -euo pipefail
 
@@ -25,6 +26,10 @@ case "$model" in
       -m "$model" -o "$out" - <<<"$prompt" >&2
     cat "$out"
     echo
+    ;;
+  gemini-*)
+    # --skip-trust keeps plan mode; untrusted folders fall back to the approval-prompting default.
+    gemini -m "$model" --approval-mode plan --skip-trust -p "$prompt"
     ;;
   opencode-go/*)
     # --pure skips plugins, whose load banners would land in the answer.

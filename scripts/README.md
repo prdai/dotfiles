@@ -5,7 +5,7 @@ small utility scripts used by this dotfiles setup.
 ## files
 
 - `obsidian-sync.sh` → auto-commit/pull/push for `~/Documents/obsidian-vault` on login/logout.
-- `ask-model.sh` → one-shot, read-only call to any model in the agent lineup (Claude Code, Codex, or opencode, picked by model id); prompt on stdin.
+- `ask-model.sh` → one-shot, read-only call to any model in the agent lineup (Claude Code, Codex, Gemini CLI, or opencode, picked by model id); prompt on stdin.
 
 ## usage
 

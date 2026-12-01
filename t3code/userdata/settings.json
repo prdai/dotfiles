@@ -19,6 +19,14 @@
     {
       "provider": "opencode",
       "model": "opencode-go/deepseek-v4.1-flash"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "antigravity",
+      "model": "claude-opus-5-5"
     }
   ],
   "providerModelPreferences": {
@@ -300,7 +308,7 @@
     },
     "antigravity": {
       "driver": "antigravity",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "authMethod": "oauth-personal",
         "apiKey": "",
