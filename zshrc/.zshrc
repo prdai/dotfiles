@@ -17,7 +17,6 @@ export VISUAL='code'
 export TERMINAL='wezterm'
 export BROWSER='open'
 export LANG='en_US.UTF-8'
-export TERM='xterm-256color'
 
 # ───────────────────────── Shell Options ───────────────────────────
 setopt AUTO_CD           # Type directory to cd
@@ -530,7 +529,7 @@ ZVM_VI_HIGHLIGHT_BACKGROUND=cyan          # visible visual-mode highlight
 
 tmux-git-autofetch() {
 
-(/home/prdai/dotfiles/tmux/plugins/tmux-git-autofetch/git-autofetch.tmux --current &)
+($HOME/.dotfiles/tmux/plugins/tmux-git-autofetch/git-autofetch.tmux --current &)
 
 }
 autoload -Uz add-zsh-hook
