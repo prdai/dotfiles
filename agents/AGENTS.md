@@ -37,7 +37,8 @@ Work happens through normal feature branches and pull requests.
 - Use small branches for coherent units of work.
 - Keep PRs small and reviewable. The PR describes the important behavior change, verification performed, and any known review or test gaps.
 - Never force-push a PR under review unless the user asks.
-- After every commit and push, if the branch has an open PR, update its title and body so they match what the PR now contains. Stale PR details are a bug, not a follow-up.
+- Commits on feature branches push automatically through the global `auto-push` git hook, so no separate `git push` is needed. Amends and rebases still need a manual push, and `main` never auto-pushes.
+- After every commit, if the branch has an open PR, update its title and body so they match what the PR now contains. Stale PR details are a bug, not a follow-up.
 - The agent never replies to reviewers or posts comments on the PR unless the user authorizes it for that task. When delegated, the full watch, triage, fix, CI, reply, and re-request loop lives in the `pr-review-loop` skill; review-reply wording lives in `coding-style`'s "Agent PR review loop" section.
 - Address review feedback by pushing fixes as new commits.
 

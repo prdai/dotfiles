@@ -5,6 +5,13 @@
         required = true
 [credential]
         helper = store
+[push]
+        autoSetupRemote = true
+# Config-based hook (git >= 2.54) runs alongside each repo's own hooks.
+# Skips detached HEAD (rebase, cherry-pick), main/master, and repos with no remote.
+[hook "auto-push"]
+        event = post-commit
+        command = "b=$(git symbolic-ref -q --short HEAD) && [ -n \"$(git remote)\" ] && case $b in main|master) ;; *) git push --quiet ;; esac"
 [alias]
         wta = "!f() { git worktree add -b \"$1\" \"../$1\"; }; f"
         wtr = "!f() { git worktree remove \"../$1\"; }; f"
