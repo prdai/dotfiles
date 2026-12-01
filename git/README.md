@@ -13,6 +13,7 @@ ln -sf ~/.dotfiles/git/ignore ~/.config/git/ignore
 
 - **Git LFS** – Large file storage filter enabled
 - **Credential store** – Credentials persisted via `git credential store`
+- **Auto-push** – Every commit pushes the current branch (needs git 2.54+). Skipped on `main`/`master`, detached HEAD, and repos without a remote. New branches get their upstream set automatically. Disable per repo with `git config hook.auto-push.enabled false`.
 
 ## aliases
 
