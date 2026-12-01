@@ -1,7 +1,1 @@
-{
-  "$schema": "https://t3.codes/schema/t3.json",
-  "worktreeLayout": {
-    "create": "~/.dotfiles/scripts/t3-coworktree.sh create",
-    "remove": "~/.dotfiles/scripts/t3-coworktree.sh remove"
-  }
-}
+t3code/t3.json

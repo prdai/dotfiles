@@ -79,7 +79,8 @@ so a new worktree shares data blocks with the repo instead of copying them.
 go install go.dw1.io/git-coworktree@latest
 ```
 
-Opt a repo in with a `t3.json` at its root (this repo's is an example):
+Opt a repo in with a `t3.json` at its root. This repo keeps it at `t3code/t3.json`,
+symlinked from the root, since T3 Code only reads the root path:
 
 ```json
 {
@@ -101,7 +102,7 @@ ext4, it falls back to a plain worktree.
 
 ## files
 
-- `../t3.json` -> opts this repo into copy-on-write worktrees
+- `t3.json` -> opts this repo into copy-on-write worktrees (symlinked from the repo root)
 - `userdata/` -> canonical T3 Code desktop config
 - `t3code.desktop` -> main launcher template
 - `t3code-url-handler.desktop` -> `t3code://` scheme handler template
