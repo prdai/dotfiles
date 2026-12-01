@@ -24,4 +24,4 @@ customCommands:
       - type: "input"
         title: "Commit message"
         key: "message"
-    command: "git commit -m '{{.Form.message}}'"
+    command: "git commit -m {{.Form.message | quote}}"
