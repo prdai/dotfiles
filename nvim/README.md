@@ -10,6 +10,12 @@
 
 ---
 
+## Options worth knowing
+
+- **Auto-reload**: files changed on disk (an agent, `git checkout`) reload when nvim regains focus or you switch buffers
+
+---
+
 ## Global Keymaps
 
 ### Files & Explorer
