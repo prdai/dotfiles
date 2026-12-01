@@ -33,6 +33,9 @@ That fetches and installs all plugins listed in `tmux.conf`. You should see each
 **4. install `entr` (required for tmux-autoreload)**
 
 ```bash
+# arch
+sudo pacman -S entr
+
 # macOS
 brew install entr
 
@@ -85,6 +88,8 @@ sudo apt install entr
 - Windows start at 1
 - Auto-renumber windows
 - Prefix key highlighted in status bar (tmux-prefix-highlight)
+- Extended keys forced on in CSI u format, so `Shift+Enter` reaches Claude Code, pi, and nvim
+- `allow-passthrough on` so yazi image previews work inside tmux
 
 ## plugins
 
