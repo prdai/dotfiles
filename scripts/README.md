@@ -6,6 +6,7 @@ small utility scripts used by this dotfiles setup.
 
 - `obsidian-sync.sh` → auto-commit/pull/push for `~/Documents/obsidian-vault` on login/logout.
 - `ask-model.sh` → one-shot, read-only call to any model in the agent lineup (Claude Code, Codex, Gemini CLI, or opencode, picked by model id); prompt on stdin.
+- `t3-coworktree.sh` → T3 Code `worktreeLayout` command that makes thread worktrees with [git-coworktree](https://github.com/dwisiswant0/git-coworktree) (copy-on-write). See `../t3code/README.md`.
 
 ## usage
 

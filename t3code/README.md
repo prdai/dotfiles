@@ -68,8 +68,40 @@ is on T3 Code `main`, unreleased). Until a release ships it, the `goal` skill in
 `../agents/skills/` are surfaced by T3 Code's slash menu (`/` or `$`). After
 adding or changing skills, run **Settings > Providers > Refresh provider status**.
 
+## copy-on-write worktrees
+
+T3 Code makes thread worktrees with plain `git worktree add` unless a repo's
+`t3.json` declares a `worktreeLayout` command. `scripts/t3-coworktree.sh` is
+one that uses [git-coworktree](https://github.com/dwisiswant0/git-coworktree),
+so a new worktree shares data blocks with the repo instead of copying them.
+
+```bash
+go install go.dw1.io/git-coworktree@latest
+```
+
+Opt a repo in with a `t3.json` at its root (this repo's is an example):
+
+```json
+{
+  "worktreeLayout": {
+    "create": "~/.dotfiles/scripts/t3-coworktree.sh create",
+    "remove": "~/.dotfiles/scripts/t3-coworktree.sh remove"
+  }
+}
+```
+
+T3 Code runs the commands only after you approve them, under **Worktree layout**
+in the project's settings or when starting a worktree thread.
+
+Reflink only works within one btrfs, XFS, or APFS filesystem. When the T3
+worktree folder (Settings > Worktrees) cannot clone from the repo, the script
+puts the checkout under `$T3_COWORKTREE_DIR` (default `~/.t3/coworktrees`) and
+makes T3's folder a symlink to it. When neither can clone, as with a repo on
+ext4, it falls back to a plain worktree.
+
 ## files
 
+- `../t3.json` -> opts this repo into copy-on-write worktrees
 - `userdata/` -> canonical T3 Code desktop config
 - `t3code.desktop` -> main launcher template
 - `t3code-url-handler.desktop` -> `t3code://` scheme handler template

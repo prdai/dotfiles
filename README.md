@@ -85,7 +85,7 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
 | `opencode/` | opencode agentic CLI/TUI config + codex desktop theme |
-| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls |
+| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls, `t3-coworktree.sh` copy-on-write T3 worktrees |
 | `swaync/` | sway notification center config/theme/icons |
 | `systemd/` | user services (currently obsidian sync service) |
 | `t3code/` | T3 Code desktop config + AppImage launcher templates |
