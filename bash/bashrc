@@ -22,7 +22,8 @@ export EDITOR='nvim'
 export TERMINAL='ghostty'
 export BROWSER='zen-browser'
 export LANG='en_US.UTF-8'
-export TERM='xterm-256color'
+# TERM is left alone: ghostty sets xterm-ghostty and tmux sets tmux-256color.
+# Forcing xterm-256color here hid those terminfo entries from nvim and friends.
 
 # ───────────────────────── Shell Options ───────────────────────────
 shopt -s autocd       # Type directory to cd
@@ -145,6 +146,9 @@ __git_status() {
 
 __prompt_command() {
     local EXIT="$?"
+    # Write each command to the history file as it runs, so parallel tmux
+    # panes don't lose history to whichever shell exits last.
+    history -a
     local LIGHTNING='\342\232\241'
     local VENV_COLOR="\[\e[38;5;141m\]"
 
@@ -190,21 +194,21 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 
-# Listing
-alias ls='exa --color=always'
-alias ll='exa -lhgF --git --color=always'
-alias la='exa -lahgF --git --color=always'
-alias tree='exa --tree --level=2 --color=always'
-alias treeb='exa --tree --level=1 --color=always'
+# Listing (eza is the maintained fork of exa)
+alias ls='eza --color=always'
+alias ll='eza -lhgF --git --color=always'
+alias la='eza -lahgF --git --color=always'
+alias tree='eza --tree --level=2 --color=always'
+alias treeb='eza --tree --level=1 --color=always'
 
 # System
 alias df='df -h'
 alias free='free -h'
-alias top='htop'
+alias top='btop'
 
 # Configuration Shortcuts
 alias cvc='nvim ~/.config/nvim/'
-alias cbc='nvim ~/.config/bash/'
+alias cbc='nvim ~/.dotfiles/bash/bashrc'
 
 # Git
 alias g='git'
@@ -241,7 +245,7 @@ alias reload='source ~/.bashrc'
 alias c='clear'
 alias e='exit'
 alias cl='clear && ls'
-alias update='sudo apt-get update && sudo apt-get upgrade'
+alias update='omarchy-update'
 alias openapps='google-chrome & spotify & github-desktop & code &'
 
 # ────────────────────────── Special Functions ────────────────────────────
@@ -422,6 +426,10 @@ alias transcribe='transcribe_audio'
 # ────────────────────────── Completions ────────────────────────────
 [[ -f /usr/share/bash-completion/bash_completion ]] && source /usr/share/bash-completion/bash_completion
 [[ -f ~/.fzf.bash ]] && source ~/.fzf.bash
+# fzf: Ctrl-R fuzzy history, Ctrl-T file picker, Alt-C cd into a subdirectory
+command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
+# zoxide: `z <part-of-path>` jumps to frecent dirs, `zi` picks one with fzf
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
 
 # ────────────────────────── Tool Initializations ────────────────────
 

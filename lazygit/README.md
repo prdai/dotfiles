@@ -17,4 +17,6 @@ ln -sf ~/.dotfiles/lazygit ~/.config/lazygit
 
 ## custom keys
 
-- `C` (files view) → Commit with message prompt
+- `C` (files view) → Commit with message prompt (message is shell-quoted, so apostrophes are fine)
+
+> needs `delta` for the diff pager: `sudo pacman -S git-delta`

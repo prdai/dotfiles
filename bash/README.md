@@ -21,8 +21,8 @@ source ~/.bashrc
 - `..`, `...`, `....` → Go up directories
 
 **files**
-- `ls`, `ll`, `la` → exa with colors and git status
-- `tree`, `treeb` → exa tree (2-level / 1-level)
+- `ls`, `ll`, `la` → eza with colors and git status
+- `tree`, `treeb` → eza tree (2-level / 1-level)
 - `mkd` → `mkdir -p`
 - `rmf` → `rm -rf`
 
@@ -43,12 +43,12 @@ source ~/.bashrc
 - `cl` → clear + ls
 - `e` → exit
 - `reload` → source ~/.bashrc
-- `update` → apt update + upgrade
-- `df`, `free`, `top` → disk/mem/process via htop
+- `update` → `omarchy-update`
+- `df`, `free`, `top` → human-readable disk/mem, btop
 
 **config shortcuts**
 - `cvc` → open nvim config
-- `cbc` → open bash config
+- `cbc` → open `~/.dotfiles/bash/bashrc`
 
 **apps**
 - `openapps` → open Chrome, Spotify, GitHub Desktop, VS Code
@@ -72,6 +72,9 @@ source ~/.bashrc
 
 - Vi mode (`set -o vi`)
 - Auto-cd, cdspell, dirspell, globstar, checkwinsize
-- Shared history with dedup (100k/200k)
+- History written after every command (`history -a`), so tmux panes don't clobber each other; dedup, 100k/200k
+- fzf keys: `Ctrl-R` fuzzy history, `Ctrl-T` file picker, `Alt-C` cd into subdir
+- zoxide: `z <dir>` jumps to frecent directories, `zi` picks one with fzf
+- `TERM` is left to the terminal/tmux (no `xterm-256color` override)
 - Conda and NVM integrations
 - Local overrides via `~/.bash_local` and `~/.bash_private`

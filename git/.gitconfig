@@ -7,9 +7,30 @@
         helper = store
 [push]
         autoSetupRemote = true
+        # pushing a branch also pushes annotated tags that point into it
+        followTags = true
 [hook "auto-push"]
         event = post-commit
         command = "b=$(git symbolic-ref -q --short HEAD) && [ -n \"$(git remote)\" ] && case $b in main|master) ;; *) git push --quiet ;; esac"
+[init]
+        # omarchy's ~/.config/git/config says master; this file is read later and wins
+        defaultBranch = main
+[merge]
+        # conflict markers also show the common ancestor, minus lines both sides share
+        conflictStyle = zdiff3
+[rebase]
+        # pull.rebase is on (omarchy), so stash a dirty tree instead of refusing
+        autoStash = true
+        # `git commit --fixup X` then `git rebase -i` squashes into X on its own
+        autoSquash = true
+        # rebasing the top of a branch stack moves the branches under it too
+        updateRefs = true
+[fetch]
+        # drop origin/* branches deleted on the remote (merged PRs)
+        prune = true
+[help]
+        # `git stauts` runs `git status` after 1s; Ctrl-C in that window cancels
+        autocorrect = 10
 [alias]
         wta = "!f() { git worktree add -b \"$1\" \"../$1\"; }; f"
         wtr = "!f() { git worktree remove \"../$1\"; }; f"
