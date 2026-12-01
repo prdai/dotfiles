@@ -37,7 +37,7 @@ implementation and explore new ideas, skip fixes to code being replaced.
 ## Voices
 
 Every voice runs through `~/.dotfiles/scripts/ask-model.sh`, which routes by
-model id to Claude Code, Codex, or opencode, each in read-only mode.
+model id to Claude Code, Codex, Gemini CLI, or opencode, each in read-only mode.
 
 | Voice | Account | Model | Notes |
 |---|---|---|---|

@@ -15,10 +15,15 @@ One trailer per tool that actually contributed. Use the official identity, never
 |---|---|
 | Claude, any model | `Co-authored-by: Claude <noreply@anthropic.com>` |
 | Codex and OpenAI | `Co-authored-by: Codex <codex@openai.com>` |
+| Antigravity, any model | `Co-authored-by: Antigravity <antigravity@google.com>` |
+| Gemini CLI | `Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>` |
 | Cursor | `Co-authored-by: Cursor <cursoragent@cursor.com>` |
 | Everything else | `Co-authored-by: Codex <codex@openai.com>` |
 
-- OpenCode, pi, Gemini CLI, and unknown harnesses have no official identity of their own. Attribute them to Codex.
+- Attribute the harness, not the model. Claude Opus run through Antigravity gets the Antigravity line, not the Claude one.
+- Antigravity uses `antigravity@google.com` when asked to co-author, and GitHub links it to `@antigravity-google-bot`.
+- Gemini CLI writes no trailer of its own, and no `@google.com` address links to a GitHub account. `gemini-code-assist[bot]` is Google's own Gemini GitHub app, so its noreply address renders the Gemini avatar. Do not use `gemini@google.com` or `noreply@google.com`.
+- OpenCode, pi, and unknown harnesses have no official identity of their own. Attribute them to Codex.
 - Drop variants such as `Claude Sonnet 5`, `Claude Opus 4.8 (1M context)`, and `OpenAI Codex`. Same tool, same line.
 - Never attribute a tool that did not touch the commit. Never add attribution prose such as "Generated with ..."; the `writing-style` skill bans it.
 
@@ -65,7 +70,7 @@ Co-authored-by: Claude <noreply@anthropic.com>
 ## Checklist before committing
 
 - Every contributing tool has exactly one correct trailer.
-- Every tool other than Claude and Cursor maps to Codex.
+- Every tool other than Claude, Antigravity, Gemini CLI, and Cursor maps to Codex.
 - A session URL is present only if the tool printed one.
 - `Signed-off-by: User` is present only when the user reviewed.
 - No `Review:` trailer, no model versions, no attribution prose.

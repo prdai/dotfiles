@@ -128,11 +128,13 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 
 ## Models and Routing
 
-Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Use only these five models. Do not use or suggest anything else, including GitHub Copilot, NVIDIA NIM, or older Claude, GPT, and DeepSeek ids.
+Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Use only these models. Do not use or suggest anything else, including GitHub Copilot, NVIDIA NIM, or older Claude, GPT, and DeepSeek ids.
 
 | Model | Account | Job |
 |---|---|---|
 | `claude-opus-5-5` | Claude subscription | Main thread in every harness, Claude subagents, and the reviewer for all non-Claude output |
+| `claude-opus-5-5` | Antigravity (Google AI) | Same model on a second quota: Claude subagents and reviews when the Claude subscription is rate-limited |
+| `gemini-4-neon` | Antigravity (Google AI) | Long context and multimodal: whole-repo reads, long docs, screenshots and video |
 | `gpt-6.2-sol` | ChatGPT Pro | Code: well-specified implementation, refactors, tests |
 | `gpt-6.2-astra` | ChatGPT Pro | Hard code: design-heavy changes, tricky debugging. About 4x Sol's API price, so use it only when Sol falls short |
 | `opencode-go/kimi-k3.1-pro` | OpenCode Go | Research: docs, library behavior, multi-source synthesis |
@@ -140,13 +142,13 @@ Claude is the main thread. Other model families run as subagents, and their outp
 
 How to spawn a non-Claude subagent:
 
-- **In T3 Code**, use `delegate_task` with the `codex` provider for GPT or `opencode` for the OpenCode Go models. The child runs as a thread the user can watch.
-- **Elsewhere**, use the CLI. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"` or `opencode run -m opencode-go/<model> "<brief>"`, in the background.
-- Claude subagents use the harness's native tool on `claude-opus-5-5`.
+- **In T3 Code**, use `delegate_task` with the `codex` provider for GPT, `opencode` for the OpenCode Go models, or `antigravity` for Gemini. The child runs as a thread the user can watch.
+- **Elsewhere**, use the CLI. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"`, `opencode run -m opencode-go/<model> "<brief>"`, or `gemini -m gemini-4-neon --approval-mode auto_edit -p "<brief>"`, in the background.
+- Claude subagents use the harness's native tool on `claude-opus-5-5`. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on `claude-opus-5-5` instead. It counts as Claude output for review purposes.
 
 ## Review Rounds
 
-Output from GPT, Kimi, or DeepSeek is untrusted until a Claude review passes it.
+Output from GPT, Gemini, Kimi, or DeepSeek is untrusted until a Claude review passes it.
 
 - **Who reviews:** a Claude Opus subagent (the `reviewer` agent in Claude Code) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
 - **What it checks:** every factual claim against its source, every code change against the brief and the diff, and every check the producer says it ran, which the reviewer reruns itself. It reports findings with evidence and a pass or fail verdict.
