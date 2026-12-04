@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Launch the newest T3 Code nightly AppImage without FUSE.
+set -euo pipefail
+
+newest="$(ls -1 "$HOME"/Applications/T3-Code-*-nightly.*-x86_64.AppImage 2>/dev/null | sort -V | tail -1)"
+if [[ -z "$newest" ]]; then
+  echo "no T3 Code nightly AppImage found in $HOME/Applications" >&2
+  exit 1
+fi
+
+exec env APPIMAGE_EXTRACT_AND_RUN=1 "$newest" "$@"
