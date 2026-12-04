@@ -45,21 +45,19 @@ copies live in `t3code/userdata/`:
 | `client-settings.json` | desktop preferences: fonts, diffs, slash-menu skills |
 | `keybindings.json` | custom keybindings |
 
-T3 Code rewrites these files atomically (temp file + rename), so a symlink would
-be replaced on the first in-app change. Apply them by copying:
-
-```bash
-cp ~/.dotfiles/t3code/userdata/*.json ~/.t3/userdata/
-```
-
-To capture in-app changes back into the repo, pretty-print them on the way back
-(T3 Code writes some as a single line):
+`~/.t3/userdata/` also holds secrets, databases and auth, so only these three
+files are linked into the repo:
 
 ```bash
 for f in settings.json client-settings.json keybindings.json; do
-  jq . ~/.t3/userdata/$f > ~/.dotfiles/t3code/userdata/$f
+  ln -sfn ~/.dotfiles/t3code/userdata/$f ~/.t3/userdata/$f
 done
 ```
+
+In-app changes then land in the repo directly. T3 Code reads whichever branch is
+checked out in `~/.dotfiles`. If a save ever replaces a link with a regular file,
+copy it back with `jq . ~/.t3/userdata/<file> > ~/.dotfiles/t3code/userdata/<file>`
+and re-run the loop above.
 
 ## goal mode in t3 code
 
