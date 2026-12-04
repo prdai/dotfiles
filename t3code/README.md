@@ -6,21 +6,23 @@ config for [T3 Code](https://github.com/pingdotgg/t3code), the desktop GUI for A
 
 T3 Code ships as an AppImage, which needs `libfuse.so.2`. Ubuntu 24.04 ships
 fuse3 only, so launching the AppImage directly fails with
-`dlopen(): error loading libfuse.so.2`. The desktop entries here run it with
+`dlopen(): error loading libfuse.so.2`. `t3code-nightly` runs the newest
+`~/Applications/T3-Code-*-nightly.*-x86_64.AppImage` with
 `APPIMAGE_EXTRACT_AND_RUN=1`, which extracts to a temp dir and runs without FUSE.
 
 ## app install
 
-Get an AppImage from the releases page (or `yay -S t3code-bin` on arch) and put
-it at `~/Applications/t3code.AppImage`. The desktop entries are templates:
-substitute `__T3_APPIMAGE__` and `__T3_ICON__`, then copy them into
-`~/.local/share/applications/`:
+Get a nightly AppImage from the releases page and put it in `~/Applications/`
+under a versioned name (`T3-Code-<version>-nightly.<date>.<build>-x86_64.AppImage`,
+a symlink is fine). Install the launcher, then fill the desktop entry templates
+(`__T3_LAUNCHER__`, `__T3_ICON__`) into `~/.local/share/applications/`:
 
 ```bash
-app="$HOME/Applications/t3code.AppImage"
-icon="$HOME/.local/share/icons/t3code.png"
+install -m 755 "$HOME/.dotfiles/t3code/t3code-nightly" "$HOME/Applications/t3code-nightly"
+launcher="$HOME/Applications/t3code-nightly"
+icon="$HOME/.local/share/icons/com.t3tools.T3Code.desktop.png"
 for f in t3code.desktop t3code-url-handler.desktop; do
-  sed -e "s|__T3_APPIMAGE__|$app|g" -e "s|__T3_ICON__|$icon|g" \
+  sed -e "s|__T3_LAUNCHER__|$launcher|g" -e "s|__T3_ICON__|$icon|g" \
     "$HOME/.dotfiles/t3code/$f" > "$HOME/.local/share/applications/$f"
 done
 update-desktop-database "$HOME/.local/share/applications"
@@ -50,7 +52,14 @@ be replaced on the first in-app change. Apply them by copying:
 cp ~/.dotfiles/t3code/userdata/*.json ~/.t3/userdata/
 ```
 
-To capture in-app changes back into the repo, copy the same files the other way.
+To capture in-app changes back into the repo, pretty-print them on the way back
+(T3 Code writes some as a single line):
+
+```bash
+for f in settings.json client-settings.json keybindings.json; do
+  jq . ~/.t3/userdata/$f > ~/.dotfiles/t3code/userdata/$f
+done
+```
 
 ## goal mode in t3 code
 
@@ -71,5 +80,6 @@ adding or changing skills, run **Settings > Providers > Refresh provider status*
 ## files
 
 - `userdata/` -> canonical T3 Code desktop config
+- `t3code-nightly` -> FUSE-free launcher for the newest nightly AppImage
 - `t3code.desktop` -> main launcher template
 - `t3code-url-handler.desktop` -> `t3code://` scheme handler template
