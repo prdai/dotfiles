@@ -42,6 +42,17 @@ Work happens through normal feature branches and pull requests.
 - The agent never replies to reviewers or posts comments on the PR unless the user authorizes it for that task. When delegated, the full watch, triage, fix, CI, reply, and re-request loop lives in the `pr-review-loop` skill; review-reply wording lives in `coding-style`'s "Agent PR review loop" section.
 - Address review feedback by pushing fixes as new commits.
 
+## Rebasing
+
+A rebase is a merge of intent, not only of text. Git resolves lines; it does not know why upstream changed them. Treat every rebase onto `main` (or any base) as a review of what landed since the branch point.
+
+- **Read what landed.** List the new upstream commits (`git log --oneline <old-base>..<new-base>`) and map each to its PR (`gh pr list --state merged --search <sha>`). For each one, read the diff, the PR body, and the review discussion (`gh pr view <n> --comments`, plus inline review threads). The reasoning and the decisions made in review matter as much as the code.
+- **Find where it applies to this branch.** For each upstream change, ask whether this branch's code should follow it: renamed or removed APIs, moved files, new conventions or helpers, changed config, reverted decisions, rules a reviewer asked for. Apply it to the branch's own code even where git reports no conflict. A clean rebase can still be semantically stale.
+- **Resolve conflicts from intent.** Never blanket-pick `ours` or `theirs`. Keep both sides' purpose; when they truly contradict, the merged upstream decision wins unless the branch exists to change it, and then say so.
+- **Re-verify after.** Rerun the branch's checks on the rebased result, then update the PR title and body if the rebase changed what the PR contains.
+- **Report it.** Tell the user which upstream PRs touched this branch's area and what was carried over, adapted, or deliberately left out, with the reason.
+- Rebasing rewrites history, so it still follows the force-push rule above: ask before force-pushing a PR under review.
+
 ## Commit Discipline
 
 - **Commit messages are single-line subjects by default: no description/body unless the user explicitly asks for one.**
