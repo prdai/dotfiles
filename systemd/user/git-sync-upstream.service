@@ -1,0 +1,9 @@
+[Unit]
+Description=Fast-forward local and origin main from upstream under ~/Storage
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/lib/git-sync-upstream/git-sync-upstream.py %h/Storage
+TimeoutStartSec=30min
