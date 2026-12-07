@@ -7,6 +7,14 @@ vim.opt.hlsearch = false
 vim.opt.wrap = true
 vim.opt.breakindent = true
 vim.opt.expandtab = true
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
+
+-- stop the bundled python, rust and markdown ftplugins from forcing 4 spaces
+vim.g.python_recommended_style = 0
+vim.g.rust_recommended_style = 0
+vim.g.markdown_recommended_style = 0
 vim.opt.termguicolors = true
 vim.opt.completeopt = { "menu", "menuone", "noselect" }
 vim.opt.clipboard = "unnamedplus"
