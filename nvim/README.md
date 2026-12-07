@@ -12,6 +12,7 @@
 
 ## Options worth knowing
 
+- **Indentation**: 2 spaces everywhere, including Python, Rust and Markdown. guess-indent still matches files that already use another width
 - **Auto-reload**: files changed on disk (an agent, `git checkout`) reload when nvim regains focus or you switch buffers
 
 ---
