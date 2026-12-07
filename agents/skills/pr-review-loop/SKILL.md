@@ -1,6 +1,7 @@
 ---
 name: pr-review-loop
-description: Drive one pull request through review and CI to merge readiness: watch for comments and check changes, triage and fix findings, keep CI green, reply per thread, and re-request review. Use when asked to babysit, monitor, or keep a PR moving through review, especially when reviewer or CI activity must be handled without polling.
+description: >-
+  Drive one pull request through review and CI to merge readiness: watch for comments and check changes, triage and fix findings, keep CI green, reply per thread, and re-request review. Use when asked to babysit, monitor, or keep a PR moving through review, especially when reviewer or CI activity must be handled without polling.
 ---
 
 # PR review loop
