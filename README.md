@@ -2,6 +2,47 @@
 
 my personal dev configs for arch + macos.
 
+## skills
+
+```sh
+npx skills add prdai/dotfiles
+```
+
+Use `--list` to browse the available skills or install one by name.
+
+```sh
+npx skills add prdai/dotfiles --skill coding-style
+```
+
+From a local checkout, run `npx skills add .` in the repo root.
+
+| skill | purpose |
+|-------|---------|
+| [agent-commit-provenance](agents/skills/agent-commit-provenance/SKILL.md) | Attribute and sign off agent-assisted commits. |
+| [agent-email](agents/skills/agent-email/SKILL.md) | Work with the configured DearAgent inbox. |
+| [agents-md](agents/skills/agents-md/SKILL.md) | Maintain concise agent instructions. |
+| [apple-design](agents/skills/apple-design/SKILL.md) | Design web interactions with gestures, springs, and reduced motion. |
+| [arena](agents/skills/arena/SKILL.md) | Compare parallel implementations and combine the best parts. |
+| [artifacts](agents/skills/artifacts/SKILL.md) | Build interactive HTML artifacts and publish them to Postplan. |
+| [better-ui](agents/skills/better-ui/SKILL.md) | Refine UI geometry, depth, icons, and hit areas. |
+| [cloudflare-tunnel](agents/skills/cloudflare-tunnel/SKILL.md) | Share local services through Cloudflare Tunnel. |
+| [coding-style](agents/skills/coding-style/SKILL.md) | Follow the coding and review conventions used in these repos. |
+| [combank-expenses](skills/combank-expenses/SKILL.md) | Turn ComBank transaction SMS into a private expense breakdown. |
+| [council](agents/skills/council/SKILL.md) | Review critical decisions with multiple models. |
+| [doc-coauthoring](agents/skills/doc-coauthoring/SKILL.md) | Draft and refine documents with the author. |
+| [emil-design-eng](agents/skills/emil-design-eng/SKILL.md) | Refine component interactions and animation. |
+| [figma](agents/skills/figma/SKILL.md) | Create, review, or implement Figma designs. |
+| [gdocs-web-editing](agents/skills/gdocs-web-editing/SKILL.md) | Edit Google Docs through the browser. |
+| [goal](agents/skills/goal/SKILL.md) | Track and resume a long-running objective. |
+| [karpathy-guidelines](agents/skills/karpathy-guidelines/SKILL.md) | Keep code changes scoped and verifiable. |
+| [leaving-pr-comments](agents/skills/leaving-pr-comments/SKILL.md) | Format agent-authored GitHub comments. |
+| [no-comments](agents/skills/no-comments/SKILL.md) | Audit code comments and trim redundant ones. |
+| [omarchy](agents/skills/omarchy/SKILL.md) | Customize the Omarchy desktop. |
+| [orchestrator](agents/skills/orchestrator/SKILL.md) | Route subagent work and manage shared context. |
+| [pr-review-loop](agents/skills/pr-review-loop/SKILL.md) | Follow pull request feedback and CI through review. |
+| [stop-slop](agents/skills/stop-slop/SKILL.md) | Remove formulaic language from prose. |
+| [writing-style](agents/skills/writing-style/SKILL.md) | Follow the writing style used in public project updates. |
+
 ## setup
 
 ```bash
