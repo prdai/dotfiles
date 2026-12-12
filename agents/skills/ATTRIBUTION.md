@@ -14,14 +14,19 @@ Adapted from [cursor/plugins](https://github.com/cursor/plugins) `pstack`, which
 
 ## anthropics/skills
 
-| Skill | Source |
-|---|---|
-| `doc-coauthoring` | https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md |
+| Skill | Source | License |
+|---|---|---|
+| `doc-coauthoring` | https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md | Unverified (adapted) |
+| `frontend-design` | https://github.com/anthropics/skills/tree/main/skills/frontend-design | Apache 2.0 (`LICENSE.txt` included) |
 
-The source skill folder ships no license file. The upstream README states that
-many skills in the repository are Apache 2.0 and that the examples are for
-demonstration, so the grant for this specific skill is unverified. The vendored
-copy is a rewritten adaptation with attribution, not a relicensed redistribution.
+`frontend-design` is vendored verbatim under the Apache License 2.0 (see
+`frontend-design/LICENSE.txt`).
+
+The `doc-coauthoring` source folder ships no license file. The upstream README
+states that many skills in the repository are Apache 2.0 and that the examples
+are for demonstration, so the grant for `doc-coauthoring` is unverified. The
+vendored copy is a rewritten adaptation with attribution, not a relicensed
+redistribution.
 
 ## License
 

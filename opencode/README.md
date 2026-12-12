@@ -81,6 +81,7 @@ repo skills are not duplicated outside `agents/skills/`.
 | `better-ui` | jakubkrehel/skills (MIT) | values-first UI polish: concentric radii, optical alignment, surfaces, icons, hit areas |
 | `emil-design-eng` | emilkowalski/skills (MIT) | Emil Kowalski's design-engineering philosophy and taste |
 | `apple-design` | emilkowalski/skills (MIT) | Apple's fluid-interface motion and interaction principles for the web |
+| `frontend-design` | anthropics/skills (Apache 2.0) | distinctive visual design, typography, layout planning, and UI copywriting |
 | `omarchy` | basecamp/omarchy (MIT, system) | Linux desktop / Hyprland / Waybar / Omarchy system config |
 | `diagnose-crash` | basecamp/omarchy (MIT, system) | diagnose a segfault or abort from a systemd-coredump core dump |
 | `figma` | figma/mcp-server-guide + openai/skills curated (Figma Developer Terms), patched locally | umbrella router for design-to-code, screens, design systems, diagrams, specs, and new files; playbooks live under `references/`; terms in `LICENSE.txt` |
