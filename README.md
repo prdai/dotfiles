@@ -32,6 +32,7 @@ From a local checkout, run `npx skills add .` in the repo root.
 | [doc-coauthoring](agents/skills/doc-coauthoring/SKILL.md) | Draft and refine documents with the author. |
 | [emil-design-eng](agents/skills/emil-design-eng/SKILL.md) | Refine component interactions and animation. |
 | [figma](agents/skills/figma/SKILL.md) | Create, review, or implement Figma designs. |
+| [frontend-design](agents/skills/frontend-design/SKILL.md) | Guide visual design, typography, and aesthetic direction for web UI. |
 | [gdocs-web-editing](agents/skills/gdocs-web-editing/SKILL.md) | Edit Google Docs through the browser. |
 | [goal](agents/skills/goal/SKILL.md) | Track and resume a long-running objective. |
 | [karpathy-guidelines](agents/skills/karpathy-guidelines/SKILL.md) | Keep code changes scoped and verifiable. |
