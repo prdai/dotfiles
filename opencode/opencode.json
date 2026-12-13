@@ -84,6 +84,11 @@
       "type": "local",
       "command": ["npx", "-y", "@playwright/mcp@latest", "--extension"],
       "enabled": false
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+      "enabled": false
     }
   },
   "permission": "allow"
