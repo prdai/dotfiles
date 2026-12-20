@@ -18,7 +18,7 @@ From a local checkout, run `npx skills add .` in the repo root.
 
 | skill | purpose |
 |-------|---------|
-| [agent-commit-provenance](agents/skills/agent-commit-provenance/SKILL.md) | Attribute and sign off agent-assisted commits. |
+| [agent-commit-provenance](agents/skills/agent-commit-provenance/SKILL.md) | Attribute agent-assisted commits. |
 | [agent-email](agents/skills/agent-email/SKILL.md) | Work with the configured DearAgent inbox. |
 | [agents-md](agents/skills/agents-md/SKILL.md) | Maintain concise agent instructions. |
 | [apple-design](agents/skills/apple-design/SKILL.md) | Design web interactions with gestures, springs, and reduced motion. |
