@@ -60,7 +60,6 @@ A rebase is a merge of intent, not only of text. Git resolves lines; it does not
 - Do not commit unless the user asks.
 - Do not squash or rewrite history unless the user explicitly asks.
 - Do not stage or commit unrelated files.
-- User review happens on the GitHub PR after committing: do not gate commits on pre-commit review, and do not add `Review:` or `Signed-off-by` trailers unless explicitly requested or required by the repo (e.g. DCO).
 - **Agent attribution follows the `agent-commit-provenance` skill: which `Co-authored-by` each tool gets, plus session and log URL trailers.**
 
 ## Generated Text and Voice

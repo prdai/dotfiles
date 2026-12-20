@@ -50,10 +50,9 @@ feat(cf-stack): add PR preview deploys
 Co-authored-by: Claude <noreply@anthropic.com>
 ```
 
-- Order: session or log URL, then `Co-authored-by` (if the repo or user requires DCO `Signed-off-by`, place it first).
+- Order: session or log URL, then `Co-authored-by`.
 - One contributing tool means one `Co-authored-by` line. Multiple tools mean one line each, no duplicates.
 - A commit with no agent involvement has no co-author trailer.
-- Do not add `Review:` trailers or `Signed-off-by: User`. Review happens on the GitHub PR after committing; add `Signed-off-by` only when explicitly requested or required by the repo (e.g. DCO).
 
 ## Amending and squashing
 
@@ -66,4 +65,4 @@ Co-authored-by: Claude <noreply@anthropic.com>
 - Every contributing tool has exactly one correct trailer.
 - Every tool other than Claude, Antigravity, Gemini CLI, and Cursor maps to Codex.
 - A session URL is present only if the tool printed one.
-- No `Review:` trailer, no `Signed-off-by: User`, no model versions, no attribution prose.
+- No model versions, no attribution prose.
