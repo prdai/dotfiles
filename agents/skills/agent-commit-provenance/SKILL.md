@@ -1,6 +1,6 @@
 ---
 name: agent-commit-provenance
-description: Commit attribution rules for agent-assisted work, covering the Co-authored-by identity each tool gets, when to add session and log URL trailers, and how user review is signed off. Use when writing, amending, squashing, or reviewing commits that an agent contributed to.
+description: Commit attribution rules for agent-assisted work, covering the Co-authored-by identity each tool gets and when to add session and log URL trailers. Use when writing, amending, squashing, or reviewing commits that an agent contributed to.
 ---
 
 # Agent Commit Provenance
@@ -40,12 +40,6 @@ Agent-Logs-URL: <url>
 - `Agent-Logs-URL` for harnesses that expose a run or log URL.
 - Never construct an ID, guess a URL, or reuse one from another commit.
 
-## Review sign-off
-
-- `Signed-off-by: User` when the user has reviewed the change.
-- No review-coverage trailer. Do not write `Review: Limited user review before commit` or a variant. If review was incomplete, say so in chat before committing and let the user decide.
-- Keep `Signed-off-by` when the user asks for it, even if the review was partial.
-
 ## Shape and order
 
 Subject line first, following the repo's commit convention. Trailers go after a blank line:
@@ -53,11 +47,10 @@ Subject line first, following the repo's commit convention. Trailers go after a 
 ```
 feat(cf-stack): add PR preview deploys
 
-Signed-off-by: User
 Co-authored-by: Claude <noreply@anthropic.com>
 ```
 
-- Order: `Signed-off-by`, session or log URL, `Co-authored-by`.
+- Order: session or log URL, then `Co-authored-by`.
 - One contributing tool means one `Co-authored-by` line. Multiple tools mean one line each, no duplicates.
 - A commit with no agent involvement has no co-author trailer.
 
@@ -72,5 +65,4 @@ Co-authored-by: Claude <noreply@anthropic.com>
 - Every contributing tool has exactly one correct trailer.
 - Every tool other than Claude, Antigravity, Gemini CLI, and Cursor maps to Codex.
 - A session URL is present only if the tool printed one.
-- `Signed-off-by: User` is present only when the user reviewed.
-- No `Review:` trailer, no model versions, no attribution prose.
+- No model versions, no attribution prose.
