@@ -10,6 +10,7 @@
         "max_prompt_failures": 10
       }
     ],
+    "opencode-antigravity-auth@2.1.2",
     "opencode-background-agents",
     "opencode-token-tracker",
     "opencode-autotitle",
