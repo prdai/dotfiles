@@ -10,7 +10,7 @@ window-title-font-family="JetBrainsMonoNL Nerd Font Propo"
 window-theme="dark"
 quick-terminal-position="center"
 shell-integration="zsh"
-command = "tmux new-session -A -s main"
+command = "sh -c 'export PATH=/opt/homebrew/bin:$PATH; exec tmux new-session -A -s main'"
 confirm-close-surface = false
 quit-after-last-window-closed = true
 macos-titlebar-style="transparent"
