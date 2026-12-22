@@ -40,7 +40,7 @@
 	email = prdai@users.noreply.github.com
 [credential "https://github.com"]
 	helper = 
-	helper = !MISE_QUIET=1 gh auth git-credential
+	helper = !PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/share/mise/shims\" MISE_QUIET=1 gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !MISE_QUIET=1 gh auth git-credential
+	helper = !PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/share/mise/shims\" MISE_QUIET=1 gh auth git-credential
