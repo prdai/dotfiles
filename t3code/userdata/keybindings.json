@@ -35,6 +35,11 @@
     "when": "!terminalFocus && !previewFocus && (!editableFocus || (composerFocus && composerEmpty))"
   },
   {
+    "key": "ctrl+enter",
+    "command": "thread.steerQueuedMessage",
+    "when": "!terminalFocus && (!editableFocus || composerFocus) && (isMac || !composerFocus || composerEmpty)"
+  },
+  {
     "key": "mod+enter",
     "command": "composer.sendAndNextThread",
     "when": "composerFocus && !draftThreadRoute && !turnRunning"
