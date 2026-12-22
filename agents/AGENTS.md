@@ -117,7 +117,10 @@ A change is not finished at the first edit. What needs updating depends on the c
 Optimize for turnaround time on what the user asks for. The time a requested task takes is a first-class concern, not an afterthought: deliver the same quality, but get there as fast as possible.
 
 - Parallelize aggressively. Run independent tool calls together, fan work out across multiple agents at once, and push long-running commands to the background so the session is never blocked waiting on them.
-- Never block the session. Anything that can run without the next decision goes to the background immediately: long commands, builds, tests, downloads, subagents. The main thread stays free for the user. Block only when the very next step needs the result.
+- Never block the main thread on CLI commands. Only fast, bounded local commands that finish in a few seconds (`git status`, `git diff`, targeted search) run synchronously in the main thread. Anything slow, iterative, or unbounded (builds, test suites, installs, downloads, deploys, migrations, log tailing, servers, multi-step CLI debugging) runs in the background or in a subagent so the main thread stays free for the user.
+- Do not sit in a foreground shell waiting for output. Even when the next step needs the result, start slow commands in the background or in a subagent and let the harness wake the thread on completion.
+- Never run blocking wait, watch, or polling commands in the shell: no `sleep` loops, polling loops, `tail -f`, `gh run watch`, `gh pr checks --watch`, or foreground dev servers. Use harness watches, notifications, or scheduled checks instead.
+- Prevent CLI hangs before running commands. Pass non-interactive flags (`--yes`, `-y`, `--no-pager`, `CI=1`, `GIT_PAGER=cat`), close stdin (`</dev/null`) when a tool can prompt, and wrap network or flaky commands in an explicit timeout (`timeout <duration>`). If a foreground command stalls past a few seconds, background it, delegate it, or stop it and report why.
 - Never trade correctness or the user's stated scope for speed. Fast and wrong is not the goal; fast and right is.
 - Being fast never means agreeing fast. The cheapest correction is the one raised before the code is written.
 
@@ -131,6 +134,7 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 - **Stay in the loop.** Talk to agents between steps: pass new context, answer their questions, steer or re-brief them as work changes. Do not fire and forget.
 - **Check on progress.** Inspect agent traces while they run, not only the final reply: watch their tool activity, steer when they drift, and surface blockers early.
 - **Keep small work inline.** One atomic edit, a quick fix, or anything that depends on the next answer stays on the current thread. Do not spawn an agent just to prove you can.
+- **Keep CLI-heavy work off the main thread.** Delegate build and test loops, installs, deploys, and multi-step shell debugging to a subagent instead of tying up the main thread in CLI commands.
 - **One agent per independent change.** Changes that touch the same file, region, or shared resource run one at a time, so they do not race.
 - **Write self-contained briefs.** Exact scope, repository and paths, constraints, verification step, and report format. A child has none of your context.
 - **Reconcile at the end.** Account for every dispatched change: done, blocked, or dropped with a stated reason. Silently forgetting the last task is a failure.
@@ -154,7 +158,7 @@ Claude is the main thread. Other model families run as subagents, and their outp
 How to spawn a non-Claude subagent:
 
 - **In T3 Code**, use `delegate_task` with the `codex` provider for GPT, `opencode` for the OpenCode Go models, or `antigravity` for Gemini. The child runs as a thread the user can watch.
-- **Elsewhere**, use the CLI. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"`, `opencode run -m opencode-go/<model> "<brief>"`, or `gemini -m gemini-4-neon --approval-mode auto_edit -p "<brief>"`, in the background.
+- **Elsewhere**, use the CLI in the background. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"`, `opencode run -m opencode-go/<model> "<brief>"`, or `gemini -m gemini-4-neon --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
 - Claude subagents use the harness's native tool on `claude-opus-5-5`. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on `claude-opus-5-5` instead. It counts as Claude output for review purposes.
 
 ## Review Rounds
