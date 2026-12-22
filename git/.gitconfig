@@ -40,7 +40,7 @@
 	email = prdai@users.noreply.github.com
 [credential "https://github.com"]
 	helper = 
-	helper = !MISE_QUIET=1 gh auth git-credential
+	helper = "!f() { for d in /opt/homebrew/bin /usr/local/bin \"$HOME/.local/bin\" \"$HOME/.local/share/mise/shims\"; do [ -d \"$d\" ] && case \":$PATH:\" in *\":$d:\"*) ;; *) PATH=\"$PATH:$d\" ;; esac; done; export PATH; MISE_QUIET=1 exec gh auth git-credential \"$@\"; }; f"
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !MISE_QUIET=1 gh auth git-credential
+	helper = "!f() { for d in /opt/homebrew/bin /usr/local/bin \"$HOME/.local/bin\" \"$HOME/.local/share/mise/shims\"; do [ -d \"$d\" ] && case \":$PATH:\" in *\":$d:\"*) ;; *) PATH=\"$PATH:$d\" ;; esac; done; export PATH; MISE_QUIET=1 exec gh auth git-credential \"$@\"; }; f"
