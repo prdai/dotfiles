@@ -4,6 +4,7 @@
   "diffColorScheme": "red-green",
   "chatWidth": "comfortable",
   "htmlPreviewWidth": "chat",
+  "usageLimitsShowUsed": false,
   "effortDisplay": "label",
   "loadBalancingEnabled": true,
   "loadBalancingWeights": {},
@@ -44,7 +45,9 @@
   "fontSmoothing": true,
   "onboardingCompletedAt": "2026-09-23T04:51:36.592Z",
   "githubStarPromptDismissed": true,
+  "labsWarningAccepted": true,
   "persistComposerContextStrip": false,
+  "sharedPanelWidth": false,
   "favorites": [
     {
       "provider": "opencode",
@@ -264,7 +267,9 @@
   "showSkillsInSlashMenu": true,
   "boringSidebarEnabled": false,
   "boringSidebarMultilineRows": false,
+  "threadPopoutWindowsEnabled": false,
   "toolCallVisibility": "showAll",
+  "openThreadsAtLastUserMessage": false,
   "screenReaderAnnouncements": "status",
   "screenReaderWindowTitle": false,
   "threadDetailsUsageEnabled": false,
@@ -277,7 +282,9 @@
   },
   "threadDetailsOrder": [],
   "sidebarRowLayout": {},
+  "sidebarRowLayoutSetAt": "",
   "sidebarWorkingShelfEnabled": false,
+  "sidebarThreadGroupTint": true,
   "sidebarProjectGroupingMode": "repository",
   "sidebarProjectGroupingOverrides": {},
   "sidebarProjectSortOrder": "updated_at",
@@ -286,6 +293,16 @@
   "voiceMicrophone": "",
   "voiceMicrophones": [],
   "voiceShortcutMode": "auto",
+  "readAloud": {
+    "provider": "off",
+    "environmentId": null,
+    "model": "",
+    "voice": "",
+    "speed": 1,
+    "language": "auto",
+    "skipCodeBlocks": true,
+    "backgroundPlayback": true
+  },
   "speechLanguage": "auto",
   "speechTranslateToEnglish": false,
   "speechCustomWords": [],
@@ -308,5 +325,6 @@
   "snapShotFlash": true,
   "snapShotAnimations": true,
   "wordWrap": true,
+  "broadcastMode": false,
   "mathRenderingEnabled": true
 }
