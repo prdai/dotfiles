@@ -69,20 +69,12 @@
     },
     "drawio": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@drawio/mcp"
-      ],
+      "command": ["npx", "-y", "@drawio/mcp"],
       "enabled": true
     },
     "codex-connectors": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@wileai/codex-connectors-mcp@0.2.0"
-      ],
+      "command": ["npx", "-y", "@wileai/codex-connectors-mcp@0.2.0"],
       "enabled": true,
       "environment": {
         "CODEX_CONNECTORS_MODE": "compact",
@@ -91,21 +83,12 @@
     },
     "playwright": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@playwright/mcp@latest",
-        "--extension"
-      ],
+      "command": ["npx", "-y", "@playwright/mcp@latest", "--extension"],
       "enabled": false
     },
     "chrome-devtools": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "chrome-devtools-mcp@latest"
-      ],
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
       "enabled": false
     }
   },
