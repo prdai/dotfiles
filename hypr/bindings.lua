@@ -39,3 +39,8 @@ o.bind("SUPER + SHIFT + W", "Typora", { launch = "typora --enable-wayland-ime" }
 -- the existing window.
 hl.unbind("SUPER + SHIFT + F")
 o.bind("SUPER + SHIFT + F", "File manager", { tui = "yazi", focus = true })
+
+-- Lid close: keep clamshell display handling but skip the lock screen so
+-- opening the lid resumes straight to the desktop.
+hl.unbind("switch:on:Lid Switch")
+o.bind("switch:on:Lid Switch", nil, "omarchy-hyprland-monitor-clamshell", { locked = true })

@@ -15,3 +15,16 @@ EnumerateSkipFirst=False
 
 # Unbound: alternate trigger, unused here.
 [Hotkey/AltTriggerKeys]
+
+[Hotkey/ActivateKeys]
+0=Henkan
+
+[Hotkey/DeactivateKeys]
+0=Muhenkan
+
+[Hotkey/EnumerateGroupForwardKeys]
+
+[Hotkey/EnumerateGroupBackwardKeys]
+
+[Behavior]
+ActiveByDefault=False
