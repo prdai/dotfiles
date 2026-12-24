@@ -1,5 +1,4 @@
 #!/usr/bin/python3
-"""Keep NVIDIA GPU fans running at a configured floor with a thermal ramp via NVML."""
 
 from __future__ import annotations
 
