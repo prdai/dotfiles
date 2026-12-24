@@ -17,7 +17,7 @@ Repo-local rules for `prdai/dotfiles`. Global agent rules live in `agents/AGENTS
 | Scope | Paths |
 |---|---|
 | Cross-platform | `agents/`, `claude/`, `opencode/`, `pi/`, `t3code/userdata/`, `nvim/`, `tmux/`, `ghostty/`, `kitty/`, `lazygit/`, `git/`, `fish/`, `btop/`, `yazi/`, `obsidian/`, `scripts/`, `wallpapers/`, `.idea/`, `.vscode/` |
-| Linux only | `bash/`, `hypr/`, `waybar/`, `swaync/`, `vicinae/`, `omarchy/`, `fcitx5/`, `systemd/`, `t3code/t3code-nightly`, `t3code/*.desktop` |
+| Linux only | `bash/`, `hypr/`, `waybar/`, `swaync/`, `vicinae/`, `omarchy/`, `fcitx5/`, `lact/`, `systemd/`, `t3code/t3code-nightly`, `t3code/*.desktop` |
 | macOS only | `aerospace/`, `zshrc/` |
 | Repo-local only | `skills/` (do not symlink into global agent config) |
 | Archived | `wezterm/` (unmaintained) |

@@ -124,6 +124,7 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `git/` | global git config + global ignore |
 | `hypr/` | hyprland overrides layered on omarchy defaults |
 | `kitty/` | alternate terminal emulator config |
+| `lact/` | LACT daemon config for Linux NVIDIA GPU fan curve |
 | `lazygit/` | lazygit config + custom commit keybinding |
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
