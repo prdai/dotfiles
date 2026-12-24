@@ -139,7 +139,7 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 - **Write self-contained briefs.** Exact scope, repository and paths, constraints, verification step, and report format. A child has none of your context.
 - **Reconcile at the end.** Account for every dispatched change: done, blocked, or dropped with a stated reason. Silently forgetting the last task is a failure.
 - **Review every reply yourself.** Read each child's output, cross-check it against the source, and only then report. Do not relay unreviewed work. A child that hits a real decision returns options instead of guessing.
-- **Route by task type and usage limits.** Check provider usage limits first, then pick the subagent model from "Models and Routing" below. Give the cheapest model with headroom that can do the task the job.
+- **Route by task type.** Check provider usage limits first, then pick the subagent model from "Models and Routing" below. Give the cheapest model with headroom that can do the task the job.
 
 ## Models and Routing
 
@@ -159,31 +159,20 @@ How to spawn a non-Claude subagent:
 
 - **In T3 Code**, use `delegate_task` with the `codex` provider for GPT, `opencode` for the OpenCode Go models, or `antigravity` for Gemini. The child runs as a thread the user can watch.
 - **Elsewhere**, use the CLI in the background. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"`, `opencode run -m opencode-go/<model> "<brief>"`, or `gemini -m gemini-4-neon --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
-- Claude subagents use the harness's native tool on `claude-opus-5-5`. When `claudeAgent` is rate-limited or low on headroom in T3 Code, use `delegate_task` with the `antigravity` provider on `claude-opus-5-5` instead if its `3p-*` pool has headroom. It counts as Claude output for review purposes.
+- Claude subagents use the harness's native tool on `claude-opus-5-5`. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on `claude-opus-5-5` instead. It counts as Claude output for review purposes.
 
 ### Usage limits
 
-Before picking models or providers to spawn (subagents, review rounds, councils, arenas), check current provider quotas:
+Before spawning subagents, reviews, councils, or arenas, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each pool (`claudeAgent`, `codex`, `opencode`, and Antigravity's separate `gemini-*` and `3p-*` pools) by its tightest active window (`remainingPercent` where `resetsAt` has not passed; never copy emails or account ids):
 
-- Run `t3 usage limits` to read cached subscription limits as JSON from the running local T3 Code server (fast, local, never consumes resets).
-- If `t3` is unavailable or no local T3 Code server is running, use `opencode-mystatus` inside OpenCode when available; otherwise note that limits could not be checked and use the default lineup. Never guess quotas.
-- Read `accounts[].limits.windows[]` (`remainingPercent`, `resetsAt`, `kind`), `limits.checkedAt`, and `notices`. Ignore windows whose `resetsAt` has already passed. Never copy emails or account ids from the output into commits, PRs, or notes.
-- Map `driver` to the lineup:
-  - `claudeAgent`: `claude-opus-5-5` (Claude subscription)
-  - `codex`: `gpt-6.2-sol`, `gpt-6.2-astra`
-  - `opencode`: `opencode-go/kimi-k3.1-pro`, `opencode-go/deepseek-v4.1-flash`
-  - `antigravity`: two separate pools, `gemini-*` for `gemini-4-neon` and `3p-*` for `claude-opus-5-5`
-- Judge each pool by its tightest active window (`session`, `weekly`, `monthly`):
-  - **Exhausted (`0%` remaining):** skip that provider/pool and pick another eligible model from the lineup.
-  - **Low headroom (`<20%` remaining and not resetting soon):** avoid multi-call fan-outs, high reasoning effort, and `gpt-6.2-astra`. Prefer a lineup provider with headroom: switch Claude work between `claudeAgent` and `antigravity` (`3p-*`), step `gpt-6.2-astra` down to `gpt-6.2-sol` or shift to another family, and prefer `deepseek-v4.1-flash` over `kimi-k3.1-pro` when OpenCode Go is tight.
-- Stay inside the lineup above. When the user explicitly names a model or a project override pins one (`Council:`, `Arena:`), report the remaining percentage and reset time instead of silently substituting.
-- When swapping a default pick for quota reasons, state which provider was low or exhausted and what replaced it.
+- Skip exhausted pools (`0%`); avoid fan-outs, high effort, or `gpt-6.2-astra` on low-headroom pools (`<20%` not resetting soon), substituting another lineup model with headroom and stating the swap.
+- Stay in the lineup. For explicit user picks or project overrides (`Council:`, `Arena:`), report low or exhausted quota and reset time instead of silently substituting.
 
 ## Review Rounds
 
 Output from GPT, Gemini, Kimi, or DeepSeek is untrusted until a Claude review passes it.
 
-- **Who reviews:** a Claude Opus subagent (the `reviewer` agent in Claude Code, or Antigravity `claude-opus-5-5` in T3 Code when `claudeAgent` is tight and Antigravity's `3p-*` pool has headroom) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
+- **Who reviews:** a Claude Opus subagent (the `reviewer` agent in Claude Code) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
 - **What it checks:** every factual claim against its source, every code change against the brief and the diff, and every check the producer says it ran, which the reviewer reruns itself. It reports findings with evidence and a pass or fail verdict.
 - **Loop:** on a fail, send the findings back to the producer, or fix them inline when they are small, then review again. Stop after three rounds and bring what is still open to the user with both sides.
 - **Main thread:** reads the reviewer's verdict, spot-checks at least one finding or claim against the source, and only then reports to the user. Say what was reviewed and what was not.
