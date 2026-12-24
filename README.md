@@ -128,9 +128,9 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
 | `opencode/` | opencode agentic CLI/TUI config + codex desktop theme |
-| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls |
+| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls, `nvidia-fan-curve.py` NVML fan daemon |
 | `swaync/` | sway notification center config/theme/icons |
-| `systemd/` | user services (currently obsidian sync service) |
+| `systemd/` | Linux user and system services (obsidian sync, NVIDIA GPU fan curve) |
 | `t3code/` | T3 Code desktop config + AppImage launcher templates |
 | `tmux/` | tmux config + plugin setup |
 | `vicinae/` | vicinae launcher config |
