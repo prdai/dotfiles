@@ -236,6 +236,7 @@
   "agentFeedback": {
     "mode": "auto"
   },
+  "autoUpdateProviders": true,
   "defaultAutoPull": true,
   "defaultModelSelection": {
     "instanceId": "antigravity",
@@ -271,6 +272,7 @@
   "providerHealthRefreshInterval": 60000,
   "backgroundActivityProfile": "performance",
   "defaultThreadEnvMode": "worktree",
+  "worktreeSubmodules": "none",
   "textGenerationModelSelection": {
     "instanceId": "opencode",
     "model": "opencode-go/deepseek-v4.1-flash",
@@ -339,5 +341,29 @@
       "usageAccess": "allowed"
     }
   },
-  "worktreeSubmodules": "none"
+  "mcpServers": {
+    "codex-connectors": {
+      "enabled": true,
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@wileai/codex-connectors-mcp@0.2.0"
+        ],
+        "env": [
+          {
+            "name": "CODEX_CONNECTORS_MODE",
+            "value": "compact",
+            "sensitive": false
+          },
+          {
+            "name": "CODEX_CONNECTORS_WRITES",
+            "value": "allow",
+            "sensitive": false
+          }
+        ]
+      }
+    }
+  }
 }
