@@ -139,7 +139,7 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 - **Write self-contained briefs.** Exact scope, repository and paths, constraints, verification step, and report format. A child has none of your context.
 - **Reconcile at the end.** Account for every dispatched change: done, blocked, or dropped with a stated reason. Silently forgetting the last task is a failure.
 - **Review every reply yourself.** Read each child's output, cross-check it against the source, and only then report. Do not relay unreviewed work. A child that hits a real decision returns options instead of guessing.
-- **Route by task type.** Pick the subagent model from "Models and Routing" below. Give the cheapest model that can do the task the job.
+- **Route by task type.** Check provider usage limits first, then pick the subagent model from "Models and Routing" below. Give the cheapest model with headroom that can do the task the job.
 
 ## Models and Routing
 
@@ -160,6 +160,13 @@ How to spawn a non-Claude subagent:
 - **In T3 Code**, use `delegate_task` with the `codex` provider for GPT, `opencode` for the OpenCode Go models, or `antigravity` for Gemini. The child runs as a thread the user can watch.
 - **Elsewhere**, use the CLI in the background. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"`, `opencode run -m opencode-go/<model> "<brief>"`, or `gemini -m gemini-4-neon --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
 - Claude subagents use the harness's native tool on `claude-opus-5-5`. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on `claude-opus-5-5` instead. It counts as Claude output for review purposes.
+
+### Usage limits
+
+Before spawning subagents, reviews, councils, or arenas, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each provider pool by its tightest active window (`remainingPercent` where `resetsAt` has not passed; check separate pools when a provider splits them, and never copy emails or account ids):
+
+- Skip exhausted pools (`0%`); avoid fan-outs, high effort, or expensive tiers on low-headroom pools (`<20%` not resetting soon), substituting another lineup model with headroom and stating the swap.
+- Stay in the lineup. For explicit user picks or project overrides (`Council:`, `Arena:`), report low or exhausted quota and reset time instead of silently substituting.
 
 ## Review Rounds
 
