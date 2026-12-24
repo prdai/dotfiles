@@ -143,36 +143,38 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 
 ## Models and Routing
 
-Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Use only these models. Do not use or suggest anything else, including GitHub Copilot, NVIDIA NIM, or older Claude, GPT, and DeepSeek ids.
+Claude is the main thread. Other model families run as subagents, and their output is reviewed before it is trusted. Do not hardcode specific model names or versions; discover the models currently available in your configured providers at runtime and pick the best fit for the job and remaining quota. Do not use or suggest unconfigured providers (such as GitHub Copilot or NVIDIA NIM) or older model generations when current ones are available.
 
-| Model | Account | Job |
+- **In T3 Code**, call `orchestrator_capabilities` once per thread before the first `delegate_task` to read the live provider and model catalog, alongside `t3 usage limits`.
+- **Elsewhere**, inspect the models available in the installed harness or CLI (for example `opencode models` or the harness's configured catalog/default) before picking a model id.
+
+| Job | Preferred provider / account | Model choice from live catalog |
 |---|---|---|
-| `claude-opus-5-5` | Claude subscription | Main thread in every harness, Claude subagents, and the reviewer for all non-Claude output |
-| `claude-opus-5-5` | Antigravity (Google AI) | Same model on a second quota: Claude subagents and reviews when the Claude subscription is rate-limited |
-| `gemini-4-neon` | Antigravity (Google AI) | Long context and multimodal: whole-repo reads, long docs, screenshots and video |
-| `gpt-6.2-sol` | ChatGPT Pro | Code: well-specified implementation, refactors, tests |
-| `gpt-6.2-astra` | ChatGPT Pro | Hard code: design-heavy changes, tricky debugging. About 4x Sol's API price, so use it only when Sol falls short |
-| `opencode-go/kimi-k3.1-pro` | OpenCode Go | Research: docs, library behavior, multi-source synthesis |
-| `opencode-go/deepseek-v4.1-flash` | OpenCode Go | Cheap lookups: scouting, grep-and-summarize, classification, titles |
+| Main thread, Claude subagents, and reviews of other families | Claude subscription (fallback: Antigravity when rate-limited) | Flagship current Claude model |
+| Long context and multimodal: whole-repo reads, long docs, screenshots, video | Antigravity (Google AI) | Current long-context / multimodal model |
+| Code: well-specified implementation, refactors, tests | ChatGPT Pro (`codex`) | Standard current coding model |
+| Hard code: design-heavy changes, tricky debugging | ChatGPT Pro (`codex`) | Higher-tier coding/reasoning model, only when the standard tier falls short or the task warrants higher quota cost |
+| Research: docs, library behavior, multi-source synthesis | OpenCode Go (`opencode`) | Strongest current research/reasoning model |
+| Cheap lookups: scouting, grep-and-summarize, classification, titles | OpenCode Go (`opencode`), or a fast tier on any provider with headroom | Cheapest, fastest current model |
 
-How to spawn a non-Claude subagent:
+How to spawn a subagent:
 
-- **In T3 Code**, use `delegate_task` with the `codex` provider for GPT, `opencode` for the OpenCode Go models, or `antigravity` for Gemini. The child runs as a thread the user can watch.
-- **Elsewhere**, use the CLI in the background. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m gpt-6.2-sol --sandbox workspace-write "<brief>"`, `opencode run -m opencode-go/<model> "<brief>"`, or `gemini -m gemini-4-neon --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
-- Claude subagents use the harness's native tool on `claude-opus-5-5`. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on `claude-opus-5-5` instead. It counts as Claude output for review purposes.
+- **In T3 Code**, use `delegate_task` with the provider (`codex`, `opencode`, `antigravity`, etc.) and model id chosen from `orchestrator_capabilities`. The child runs as a thread the user can watch.
+- **Elsewhere**, use the CLI in the background with a model id available in that harness. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m <model> --sandbox workspace-write "<brief>"`, `opencode run -m <model> "<brief>"`, or `gemini -m <model> --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
+- Claude subagents use the harness's native tool on the current flagship Claude model. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on a current Claude model instead. It counts as Claude output for review purposes.
 
 ### Usage limits
 
 Before spawning subagents, reviews, councils, or arenas, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each provider pool by its tightest active window (`remainingPercent` where `resetsAt` has not passed; check separate pools when a provider splits them, and never copy emails or account ids):
 
-- Skip exhausted pools (`0%`); avoid fan-outs, high effort, or expensive tiers on low-headroom pools (`<20%` not resetting soon), substituting another lineup model with headroom and stating the swap.
-- Stay in the lineup. For explicit user picks or project overrides (`Council:`, `Arena:`), report low or exhausted quota and reset time instead of silently substituting.
+- Skip exhausted pools (`0%`); avoid fan-outs, high effort, or expensive tiers on low-headroom pools (`<20%` not resetting soon), substituting another available model from a configured provider pool with headroom and stating the swap.
+- Stay within configured providers. For explicit user picks or project overrides (`Council:`, `Arena:`), report low or exhausted quota and reset time instead of silently substituting.
 
 ## Review Rounds
 
-Output from GPT, Gemini, Kimi, or DeepSeek is untrusted until a Claude review passes it.
+Output from non-Claude model families is untrusted until a Claude review passes it.
 
-- **Who reviews:** a Claude Opus subagent (the `reviewer` agent in Claude Code) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
+- **Who reviews:** a flagship Claude subagent (the `reviewer` agent in Claude Code) that did not produce the work. It gets the brief, the output, and the paths to check against. It never gets the producer's own claims of success as evidence.
 - **What it checks:** every factual claim against its source, every code change against the brief and the diff, and every check the producer says it ran, which the reviewer reruns itself. It reports findings with evidence and a pass or fail verdict.
 - **Loop:** on a fail, send the findings back to the producer, or fix them inline when they are small, then review again. Stop after three rounds and bring what is still open to the user with both sides.
 - **Main thread:** reads the reviewer's verdict, spot-checks at least one finding or claim against the source, and only then reports to the user. Say what was reviewed and what was not.

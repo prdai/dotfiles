@@ -24,13 +24,16 @@ Every candidate gets the same prompt, so the prompt is the contract.
      `delegate_task`, then check provider usage limits per `AGENTS.md` →
      "Usage limits" (`t3 usage limits`) before choosing models, counts, and
      reasoning effort.
-   - Default trio, one candidate per provider: Claude `claude-opus-5-5`, Codex
-     `gpt-6.2-sol`, OpenCode Go `opencode-go/kimi-k3.1-pro`. Runners come only
-     from the lineup in `AGENTS.md` → "Models and Routing".
-   - If a default provider pool is exhausted (`0%` remaining) or low on headroom
-     (`<20%` on an active window not resetting soon), swap that slot to another
-     lineup model on a provider pool with headroom. Do not fan out multiple
-     copies or high reasoning effort on a low-headroom provider.
+   - Default trio: pick three capable models across distinct configured
+     providers from the live `orchestrator_capabilities` catalog (one candidate
+     per provider, matched to the task per `AGENTS.md` → "Models and Routing").
+     Runners come only from configured providers in `AGENTS.md` → "Models and
+     Routing".
+   - If a preferred provider pool is exhausted (`0%` remaining) or low on
+     headroom (`<20%` on an active window not resetting soon), swap that slot to
+     another currently-available model on a configured provider pool with
+     headroom. Do not fan out multiple copies or high reasoning effort on a
+     low-headroom provider.
    - A project overrides the trio in its `AGENTS.md` with
      `Arena: providerInstanceId:model:option=value, ...`. Use the override when it
      is in context.
@@ -62,21 +65,19 @@ dropout.
 
 ## Phase C: Cross-judge
 
-After all candidates complete, spawn one read-only judge. The judge must come
-from a provider other than the one running this agent, choosing a provider pool
-with headroom from the Phase A usage check (or a fresh `t3 usage limits` check)
-and stepping down or switching to another non-parent lineup provider if the
-preferred judge's pool is tight or exhausted.
+After all candidates complete, spawn one read-only judge. Pick a strong
+reasoning model from the live catalog on a configured provider other than the
+one running this agent, choosing a provider pool with headroom from the Phase A
+usage check (or a fresh `t3 usage limits` check) and stepping down or switching
+to another non-parent provider if the first choice's pool is tight or exhausted.
 
-- Parent on Claude: prefer Codex `gpt-6.2-astra`, then OpenCode Go
-  `opencode-go/kimi-k3.1-pro`.
-- Parent on Codex or OpenCode Go: prefer Claude `claude-opus-5-5`.
+Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`
+using a model available in that provider's CLI.
 
-Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`.
-
-If the parent's model cannot be determined, try the providers in catalog order
-and say the vendor check did not run. If every candidate judge provider is
-unavailable, skip the judge, pick the base alone in Phase D, and say so.
+If the parent's provider cannot be determined, try configured providers in
+catalog order and say the vendor check did not run. If every candidate judge
+provider is unavailable, skip the judge, pick the base alone in Phase D, and
+say so.
 
 The judge sees the rubric and the candidates by path label only, scores each
 criterion, and recommends a base with rationale. It must not edit files or run
