@@ -20,11 +20,11 @@ One trailer per tool that actually contributed. Use the official identity, never
 | Cursor | `Co-authored-by: Cursor <cursoragent@cursor.com>` |
 | Everything else | `Co-authored-by: Codex <codex@openai.com>` |
 
-- Attribute the harness, not the model. Claude Opus run through Antigravity gets the Antigravity line, not the Claude one.
+- Attribute the harness, not the model. A Claude model run through Antigravity gets the Antigravity line, not the Claude one.
 - Antigravity uses `antigravity@google.com` when asked to co-author, and GitHub links it to `@antigravity-google-bot`.
 - Gemini CLI writes no trailer of its own, and no `@google.com` address links to a GitHub account. `gemini-code-assist[bot]` is Google's own Gemini GitHub app, so its noreply address renders the Gemini avatar. Do not use `gemini@google.com` or `noreply@google.com`.
 - OpenCode, pi, and unknown harnesses have no official identity of their own. Attribute them to Codex.
-- Drop variants such as `Claude Sonnet 5`, `Claude Opus 4.8 (1M context)`, and `OpenAI Codex`. Same tool, same line.
+- Drop model tiers, versions, context qualifiers, and vendor prefixes (for example, `Claude <tier> <version> (1M context)` or `OpenAI Codex`). Same tool, same line.
 - Never attribute a tool that did not touch the commit. Never add attribution prose such as "Generated with ..."; the `writing-style` skill bans it.
 
 ## Session and log trailers
@@ -57,7 +57,7 @@ Co-authored-by: Claude <noreply@anthropic.com>
 ## Amending and squashing
 
 - Rebase and squash keep every distinct contributing tool, then dedupe.
-- Normalize off-spec lines while amending: `Claude Sonnet 5 <noreply@anthropic.com>` becomes `Claude <noreply@anthropic.com>`, `pi <pi@local>` becomes `Codex <codex@openai.com>`.
+- Normalize off-spec lines while amending: tiered or versioned identities such as `Claude <model> <noreply@anthropic.com>` become `Claude <noreply@anthropic.com>`, `pi <pi@local>` becomes `Codex <codex@openai.com>`.
 - Do not rewrite history to add trailers unless the user asks.
 
 ## Checklist before committing

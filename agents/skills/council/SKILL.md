@@ -38,39 +38,33 @@ implementation and explore new ideas, skip fixes to code being replaced.
 
 ## Voices
 
-Every voice runs through `~/.dotfiles/scripts/ask-model.sh`, which routes by
-model id to Claude Code, Codex, Gemini CLI, or opencode, each in read-only mode.
-In T3 Code, voices routed to an alternate provider (such as Antigravity) run via
-read-only `delegate_task` instead of `ask-model.sh`.
+Discover available providers and models at runtime (`orchestrator_capabilities`
+in T3 Code, or installed CLI catalogs such as `opencode models` outside T3
+Code) and pick four voices from distinct model families across the configured
+providers in `AGENTS.md` → "Models and Routing". Balance strong reasoning
+models with a fast/cheap voice where quota or cost warrants it.
 
-| Voice | Account | Model | Notes |
-|---|---|---|---|
-| 1 | Claude subscription | `claude-opus-5-5` | fresh headless session, no chair context |
-| 2 | ChatGPT Pro | `gpt-6.2-sol` | through Codex, read-only sandbox |
-| 3 | OpenCode Go | `opencode-go/kimi-k3.1-pro` | slowest; minutes are normal |
-| 4 | OpenCode Go | `opencode-go/deepseek-v4.1-flash` | cheapest and fastest voice |
+In T3 Code, voices run via read-only `delegate_task` on the chosen providers
+and models (or through `~/.dotfiles/scripts/ask-model.sh <model>` for CLI-backed
+voices). Outside T3 Code, every voice runs through
+`~/.dotfiles/scripts/ask-model.sh <model>`, which routes by model id prefix to
+Claude Code, Codex, Gemini CLI, or opencode in read-only mode.
 
-The four voices are four unrelated families: Claude, GPT, Kimi, and DeepSeek. The
-Claude voice is a separate session, so it shares no context with the chair, but
-it does share the chair's training. Keep that in mind when it sides with the
-chair.
+Any voice from the same family as the chair runs in a fresh session with no
+chair context, but still shares the chair's training. Keep that in mind when it
+sides with the chair.
 
-A project overrides the lineup in its `AGENTS.md` with:
-
-```
-Council: model, model, model, model
-```
-
-Members are `ask-model.sh` model ids, for example:
+A project overrides the selection in its `AGENTS.md` with:
 
 ```
-Council: claude-opus-5-5, gpt-6.2-astra, opencode-go/kimi-k3.1-pro, opencode-go/deepseek-v4.1-flash
+Council: <model-1>, <model-2>, <model-3>, <model-4>
 ```
 
-Use the override when it is in context. If the user names council members, use
-those. Members must come from the lineup in `AGENTS.md` → "Models and Routing".
-The chair is the agent reading this skill. Never delegate the chair. If a
-named member is unavailable, report it instead of substituting.
+Members are model ids available in `delegate_task` or `ask-model.sh`. Use the
+override when it is in context. If the user names council members, use those.
+Members must come from configured providers in `AGENTS.md` → "Models and
+Routing". The chair is the agent reading this skill. Never delegate the chair.
+If a named member is unavailable, report it instead of substituting.
 
 ### Usage limits
 
@@ -78,14 +72,15 @@ Before finalizing voices, check provider quotas per `AGENTS.md` → "Usage limit
 (`t3 usage limits`). A two-round council makes two calls per voice (multiply by
 the number of voices sharing a provider).
 
-- If a default voice's provider pool is exhausted (`0%` remaining) or low on
+- If a preferred voice's provider pool is exhausted (`0%` remaining) or low on
   headroom (`<20%` on an active window not resetting soon), substitute another
-  model from the `AGENTS.md` lineup on a provider pool with headroom while
+  currently-available model on a configured provider pool with headroom while
   preserving family diversity.
 - If a `Council:` override or user-named member sits on an exhausted or
   low-headroom provider, report the remaining percentage and reset time and wait
   for the user to confirm or name a substitute instead of swapping silently.
-- If limits cannot be read, note that and proceed with the default lineup.
+- If limits cannot be read, note that and proceed with the best available
+  diverse set of voices.
 
 ## Build the blind input
 
@@ -125,17 +120,17 @@ Run all four in parallel, one background job each:
 mkdir -p /tmp/council
 brief=/tmp/council/brief.md
 ask=~/.dotfiles/scripts/ask-model.sh
-"$ask" claude-opus-5-5 < "$brief" > /tmp/council/voice-1.md 2> /tmp/council/voice-1.err &
-"$ask" gpt-6.2-sol < "$brief" > /tmp/council/voice-2.md 2> /tmp/council/voice-2.err &
-"$ask" opencode-go/kimi-k3.1-pro < "$brief" > /tmp/council/voice-3.md 2> /tmp/council/voice-3.err &
-"$ask" opencode-go/deepseek-v4.1-flash < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
+"$ask" "$VOICE_1" < "$brief" > /tmp/council/voice-1.md 2> /tmp/council/voice-1.err &
+"$ask" "$VOICE_2" < "$brief" > /tmp/council/voice-2.md 2> /tmp/council/voice-2.err &
+"$ask" "$VOICE_3" < "$brief" > /tmp/council/voice-3.md 2> /tmp/council/voice-3.err &
+"$ask" "$VOICE_4" < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
 wait
 ```
 
-No voice caps tokens; each runs to its own stop. Kimi is the slowest by far;
-several minutes is normal, not a hang. If a call exits non-zero, its error sits
-in that voice's `.err` file: report it and continue with the others. Do not
-retry more than once.
+No voice caps tokens; each runs to its own stop. Reasoning-heavy or
+remote-hosted voices can take several minutes; that is normal, not a hang. If a
+call exits non-zero, its error sits in that voice's `.err` file: report it and
+continue with the others. Do not retry more than once.
 
 Keep the four outputs separate and labelled by voice. If one provider cannot run
 at all (Claude, Codex, or opencode not logged in, network down), report that
@@ -213,10 +208,10 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Claude Opus 5.5 | 7/10 | 9/10 |
-| GPT 6.2 Sol | 7/10 | 9/10 |
-| Kimi K3.1 Pro | 7/10 | 9/10 |
-| DeepSeek v4.1 Flash | 8/10 | 9/10 |
+| <model 1> | 7/10 | 9/10 |
+| <model 2> | 7/10 | 9/10 |
+| <model 3> | 7/10 | 9/10 |
+| <model 4> | 8/10 | 9/10 |
 ```
 
 Use the real delegate names. If a delegate gives no score, write `no score`; do
@@ -237,10 +232,11 @@ Retry a failed voice at most once.
 ## Cost
 
 Eight model calls across a two-round pass: four independent answers, then four
-reviews. Opus draws on the Claude subscription and GPT Sol on ChatGPT Pro. Kimi
-and DeepSeek bill OpenCode Go per token; Kimi costs the most of the two. Do not run the council twice for the same decision without new evidence. If
-a model is unavailable or out of quota, report the gap instead of reaching for a
-model outside the lineup. Check `t3 usage limits` before proposing or running a
-pass.
+reviews. Subscription-backed providers draw from their active quota windows;
+metered providers (such as OpenCode Go) bill per token, with larger reasoning
+models costing more than fast tiers. Do not run the council twice for the same
+decision without new evidence. If a model is unavailable or out of quota,
+report the gap instead of reaching for an unconfigured provider. Check
+`t3 usage limits` before proposing or running a pass.
 
 Origin: adapted from Karpathy's LLM Council by way of aiwithremy/claude-skills-llm-council and gcpdev/llm-council-skill, merged with t3dotgg/tstack council.
