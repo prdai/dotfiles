@@ -21,19 +21,28 @@ Every candidate gets the same prompt, so the prompt is the contract.
    The rubric is your picker's tool in Phase D. Candidates only see the task.
 3. Pick the runners.
    - Call `orchestrator_capabilities` once per thread before the first
-     `delegate_task`, then choose models from its catalog.
+     `delegate_task`, then check provider usage limits per `AGENTS.md` →
+     "Usage limits" (`t3 usage limits`) before choosing models, counts, and
+     reasoning effort.
    - Default trio, one candidate per provider: Claude `claude-opus-5-5`, Codex
      `gpt-6.2-sol`, OpenCode Go `opencode-go/kimi-k3.1-pro`. Runners come only
      from the lineup in `AGENTS.md` → "Models and Routing".
+   - If a default provider is exhausted (`0%` remaining) or low on headroom
+     (`<20%` on an active window not resetting soon), swap that slot to another
+     lineup provider with headroom (for example, Antigravity `gemini-4-neon`, or
+     Antigravity `claude-opus-5-5` when `claudeAgent` is tight and `3p-*` has
+     headroom). Do not fan out multiple copies or high reasoning effort on a
+     low-headroom provider.
    - A project overrides the trio in its `AGENTS.md` with
      `Arena: providerInstanceId:model:option=value, ...`. Use the override when it
      is in context.
-   - If the user names runners, use those. If a named provider or model is
-     unavailable, report it instead of substituting.
+   - If the user names runners, use those. If a named or overridden provider or
+     model is unavailable, exhausted, or critically low on quota, report it with
+     the remaining percentage and reset time instead of substituting silently.
    - Spawn more runners when the arena covers multiple design directions. Use the
      same model N times when the work is generation-bound rather than
      judgment-sensitive.
-   - Set reasoning level and speed per runner to fit the job.
+   - Set reasoning level and speed per runner to fit the job and remaining quota.
 4. Give each candidate its own output location. Use `isolation: "worktree"` on
    `delegate_task` so candidates cannot see or clobber each other's edits. If
    worktrees are unavailable, use `/tmp/arena-<slug>/candidate-<n>/`.
@@ -56,11 +65,15 @@ dropout.
 ## Phase C: Cross-judge
 
 After all candidates complete, spawn one read-only judge. The judge must come
-from a provider other than the one running this agent.
+from a provider other than the one running this agent, picking one with headroom
+from the usage check in Phase A (or a fresh `t3 usage limits` check):
 
-- Parent on Claude: prefer Codex `gpt-6.2-astra`, then OpenCode Go
-  `opencode-go/kimi-k3.1-pro`.
-- Parent on Codex or OpenCode Go: prefer Claude `claude-opus-5-5`.
+- Parent on Claude: prefer Codex `gpt-6.2-astra` (step down to `gpt-6.2-sol` or
+  pick OpenCode Go `opencode-go/kimi-k3.1-pro` or Antigravity `gemini-4-neon` if
+  Codex is tight or exhausted).
+- Parent on Codex, OpenCode Go, or Antigravity Gemini: prefer Claude
+  `claude-opus-5-5` on whichever of `claudeAgent` or Antigravity (`3p-*`) has
+  more headroom while staying off the parent's provider.
 
 Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`.
 
@@ -128,6 +141,7 @@ One synthesized artifact, plus a short synthesis note alongside it:
 - each graft with its source candidate
 - what was rejected and why
 - convergence or dropouts
+- any quota-driven runner or judge swaps (or that usage limits could not be checked)
 - the verification result
 
 Origin: adapted from cursor/plugins pstack arena for this repo's providers and

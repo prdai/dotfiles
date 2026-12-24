@@ -22,10 +22,12 @@ Convene only when at least one is true:
 Do not convene for routine edits, formatting, single-file fixes, factual
 lookups, brainstorming without stakes, or anything cheap to reverse.
 
-The agent proposes, the user confirms. State which criterion matched and the cost
-(four voices, two rounds, eight model calls across the Claude subscription,
-ChatGPT Pro, and OpenCode Go), then wait for an explicit yes. Manual triggers: "council",
-"council this", "run the council", "critical check", "pressure-test this".
+The agent proposes, the user confirms. Check provider usage limits first
+(`AGENTS.md` → "Usage limits"), then state which criterion matched, the proposed
+voices with any quota-driven substitutions (or that limits could not be checked),
+and the cost (four voices, two rounds, eight model calls), then wait for an
+explicit yes. Manual triggers: "council", "council this", "run the council",
+"critical check", "pressure-test this".
 
 ## Before a review round
 
@@ -38,6 +40,9 @@ implementation and explore new ideas, skip fixes to code being replaced.
 
 Every voice runs through `~/.dotfiles/scripts/ask-model.sh`, which routes by
 model id to Claude Code, Codex, Gemini CLI, or opencode, each in read-only mode.
+In T3 Code, voices routed to `antigravity` (such as `gemini-4-neon` or
+`claude-opus-5-5` on its `3p-*` quota) run via read-only `delegate_task`
+instead of `ask-model.sh`.
 
 | Voice | Account | Model | Notes |
 |---|---|---|---|
@@ -67,6 +72,23 @@ Use the override when it is in context. If the user names council members, use
 those. Members must come from the lineup in `AGENTS.md` → "Models and Routing".
 The chair is the agent reading this skill. Never delegate the chair. If a
 named member is unavailable, report it instead of substituting.
+
+### Usage limits
+
+Before finalizing voices, check provider quotas per `AGENTS.md` → "Usage limits"
+(`t3 usage limits`). A two-round council makes two calls per voice (four calls
+on OpenCode Go when both Kimi and DeepSeek are included).
+
+- If a default voice's provider is exhausted (`0%` remaining) or low on headroom
+  (`<20%` on an active window not resetting soon), substitute from the `AGENTS.md`
+  lineup on a provider with headroom while preserving family diversity (for
+  example, `gemini-4-neon` on Antigravity if Codex or OpenCode Go is tight, or
+  `claude-opus-5-5` via Antigravity in T3 Code when `claudeAgent` is tight and
+  `3p-*` has headroom).
+- If a `Council:` override or user-named member sits on an exhausted or
+  low-headroom provider, report the remaining percentage and reset time and wait
+  for the user to confirm or name a substitute instead of swapping silently.
+- If limits cannot be read, note that and proceed with the default lineup.
 
 ## Build the blind input
 
@@ -218,9 +240,11 @@ Retry a failed voice at most once.
 ## Cost
 
 Eight model calls across a two-round pass: four independent answers, then four
-reviews. Opus draws on the Claude subscription and GPT Sol on ChatGPT Pro. Kimi
-and DeepSeek bill OpenCode Go per token; Kimi costs the most of the two. Do not run the council twice for the same decision without new evidence. If
-a model is unavailable, report the gap instead of reaching for a model outside
-the lineup.
+reviews. Opus draws on the Claude subscription (or Antigravity's `3p-*` quota in
+T3 Code), GPT Sol on ChatGPT Pro, Gemini Neon on Antigravity, and Kimi and
+DeepSeek on OpenCode Go (Kimi costs the most of the two). Check `t3 usage limits`
+before proposing or running a pass. Do not run the council twice for the same
+decision without new evidence. If a model is unavailable or out of quota, report
+the gap instead of reaching for a model outside the lineup.
 
 Origin: adapted from Karpathy's LLM Council by way of aiwithremy/claude-skills-llm-council and gcpdev/llm-council-skill, merged with t3dotgg/tstack council.
