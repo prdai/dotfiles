@@ -124,13 +124,14 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `git/` | global git config + global ignore |
 | `hypr/` | hyprland overrides layered on omarchy defaults |
 | `kitty/` | alternate terminal emulator config |
+| `lact/` | LACT daemon config for Linux NVIDIA GPU fan curve |
 | `lazygit/` | lazygit config + custom commit keybinding |
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
 | `opencode/` | opencode agentic CLI/TUI config + codex desktop theme |
-| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls, `nvidia-fan-curve.py` NVML fan daemon |
+| `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls |
 | `swaync/` | sway notification center config/theme/icons |
-| `systemd/` | Linux user and system services (obsidian sync, NVIDIA GPU fan curve) |
+| `systemd/` | user services (currently obsidian sync service) |
 | `t3code/` | T3 Code desktop config + AppImage launcher templates |
 | `tmux/` | tmux config + plugin setup |
 | `vicinae/` | vicinae launcher config |
