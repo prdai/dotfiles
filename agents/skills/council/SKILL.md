@@ -40,9 +40,8 @@ implementation and explore new ideas, skip fixes to code being replaced.
 
 Every voice runs through `~/.dotfiles/scripts/ask-model.sh`, which routes by
 model id to Claude Code, Codex, Gemini CLI, or opencode, each in read-only mode.
-In T3 Code, voices routed to `antigravity` (such as `gemini-4-neon` or
-`claude-opus-5-5` on its `3p-*` quota) run via read-only `delegate_task`
-instead of `ask-model.sh`.
+In T3 Code, voices routed to an alternate provider (such as Antigravity) run via
+read-only `delegate_task` instead of `ask-model.sh`.
 
 | Voice | Account | Model | Notes |
 |---|---|---|---|
@@ -76,15 +75,13 @@ named member is unavailable, report it instead of substituting.
 ### Usage limits
 
 Before finalizing voices, check provider quotas per `AGENTS.md` → "Usage limits"
-(`t3 usage limits`). A two-round council makes two calls per voice (four calls
-on OpenCode Go when both Kimi and DeepSeek are included).
+(`t3 usage limits`). A two-round council makes two calls per voice (multiply by
+the number of voices sharing a provider).
 
-- If a default voice's provider is exhausted (`0%` remaining) or low on headroom
-  (`<20%` on an active window not resetting soon), substitute from the `AGENTS.md`
-  lineup on a provider with headroom while preserving family diversity (for
-  example, `gemini-4-neon` on Antigravity if Codex or OpenCode Go is tight, or
-  `claude-opus-5-5` via Antigravity in T3 Code when `claudeAgent` is tight and
-  `3p-*` has headroom).
+- If a default voice's provider pool is exhausted (`0%` remaining) or low on
+  headroom (`<20%` on an active window not resetting soon), substitute another
+  model from the `AGENTS.md` lineup on a provider pool with headroom while
+  preserving family diversity.
 - If a `Council:` override or user-named member sits on an exhausted or
   low-headroom provider, report the remaining percentage and reset time and wait
   for the user to confirm or name a substitute instead of swapping silently.
@@ -240,11 +237,10 @@ Retry a failed voice at most once.
 ## Cost
 
 Eight model calls across a two-round pass: four independent answers, then four
-reviews. Opus draws on the Claude subscription (or Antigravity's `3p-*` quota in
-T3 Code), GPT Sol on ChatGPT Pro, Gemini Neon on Antigravity, and Kimi and
-DeepSeek on OpenCode Go (Kimi costs the most of the two). Check `t3 usage limits`
-before proposing or running a pass. Do not run the council twice for the same
-decision without new evidence. If a model is unavailable or out of quota, report
-the gap instead of reaching for a model outside the lineup.
+reviews. Opus draws on the Claude subscription and GPT Sol on ChatGPT Pro. Kimi
+and DeepSeek bill OpenCode Go per token; Kimi costs the most of the two. Do not run the council twice for the same decision without new evidence. If
+a model is unavailable or out of quota, report the gap instead of reaching for a
+model outside the lineup. Check `t3 usage limits` before proposing or running a
+pass.
 
 Origin: adapted from Karpathy's LLM Council by way of aiwithremy/claude-skills-llm-council and gcpdev/llm-council-skill, merged with t3dotgg/tstack council.

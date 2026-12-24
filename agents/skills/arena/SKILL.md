@@ -27,12 +27,10 @@ Every candidate gets the same prompt, so the prompt is the contract.
    - Default trio, one candidate per provider: Claude `claude-opus-5-5`, Codex
      `gpt-6.2-sol`, OpenCode Go `opencode-go/kimi-k3.1-pro`. Runners come only
      from the lineup in `AGENTS.md` → "Models and Routing".
-   - If a default provider is exhausted (`0%` remaining) or low on headroom
+   - If a default provider pool is exhausted (`0%` remaining) or low on headroom
      (`<20%` on an active window not resetting soon), swap that slot to another
-     lineup provider with headroom (for example, Antigravity `gemini-4-neon`, or
-     Antigravity `claude-opus-5-5` when `claudeAgent` is tight and `3p-*` has
-     headroom). Do not fan out multiple copies or high reasoning effort on a
-     low-headroom provider.
+     lineup model on a provider pool with headroom. Do not fan out multiple
+     copies or high reasoning effort on a low-headroom provider.
    - A project overrides the trio in its `AGENTS.md` with
      `Arena: providerInstanceId:model:option=value, ...`. Use the override when it
      is in context.
@@ -65,15 +63,14 @@ dropout.
 ## Phase C: Cross-judge
 
 After all candidates complete, spawn one read-only judge. The judge must come
-from a provider other than the one running this agent, picking one with headroom
-from the usage check in Phase A (or a fresh `t3 usage limits` check):
+from a provider other than the one running this agent, choosing a provider pool
+with headroom from the Phase A usage check (or a fresh `t3 usage limits` check)
+and stepping down or switching to another non-parent lineup provider if the
+preferred judge's pool is tight or exhausted.
 
-- Parent on Claude: prefer Codex `gpt-6.2-astra` (step down to `gpt-6.2-sol` or
-  pick OpenCode Go `opencode-go/kimi-k3.1-pro` or Antigravity `gemini-4-neon` if
-  Codex is tight or exhausted).
-- Parent on Codex, OpenCode Go, or Antigravity Gemini: prefer Claude
-  `claude-opus-5-5` on whichever of `claudeAgent` or Antigravity (`3p-*`) has
-  more headroom while staying off the parent's provider.
+- Parent on Claude: prefer Codex `gpt-6.2-astra`, then OpenCode Go
+  `opencode-go/kimi-k3.1-pro`.
+- Parent on Codex or OpenCode Go: prefer Claude `claude-opus-5-5`.
 
 Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`.
 

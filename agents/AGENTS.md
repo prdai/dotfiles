@@ -163,9 +163,9 @@ How to spawn a non-Claude subagent:
 
 ### Usage limits
 
-Before spawning subagents, reviews, councils, or arenas, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each pool (`claudeAgent`, `codex`, `opencode`, and Antigravity's separate `gemini-*` and `3p-*` pools) by its tightest active window (`remainingPercent` where `resetsAt` has not passed; never copy emails or account ids):
+Before spawning subagents, reviews, councils, or arenas, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each provider pool by its tightest active window (`remainingPercent` where `resetsAt` has not passed; check separate pools when a provider splits them, and never copy emails or account ids):
 
-- Skip exhausted pools (`0%`); avoid fan-outs, high effort, or `gpt-6.2-astra` on low-headroom pools (`<20%` not resetting soon), substituting another lineup model with headroom and stating the swap.
+- Skip exhausted pools (`0%`); avoid fan-outs, high effort, or expensive tiers on low-headroom pools (`<20%` not resetting soon), substituting another lineup model with headroom and stating the swap.
 - Stay in the lineup. For explicit user picks or project overrides (`Council:`, `Arena:`), report low or exhausted quota and reset time instead of silently substituting.
 
 ## Review Rounds
