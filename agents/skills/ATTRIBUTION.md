@@ -28,6 +28,22 @@ are for demonstration, so the grant for `doc-coauthoring` is unverified. The
 vendored copy is a rewritten adaptation with attribution, not a relicensed
 redistribution.
 
+## lingzhi227/agent-research-skills
+
+Adapted from [lingzhi227/agent-research-skills](https://github.com/lingzhi227/agent-research-skills) at commit `9e6c085` into the `research` umbrella skill (`agents/skills/research/references/`), with emojis removed and paths generalized.
+
+| Guide / Script | Source | License |
+|---|---|---|
+| `research/references/deep-research` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/deep-research | Unverified (no license file) |
+| `research/references/github-research` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/github-research | Unverified (no license file) |
+| `research/references/literature-review` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/literature-review | Unverified (no license file) |
+| `research/references/literature-search` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/literature-search | Unverified (no license file) |
+| `research/references/novelty-assessment` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/novelty-assessment (`scripts/novelty_check.py` from `skills/idea-generation/scripts/novelty_check.py`) | Unverified (no license file) |
+| `research/references/paper-revision` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/paper-revision | Unverified (no license file) |
+| `research/references/self-review` | https://github.com/lingzhi227/agent-research-skills/tree/main/skills/self-review | Unverified (no license file) |
+
+The upstream repository ships no `LICENSE` file and GitHub reports no license metadata, so the license grant is unverified. Each guide retains attribution to its upstream source path.
+
 ## License
 
 MIT License
