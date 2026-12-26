@@ -342,6 +342,42 @@
     }
   },
   "mcpServers": {
+    "huggingface": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "https://huggingface.co/mcp",
+        "headers": []
+      }
+    },
+    "cloudflare": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "headers": []
+      }
+    },
+    "cloudflare-docs": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "https://docs.mcp.cloudflare.com/mcp",
+        "headers": []
+      }
+    },
+    "drawio": {
+      "enabled": true,
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@drawio/mcp"
+        ],
+        "env": []
+      }
+    },
     "codex-connectors": {
       "enabled": true,
       "transport": {
@@ -363,6 +399,53 @@
             "sensitive": false
           }
         ]
+      }
+    },
+    "playwright": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@latest",
+          "--extension"
+        ],
+        "env": []
+      }
+    },
+    "chrome-devtools": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ],
+        "env": []
+      }
+    },
+    "paper-search": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "paper-search-mcp"
+        ],
+        "env": []
+      }
+    },
+    "arxiv": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "arxiv-mcp-server"
+        ],
+        "env": []
       }
     }
   }
