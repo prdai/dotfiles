@@ -2,6 +2,8 @@
 
 waybar configuration for the hyprland/omarchy setup.
 
+> not used on the current omarchy desktop, where herdr (quickshell) provides the bar. see `omarchy/`.
+
 ## setup
 
 ```bash

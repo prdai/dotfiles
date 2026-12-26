@@ -25,7 +25,7 @@ ln -sf ~/.dotfiles/yazi ~/.config/yazi
 
 ## keys
 
-Only the additions and the most used defaults are listed. Press `?` for the full keymap.
+Only the additions and the most used defaults are listed. Press `~` or `<F1>` for the full keymap.
 
 | Key | Action |
 |-----|--------|
@@ -38,11 +38,13 @@ Only the additions and the most used defaults are listed. Press `?` for the full
 | `d` | Trash the selection |
 | `a` | Create a file or directory |
 | `r` | Rename |
-| `/` | Filter the current directory |
+| `/`, `?` | Find the next or previous file by name |
 | `s` | Search by name with `fd` |
 | `S` | Search contents with `ripgrep` |
-| `z` | Jump with `zoxide` |
-| `~`, `g` `h` | Home, open the help menu |
+| `z` | Jump with `fzf` |
+| `Z` | Jump with `zoxide` |
+| `g` `h` | Go home |
+| `~`, `<F1>` | Open the help menu |
 | `q` | Quit, `Q` quits without writing the cwd file |
 
 ## plugins

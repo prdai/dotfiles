@@ -55,6 +55,10 @@ sudo apt install entr
 - `Alt+Arrow` → Navigate (no prefix)
 - `Ctrl+Space Arrow` → Resize
 
+**windows**
+- `Ctrl+Space c` → New window in the current directory
+- `Ctrl+Space b` → Previous window
+
 **copy mode**
 - `Ctrl+Space [` → Enter copy mode
 - `v` → Begin selection
@@ -97,7 +101,7 @@ sudo apt install entr
 |--------|-------------|
 | `tmux-sensible` | Sensible defaults |
 | `tmux-cpu` | CPU/RAM icons + percentages in status bar (Nerd Font glyphs) |
-| `tmux-resurrect` | Save/restore sessions — `Prefix+Ctrl-s` / `Prefix+Ctrl-r`. Auto-restore on tmux start. Captures pane contents and nvim sessions |
+| `tmux-resurrect` | Save/restore sessions — `Prefix+Ctrl-s` / `Prefix+Ctrl-r`. Auto-restore on tmux start. Restores nvim sessions; pane contents are not captured |
 | `tmux-continuum` | Auto-saves session every 10 min |
 | `tmux-git-autofetch` | Auto-fetches git repos every 3 min |
 | `tmux-autoreload` | Auto-reloads tmux.conf on file change (requires `entr`) |

@@ -105,7 +105,10 @@ ln -sf ~/.dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -sfn ~/.dotfiles/claude/agents ~/.claude/agents
 
 # t3 code desktop config (app + launcher: see t3code/README.md)
-cp ~/.dotfiles/t3code/userdata/*.json ~/.t3/userdata/
+mkdir -p ~/.t3/userdata
+for f in settings.json client-settings.json keybindings.json; do
+  ln -sfn ~/.dotfiles/t3code/userdata/$f ~/.t3/userdata/$f
+done
 
 # reload shell
 source ~/.bashrc   # or: source ~/.zshrc
@@ -116,10 +119,11 @@ source ~/.bashrc   # or: source ~/.zshrc
 | path | purpose |
 |------|---------|
 | `aerospace/` | aerospace tiling window manager config for macos |
-| `agents/` | shared agent rules (AGENTS.md: model lineup, routing, review rounds) + vendored skills, referenced by Claude Code, opencode, pi, and T3 Code |
+| `agents/` | shared agent rules (AGENTS.md: workflow, model routing, review rounds) + vendored skills, referenced by Claude Code, opencode, pi, and T3 Code |
 | `bash/` | bash config, aliases, prompt, helper functions |
 | `claude/` | Claude Code config: Opus 5.5 main model, CLAUDE.md importing the shared rules, `reviewer` subagent |
 | `btop/` | btop system monitor config |
+| `fcitx5/` | fcitx5 config that unbinds `Ctrl+Space` so it does not collide with the tmux prefix |
 | `fish/` | fish environment setup snippets |
 | `ghostty/` | primary terminal emulator config |
 | `git/` | global git config + global ignore |
@@ -129,8 +133,11 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `lazygit/` | lazygit config + custom commit keybinding |
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
+| `omarchy/` | omarchy desktop config: bar layout, branding, menu entries, hooks, wallpapers |
 | `opencode/` | opencode agentic CLI/TUI config + codex desktop theme |
+| `pi/` | pi coding agent config: extensions, subagents, themes |
 | `scripts/` | utility scripts: obsidian vault sync, `ask-model.sh` read-only model calls |
+| `skills/` | installable skills that stay out of the global agent config |
 | `swaync/` | sway notification center config/theme/icons |
 | `systemd/` | user services (currently obsidian sync service) |
 | `t3code/` | T3 Code desktop config + AppImage launcher templates |

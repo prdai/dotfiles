@@ -42,6 +42,7 @@ source ~/.bashrc
 - `c` → clear
 - `cl` → clear + ls
 - `e` → exit
+- `pi` → `pi --approve`
 - `reload` → source ~/.bashrc
 - `update` → `omarchy-update`
 - `df`, `free`, `top` → human-readable disk/mem, btop
@@ -55,7 +56,8 @@ source ~/.bashrc
 
 ## functions
 
-- `show_system_info` → Ubuntu ASCII logo + system info (runs on shell start)
+- `show_system_info` → System info on shell start, from the first of fastfetch, hyfetch, neofetch or macchina, with a plain fallback
+- `y` → Run yazi and cd to the directory it exits in
 - `load_env [file]` → Load .env vars (default `.env`)
 - `run_mongo_container` → Start a fresh MongoDB Docker container on port 27017
 - `transcribe [file]` → Audio to text using FFmpeg + Whisper (`-m`, `-l`, `-t`, `-f` flags)
@@ -76,5 +78,6 @@ source ~/.bashrc
 - fzf keys: `Ctrl-R` fuzzy history, `Ctrl-T` file picker, `Alt-C` cd into subdir
 - zoxide: `z <dir>` jumps to frecent directories, `zi` picks one with fzf
 - `TERM` is left to the terminal/tmux (no `xterm-256color` override)
-- Conda and NVM integrations
+- Shells that start in `$HOME` move to `~/Storage` when it exists; override with `DEFAULT_START_DIR`
+- NVM, pnpm and bun integrations
 - Local overrides via `~/.bash_local` and `~/.bash_private`

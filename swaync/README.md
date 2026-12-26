@@ -2,6 +2,8 @@
 
 sway notification center configuration.
 
+> not used on the current omarchy desktop, where herdr (quickshell) provides notifications. see `omarchy/`.
+
 ## setup
 
 ```bash

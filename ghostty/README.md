@@ -4,13 +4,16 @@ my main terminal emulator.
 
 ## config
 
-- **Font**: JetBrainsMonoNL Nerd Font Propo, 17.5pt
+- **Font**: JetBrainsMonoNL Nerd Font Propo, 14pt
 - **Theme**: Spacegray Eighties Dull
 - **Opacity**: 50% background, 50% cursor
 - **Cursor**: Block, blinking
 - **Background blur**: Enabled
+- **Cursor shader**: `ghostty-shaders/cursor_sweep.glsl`
 - **Titlebar**: Transparent (macOS)
 - **Shell integration**: zsh
+- **Startup command**: Attaches to the `main` tmux session, or creates it. `/usr/local/bin` and `/opt/homebrew/bin` are added to `PATH` first when they exist
+- **Working directory**: New tabs and windows start in `$HOME`
 - **Auto-update**: Enabled
 - **Close**: No confirmation prompt; closing the last window quits the app (tmux session survives and reattaches)
 
@@ -27,8 +30,11 @@ my main terminal emulator.
 - `Ctrl+Shift+c` → Copy
 - `Ctrl+Shift+v` → Paste
 
+**font size**
+- `Ctrl+minus/equal` → Decrease/increase
+- `Ctrl+0` → Reset
+
 ## notes
 
-- Fullscreen + maximized by default
 - Quick terminal centered
 - GTK titlebar disabled (Linux)
