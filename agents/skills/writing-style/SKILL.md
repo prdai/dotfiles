@@ -48,7 +48,7 @@ Direct, task-focused, low ceremony. Say the thing, give the evidence, state the 
 | Surface | Register | Length | Shape |
 |---|---|---|---|
 | Issue | factual, brief | 1-3 sentences for a personal repo; structured for upstream | headings only when repro needs them |
-| PR body | factual, reviewable | 3-6 bullets per section | `## what changed`, `## why`, `## verification` |
+| PR body | human-readable, direct | scannable, right-sized to the change | `## what changed`, `## why`, `## verification` |
 | Comment or reply | conversational, direct | 1-3 sentences | plain text, no headings |
 | Review reply | factual, cite the fix | 1-2 sentences | `Done in <sha> — <what changed>.` |
 | Docs or README | instructional | as short as the task allows | sentence-case headings, tables, exact commands |
@@ -75,31 +75,33 @@ Do not pad a short issue. A one-line task with a clear title does not need headi
 
 Title: match the repo. Conventional Commits (`feat(scope): ...`, lowercase after the colon, no period) where the repo uses them; a plain imperative sentence otherwise.
 
-Body: the minimum that lets a reviewer judge the change. Never leave it empty, including for one-line changes: one bullet under `## what changed` and one line under `## verification` is enough.
+Body: write for a human scanning the PR before opening the diff. Keep the section structure, get straight to the point, and make every line easy to read. Never leave it empty, including for one-line changes: one bullet under `## what changed` and one line under `## verification` is enough.
 
 ```markdown
 ## what changed
-- <behavior change, one bullet per concern>
-- <notable file, API, or config change>
+- <outcome or behavior change, one clear point per bullet>
+- <key config, API, or contract change a reviewer should know upfront>
 
 ## why
-<the problem this solves, in one short paragraph or two bullets>
+<the problem or motivation, directly and without restating the diff>
 
 ## verification
 - `<exact command>` passes.
-- <what you exercised manually>.
-- Not verified: <honest gap and what it needs>.
+- <manual check that actually matters>.
+- Not verified: <real gap and what it needs>.
 
 ## notes
-<only when there is a real caveat: rollout, platform, follow-up>
+<only when a reviewer or deployer needs a caveat: rollout, platform, follow-up>
 ```
 
-- Describe behavior, not a file tour.
-- Exact commands and outcomes. "Tests pass" is not verification.
-- State gaps plainly: "not run, needs the live API keys".
+- Be direct, not artificially terse: include context a reviewer needs to judge the change, and cut everything the diff already shows.
+- One point per bullet, easy to scan in a few seconds. Do not pack multiple clauses, nested parentheticals, inline file lists, commit hashes, or flag inventories into one bullet.
+- Explain what changed and why it matters, not a line-by-line narration of the diff.
+- Keep `## why` to the reason the change exists. Do not summarize the implementation a second time.
+- In `## verification`, report the exact commands and real gaps that prove the change ("Tests pass" is not verification). Skip trivial checks ("reviewed the diff", "markdown only") and play-by-play narration of docs read.
 - Call out pre-existing failures instead of hiding them.
 - One concern per PR. Say "Stacked on #N" when it is.
-- Skip any section that would be empty.
+- Skip any section that adds nothing, especially `## notes` when there is no real caveat.
 
 ## Comments and replies
 
@@ -181,6 +183,33 @@ PR, after:
 > - `./scripts/deploy.sh --dry-run` passes for both trees.
 > - Not verified against AWS: needs the CI role.
 
+PR, before (verbose diff narration):
+
+> ## what changed
+> - Add rate-limit middleware (`src/middleware/rateLimit.ts`, using `RATE_LIMIT_MAX=100` and `RATE_LIMIT_WINDOW_MS=60000` with `X-RateLimit-Remaining` and `Retry-After` headers) and register it on `/api/search` and `/api/export` in `src/routes/index.ts`.
+> - Update `src/config/env.ts` to validate both numeric env vars with `zod` defaults and document them in `.env.example` and `README.md`.
+>
+> ## why
+> Neither `/api/search` nor `/api/export` enforced request throttling, leaving the API exposed to traffic spikes and scraping. Adding configurable rate-limit middleware with validated env defaults lets operators tune limits per environment without code changes.
+>
+> ## verification
+> - `pnpm test src/middleware/rateLimit.test.ts` passes (12 assertions covering burst, window reset, and header formatting).
+> - Verified `src/config/env.ts` parses missing and invalid values as expected and checked `.env.example` matches `README.md`.
+> - Not verified against staging Redis; local tests use the in-memory store.
+
+PR, after:
+
+> ## what changed
+> - Rate-limit `/api/search` and `/api/export` via configurable middleware, returning standard rate-limit headers.
+> - Validate the new rate-limit env vars with defaults in config and `.env.example`.
+>
+> ## why
+> Both endpoints were unthrottled and exposed to spikes and scraping.
+>
+> ## verification
+> - `pnpm test src/middleware/rateLimit.test.ts` passes.
+> - Not verified against staging Redis; local tests use the in-memory store.
+
 Comment, before:
 
 > Thanks so much for the detailed report! I'd be happy to look into this and will keep you posted.
@@ -206,5 +235,6 @@ Before posting or handing text back:
 - Check for emoji, profanity, chat tics, and exclamation marks. Remove all of them.
 - Replace first-person framing with the concrete work or evidence unless explicitly requested.
 - Check that every verification claim is something you actually ran.
+- In PR bodies, cut anything the diff already shows at a glance and break up any bullet that reads like a paragraph.
 - Read the first and last line. Do they state the point and the ask?
 - Read it aloud. If it sounds like a press release or a chatbot, rewrite it.
