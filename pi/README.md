@@ -1,16 +1,21 @@
 # pi config
 
-Personal [pi](https://pi.dev) coding agent configuration — extensions, skills, settings, and themes. Synced across devices via git.
+Personal [pi](https://pi.dev) coding agent configuration: extensions, skills, settings, and themes.
 
 ## Setup
 
+This directory is laid out as `~/.pi`. Move an existing `~/.pi` aside first, then copy its
+`agent/auth.json` and `agent/sessions/` back in if needed.
+
 ```bash
-git clone https://github.com/prdai-archive/pi-config.git ~/.pi
+ln -sfn ~/.dotfiles/pi ~/.pi
 cd ~/.pi/agent/npm && npm install
-ln -s npm/node_modules ~/.pi/agent/node_modules  # extensions resolve deps via this symlink
+ln -sfn npm/node_modules ~/.pi/agent/node_modules  # extensions resolve deps via this symlink
 export ANTHROPIC_API_KEY=sk-ant-...  # or run /login inside pi
 pi
 ```
+
+The old `prdai-archive/pi-config` repo is archived and no longer updated.
 
 ## What's inside
 
@@ -18,36 +23,35 @@ pi
 
 | Extension | What it does |
 |---|---|
-| **bash-guard** | Intercepts destructive bash calls — prompts in main session, hard-blocks in subagents |
-| **subagents** | Register a `subagent` tool: scout (codebase recon), researcher (web), worker (code edits) |
-| **web-search** | Google web search tool |
-| **web-fetch** | Fetch and parse web pages |
-| **youtube-search** | YouTube video search |
-| **video-extract** | Extract video transcripts/content |
-| **google-image-search** | Google image search |
-| **memory** | Persistent memory across sessions |
-| **filechanges** | Tracks file changes during sessions |
-| **context** | Dynamic context injection |
-| **md-link** | Markdown link handling |
-| **ask-user-question** | Prompts user for input mid-task |
-| **custom-header** | Custom request headers |
-| **zz-read-only-mode** | Read-only file system mode (loaded last) |
+| **caveman** | `/caveman` compressed output mode (`lite`, `full`, `ultra`) |
 | **clear-command** | `/clear` to start a fresh session |
-| **omarchy-system-theme** | Auto-syncs pi theme with your Omarchy light/dark mode |
+| **context** | `/context` overlay showing what fills the context window |
+| **custom-header** | Customizable copy of the startup header |
+| **filechanges** | Tracks files pi edits, with diff, accept, and decline commands |
+| **google-image-search** | Google image search tool |
+| **md-link** | Links a markdown file to the session for collaborative editing |
+| **memory** | Project memory in `MEMORY.md`, toggled with `/memory` |
+| **omarchy-system-theme** | Syncs pi's light/dark theme with Omarchy |
+| **pi-automode** | Config for the `@czottmann/pi-automode` package |
+| **rtk** | Rewrites bash commands through `rtk` (needs `rtk` 0.23.0+ on `PATH`) |
+| **subagents** | `subagent` tool: scout (codebase recon), researcher (web), worker (code edits) |
+| **video-extract** | Extracts video transcripts and content |
+| **web-fetch** | Fetches and parses web pages |
+| **youtube-search** | YouTube video search |
+| **zz-read-only-mode** | `/read-only` limits pi to read, grep, find, and ls (loaded last) |
 
-### Skills (`agent/skills/`)
+### Skills (`agent/skills`)
 
-| Skill | Description |
-|---|---|
-| **omarchy** | Linux desktop / Hyprland / Waybar / system config management |
-| **orchestrator** | Multi-agent task orchestration |
-| **stop-slop** | Anti-slop — cuts AI fluff and filler language |
+Symlink to `../../agents/skills`, shared with the other agents. See the root [README](../README.md#skills) for the list.
 
-### Theme
+### Themes (`agent/themes/`)
 
-**ghostty-sync** — dark theme synced with your Ghostty terminal palette.
+- `ghostty-sync-4cf8eda3`: active theme, generated from the Ghostty palette.
+- `omarchy-system`: alternative theme, not selected by default.
 
 ### Packages
+
+Declared in `agent/settings.json`:
 
 ```json
 "npm:pi-opencode-bridge"
@@ -58,6 +62,18 @@ pi
 "npm:@ogulcancelik/pi-spar"
 "npm:@ogulcancelik/pi-web-browse"
 "npm:@ogulcancelik/pi-ghostty-theme-sync"
+"npm:@tmustier/pi-agent-guidance"
+"npm:@tmustier/pi-usage-extension"
+"https://github.com/ayghri/i-have-adhd"
+"npm:pi-mcp-adapter"
+"npm:pi-lens"
+"npm:@juicesharp/rpiv-todo"
+"npm:pi-agent-browser-native"
+"npm:pi-hermes-memory"
+"npm:pi-claude-code-ui"
+"git:github.com/prdai-archive/pi-ask-user-question@2991dfeb0a2c138b8ecd1e4b65c82875243e20f6"
+"npm:pi-exa"
+"npm:@czottmann/pi-automode"
 ```
 
 ### Defaults
@@ -80,10 +96,4 @@ Gitignored — never pushed:
 
 ## Sync
 
-```bash
-# Pull latest
-cd ~/.pi && git pull
-
-# Push changes
-cd ~/.pi && git add -A && git commit -m "update config" && git push
-```
+The config ships with this repo, so `git -C ~/.dotfiles pull` updates it.

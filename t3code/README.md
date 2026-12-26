@@ -41,7 +41,7 @@ copies live in `t3code/userdata/`:
 
 | file | purpose |
 |---|---|
-| `settings.json` | default model, providers, provider instances |
+| `settings.json` | default model, providers, provider instances, MCP servers |
 | `client-settings.json` | desktop preferences: fonts, diffs, slash-menu skills |
 | `keybindings.json` | custom keybindings |
 
@@ -59,11 +59,15 @@ checked out in `~/.dotfiles`. If a save ever replaces a link with a regular file
 copy it back with `jq . ~/.t3/userdata/<file> > ~/.dotfiles/t3code/userdata/<file>`
 and re-run the loop above.
 
+MCP servers in `settings.json` are kept in line with `opencode/opencode.json`, so
+update both when adding one. Only `drawio` and `codex-connectors` are enabled here;
+opencode also enables `cloudflare-docs`.
+
 ## goal mode in t3 code
 
 T3 Code runs the OpenCode config at `~/.config/opencode/opencode.json`. Configs
 merge, so the global `plugin` list is preserved even though T3 Code starts the
-server with `OPENCODE_CONFIG_CONTENT={}`: the goal, memory, background-agent,
+server with `OPENCODE_CONFIG_CONTENT={}`: the goal, antigravity-auth, background-agent,
 token-tracker, autotitle, snip, mystatus, and i-have-adhd plugins are all active
 in T3 Code sessions.
 

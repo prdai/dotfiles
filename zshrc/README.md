@@ -42,6 +42,7 @@ source ~/.zshrc
 - `c` → clear
 - `cl` → clear + ls
 - `e` → exit
+- `pi` → `pi --approve`
 - `reload` → source ~/.zshrc
 - `update` → brew update + upgrade
 - `df`, `free` (vm_stat), `top` → disk/mem/process
@@ -73,9 +74,14 @@ source ~/.zshrc
 
 ## features
 
-- Vi mode (`setopt VI`)
+- Vi mode (`setopt VI`), plus `zsh-vi-mode` when installed at `~/.zsh/plugins/zsh-vi-mode` (`jk` exits insert mode)
 - Auto-cd, auto-pushd, dir stack
 - Shared history with dedup (100k/200k)
 - Zsh completion with menu select and fuzzy matching
 - Homebrew, conda, nvm, bun, pnpm, gcloud, cargo integrations
-- neofetch on shell start (once per session)
+- zoxide: `z <dir>` jumps to frequent directories
+- speedrunner warm tool daemons, when installed
+- tmux-git-autofetch runs on every directory change
+- Loads `~/.env`, `~/.dotfiles/.env` and `./.env` at startup
+- Local overrides via `~/.zsh_local` and `~/.zsh_private`
+- fastfetch on shell start (once per session)

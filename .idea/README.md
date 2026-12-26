@@ -22,6 +22,7 @@ leader: `<space>`
 - `<leader>ff` → Go to file
 - `<leader>fg` → Find in path
 - `<leader>fb` → Recent files
+- `<leader>/` → Find in file
 
 **splits**
 - `<leader>sv/sh` → Split vertical/horizontal
@@ -33,8 +34,10 @@ leader: `<space>`
 - `<leader>tn/tp` → Next/prev tab
 
 **harpoon-style**
-- `<leader>ha` → Add to favorites
-- `<leader>h1-4` → Go to tab 1-4
+- `<leader>ha` → Toggle bookmark
+- `<leader>hh` → Show bookmarks
+- `<leader>h1-4` → Go to bookmark 1-4
+- `<leader>hp/hn` → Previous/next bookmark
 
 **clipboard**
 - `<leader>y/p` → Copy/paste system clipboard
@@ -42,12 +45,12 @@ leader: `<space>`
 **lsp**
 - `gd/gi/gr` → Declaration/implementation/usages
 - `K` → Quick docs
-- `<space>rn` → Rename
+- `<leader>rn` → Rename file (mapped twice; this later mapping replaces rename symbol)
 - `<space>ca` → Show intentions (code actions)
 - `<space>f` → Reformat code
 
 **comments**
-- `<leader>/` → Toggle comment
+- `<leader>gc` → Toggle line comment
 
 **git**
 - `<leader>lg` → Version control view
