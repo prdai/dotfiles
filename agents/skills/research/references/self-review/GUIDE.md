@@ -89,6 +89,7 @@ Output format:
 
 ## References
 
+- Shared MCP server tools: [../mcp-tools.md](../mcp-tools.md) — optional lookup during review: `paper-search` (`search_papers`, `get_crossref_paper_by_doi`) and `arxiv` (`search_papers`, `get_abstract`, `citation_graph`) to verify cited baselines, related-work gaps, and citation accuracy, plus `scihub` when checking a paywalled baseline's full text
 - NeurIPS review form, scoring weights, personas, reflection prompts: `references/review-form.md`
 - PDF text extraction: `<skill-dir>/references/self-review/scripts/extract_pdf_text.py`
 

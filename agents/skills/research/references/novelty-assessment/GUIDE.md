@@ -12,7 +12,14 @@ Rigorously assess whether a research idea is novel through systematic literature
 
 - `$0` — Research idea description, title, or JSON file
 
-## Scripts
+## Search Tools
+
+### MCP servers (preferred when enabled; see [../mcp-tools.md](../mcp-tools.md))
+- **`paper-search`**: `search_papers`, `search_semantic`, `search_google_scholar`, `search_openalex`, `get_crossref_paper_by_doi` for multi-angle overlap discovery; `download_with_fallback` / `read_*_paper` to verify method details beyond abstracts.
+- **`arxiv`**: `search_papers` for concurrent/recent preprints, `get_abstract`, `read_paper_section`, and `citation_graph` to trace follow-ups to a close prior paper.
+- **`scihub`** (paywalled fallback): `search_scihub_by_doi` / `search_scihub_by_title` -> `download_scihub_pdf` when a candidate overlapping paper is paywalled and abstract-only comparison is insufficient to decide `novel` vs `not_novel`.
+
+## Scripts (fallback)
 
 ### Automated novelty check
 ```bash
@@ -41,8 +48,8 @@ python <skill-dir>/references/deep-research/scripts/search_semantic_scholar.py \
 ### Step 2: Multi-Round Literature Search (up to 10 rounds)
 For each round:
 1. Generate a targeted search query
-2. Search Semantic Scholar / arXiv / OpenAlex
-3. Review top-10 results with abstracts
+2. Search Semantic Scholar / arXiv / OpenAlex (via `paper-search` and `arxiv` MCP tools when enabled, or the fallback scripts)
+3. Review top-10 results with abstracts; for high-overlap candidates, inspect full methodology sections (`arxiv` `read_paper_section`, `paper-search` `read_*_paper`, or `scihub` fallback if paywalled)
 4. Assess overlap with the idea
 5. Decide: need more searching, or ready to decide
 

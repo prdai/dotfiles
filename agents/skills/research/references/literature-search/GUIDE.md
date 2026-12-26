@@ -12,6 +12,14 @@ Search multiple academic databases to find relevant papers.
 
 - `$ARGUMENTS` — The search query (natural language)
 
+## MCP Tools (preferred when enabled)
+
+See [../mcp-tools.md](../mcp-tools.md) for full tool lists and harness toggles. Fall back to the Python scripts below when MCP servers are disabled or when bulk JSONL files are needed.
+
+- **Multi-source discovery (`paper-search`)**: `search_papers` for concurrent deduplicated search, or targeted `search_semantic`, `search_openalex`, `search_crossref`, `search_google_scholar`, `search_pubmed`, `search_dblp`; `get_crossref_paper_by_doi` and `search_unpaywall` for DOI resolution and open-access links; `download_with_fallback` and `read_*_paper` for full text.
+- **arXiv search, LaTeX, and BibTeX (`arxiv`)**: `search_papers` (field syntax `ti:/au:/abs:/cat:`), `get_abstract`, `list_paper_latex_sections` / `get_paper_latex_section` (replaces manual source tarballs), `citation_graph`, and `export_citations`.
+- **Paywalled PDF fallback (`scihub`)**: when open-access sources cannot retrieve a needed PDF, resolve via `search_scihub_by_doi` (preferred) or `search_scihub_by_title` / `search_scihub_by_keyword`, then fetch with `download_scihub_pdf`.
+
 ## Scripts
 
 ### Semantic Scholar (primary — best for ML/AI, has BibTeX)
@@ -69,12 +77,12 @@ python <skill-dir>/references/deep-research/scripts/bibtex_manager.py \
 ## Workflow
 
 1. Expand the user's query into 2-4 complementary search queries
-2. Run Semantic Scholar search (primary) with expanded queries
-3. Run arXiv for very recent preprints (< 3 months)
-4. Optionally run OpenAlex for broader coverage
+2. Run Semantic Scholar / multi-source search (`paper-search` `search_papers` or `search_semantic`, or `search_semantic_scholar.py`) with expanded queries
+3. Run arXiv (`arxiv` `search_papers` or `search_arxiv.py`) for very recent preprints (< 3 months)
+4. Optionally run OpenAlex / CrossRef (`paper-search` `search_openalex` / `search_crossref`, or the Python scripts) for broader coverage, and use `scihub` only as fallback if full text of a paywalled hit is needed
 5. Merge and deduplicate results
 6. Rank by: citations (0.3) + recency (0.3) + venue quality (0.2) + relevance (0.2)
-7. Present structured results table
+7. Present structured results table (use `arxiv` `export_citations` or `bibtex_manager.py` for BibTeX)
 
 ## Venue Quality Tiers
 

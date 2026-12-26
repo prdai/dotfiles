@@ -1,5 +1,14 @@
 # API Reference Guide
 
+## MCP Server Alternatives
+
+When enabled in the active harness (see `../../mcp-tools.md`), prefer the MCP servers over raw `WebFetch` or one-off script calls:
+- `arxiv`: `search_papers`, `get_abstract`, `download_paper`, `get_paper_outline`, `read_paper_section`, `get_paper_latex_section`, `citation_graph`, `export_citations`
+- `paper-search`: `search_papers`, `search_semantic`, `search_openalex`, `search_crossref`, `get_crossref_paper_by_doi`, `search_unpaywall`, `download_with_fallback`, `read_*_paper`
+- `scihub`: `search_scihub_by_doi`, `search_scihub_by_title`, `search_scihub_by_keyword`, `download_scihub_pdf` (fallback for paywalled PDFs)
+
+---
+
 ## arXiv API
 
 ### Base URL
@@ -208,6 +217,11 @@ Prompt: "Extract paper titles, authors, and ratings"
 ---
 
 ## PDF Access Patterns
+
+### MCP Retrieval (when enabled)
+- **arXiv**: `arxiv` `download_paper` -> `get_paper_outline` -> `read_paper_section` (or `get_paper_latex_section`) avoids full-PDF context bloat.
+- **Open access**: `paper-search` `download_with_fallback` (`use_scihub=false` by default) and `read_*_paper` handle publisher/open-access downloads and text extraction.
+- **Paywalled fallback**: `scihub` `search_scihub_by_doi` (or `search_scihub_by_title`) -> `download_scihub_pdf` when open-access PDFs are unavailable.
 
 ### Direct PDF Download (arXiv)
 ```

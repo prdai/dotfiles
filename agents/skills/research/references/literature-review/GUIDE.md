@@ -15,10 +15,19 @@ Conduct deep literature reviews through multi-perspective dialogue and systemati
 
 ## References
 
+- Shared MCP server tools: [../mcp-tools.md](../mcp-tools.md)
 - Multi-perspective dialogue prompts (STORM): `references/dialogue-prompts.md`
 - Literature review workflow (AgentLaboratory): `references/review-workflow.md`
 
-## Scripts (from literature-search and deep-research)
+## Search & Reading Tools
+
+When MCP servers are enabled, use them for per-turn persona queries and grounded reading; otherwise fall back to the Python scripts below:
+
+- **`paper-search`**: `search_papers`, `search_semantic`, `search_openalex`, `download_with_fallback`, `read_*_paper`
+- **`arxiv`**: `search_papers`, `get_abstract`, `download_paper` -> `get_paper_outline` -> `read_paper_section`, `citation_graph`
+- **`scihub`**: `search_scihub_by_doi` / `search_scihub_by_title` -> `download_scihub_pdf` when a persona question depends on details inside a paywalled paper
+
+### Scripts (fallback, from literature-search and deep-research)
 
 ```bash
 # Search Semantic Scholar
@@ -43,7 +52,7 @@ Given the topic, create 3-5 diverse expert personas:
 For each persona, simulate a multi-turn Q&A conversation:
 1. **Persona asks a question** from their unique angle
 2. **Generate search queries** from the question
-3. **Search literature** using the search scripts
+3. **Search literature** using `paper-search` / `arxiv` MCP tools (falling back to the search scripts, and `scihub` only if a paywalled full text is needed to answer a technical question)
 4. **Synthesize an answer** grounded in retrieved papers with inline citations
 5. **Record the dialogue turn** with search results
 6. Repeat for 3-5 turns per persona

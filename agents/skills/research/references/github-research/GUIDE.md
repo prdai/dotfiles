@@ -135,7 +135,7 @@ All scripts are Python 3, stdlib-only, located in `<skill-dir>/references/github
      --output github-research-output/$SLUG/phase2_discovery/search_results/direct_urls.jsonl
    ```
 
-2. **Search Papers With Code**: For each paper with an arxiv ID:
+2. **Search Papers With Code (and paper MCPs when enabled)**: For each paper with an arxiv ID or DOI, run `search_paperswithcode.py`, and use `arxiv` (`get_abstract`, `search_paper_text`, `get_paper_latex_section`) or `paper-search` (`search_papers`, `get_crossref_paper_by_doi`) to locate official repository links mentioned inside the paper (with `scihub` as fallback if repo links only appear inside a paywalled PDF):
    ```bash
    python <skill-dir>/references/github-research/scripts/search_paperswithcode.py \
      --arxiv-id 2401.12345 \
@@ -409,6 +409,7 @@ Do NOT just summarize READMEs. You must:
 
 ## References
 
+- Shared MCP server tools: [../mcp-tools.md](../mcp-tools.md)
 - See `references/phase-guide.md` for detailed phase execution guidance
 - Deep-research guide: [../deep-research/GUIDE.md](../deep-research/GUIDE.md)
 - Paper database pattern: `<skill-dir>/references/deep-research/scripts/paper_db.py`
