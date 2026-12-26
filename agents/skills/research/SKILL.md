@@ -21,18 +21,18 @@ One entry point for academic literature, open-source repository research, novelt
 
 ## MCP servers
 
-Three local research MCP servers are configured in OpenCode and T3 Code (`enabled: false` by default; toggle on for research sessions). Use them first when active, and fall back to the bundled Python scripts when disabled or when a workflow requires bulk JSONL output for `paper_db.py`. See `references/mcp-tools.md` for tool names and playbook mappings.
+Optional research MCP servers (`paper-search`, `arxiv`, `scihub`) may be available in the active session. Inspect their exposed tools at runtime rather than assuming fixed tool names, and fall back to the bundled Python scripts when an MCP server is unavailable or when a workflow needs bulk JSONL output for `paper_db.py`.
 
-| Server | Role | Key tools |
-|---|---|---|
-| `paper-search` | Multi-source search, DOI lookup, open-access download and text read | `search_papers`, `search_semantic`, `search_openalex`, `search_crossref`, `get_crossref_paper_by_doi`, `download_with_fallback`, `read_*_paper` |
-| `arxiv` | arXiv search, bounded Markdown/LaTeX section reads, citation graph, BibTeX, watches | `search_papers`, `get_abstract`, `download_paper`, `get_paper_outline`, `read_paper_section`, `get_paper_latex_section`, `citation_graph`, `export_citations` |
-| `scihub` | Fallback lookup and PDF download for paywalled DOIs/titles unavailable via open access | `search_scihub_by_doi`, `search_scihub_by_title`, `search_scihub_by_keyword`, `download_scihub_pdf` |
+| Server | Role |
+|---|---|
+| `paper-search` | Multi-source academic discovery, DOI/open-access lookup, PDF download, and text extraction |
+| `arxiv` | arXiv search, abstracts, local caching, bounded Markdown/LaTeX section reads, citation graphs, BibTeX export, and topic watches |
+| `scihub` | Fallback lookup and PDF download for paywalled papers unavailable through open-access sources |
 
 ## Shared rules
 
 - Load guides and inner references on demand. Read only the guide needed for the active task.
-- Prefer open-access MCP tools (`paper-search`, `arxiv`) before `scihub` fallback; fall back to the bundled Python scripts when MCP servers are disabled.
+- Prefer open-access MCP servers (`paper-search`, `arxiv`) before `scihub` fallback; fall back to the bundled Python scripts when MCP servers are unavailable.
 - Replace `<skill-dir>` in script commands with the installed `research` skill directory (for example `~/.agents/skills/research`).
 - Scripts use Python 3 stdlib unless a guide names optional packages (`pymupdf` / `pymupdf4llm` / `pypdf` for PDF extraction, authenticated `gh` CLI for GitHub API queries).
 - For higher Semantic Scholar rate limits, export `SEMANTIC_SCHOLAR_API_KEY` instead of reading keys from hardcoded paths.
@@ -41,7 +41,7 @@ Three local research MCP servers are configured in OpenCode and T3 Code (`enable
 
 ## Reference layout
 
-Each playbook keeps its own `references/` and `scripts/` directories under `references/<name>/` with its entry file named `GUIDE.md`, so skill scanners register only this top-level skill. Shared MCP server mappings live at `references/mcp-tools.md`. `literature-search`, `literature-review`, `novelty-assessment`, and `github-research` also invoke shared search and database scripts under `references/deep-research/scripts/`.
+Each playbook keeps its own `references/` and `scripts/` directories under `references/<name>/` with its entry file named `GUIDE.md`, so skill scanners register only this top-level skill. `literature-search`, `literature-review`, `novelty-assessment`, and `github-research` also invoke shared search and database scripts under `references/deep-research/scripts/`.
 
 ## Attribution
 

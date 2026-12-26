@@ -15,7 +15,6 @@ Systematically revise papers based on reviewer feedback.
 
 ## References
 
-- Shared MCP server tools: [../mcp-tools.md](../mcp-tools.md)
 - Revision workflow and prompts: `references/revision-prompts.md`
 
 ## Workflow
@@ -38,7 +37,7 @@ Categories of actions:
 - **Additional experiment**: Run new experiment, add results
 - **New analysis**: Add ablation, statistical test, or comparison
 - **Structural change**: Move, merge, or split sections
-- **Citation**: Add missing references — verify metadata and BibTeX with `paper-search` (`search_papers`, `get_crossref_paper_by_doi`) and `arxiv` (`search_papers`, `export_citations`), and inspect full text via `arxiv` / `paper-search` (or `scihub` fallback if paywalled) before citing a reviewer-suggested paper
+- **Citation**: Add missing references — when research MCP servers are available, verify metadata and BibTeX with `paper-search` and `arxiv`, and inspect full text (or `scihub` fallback if paywalled) before citing a reviewer-suggested paper
 
 ### Step 3: Execute Revisions
 For each planned revision:

@@ -2,10 +2,10 @@
 
 ## MCP Server Alternatives
 
-When enabled in the active harness (see `../../mcp-tools.md`), prefer the MCP servers over raw `WebFetch` or one-off script calls:
-- `arxiv`: `search_papers`, `get_abstract`, `download_paper`, `get_paper_outline`, `read_paper_section`, `get_paper_latex_section`, `citation_graph`, `export_citations`
-- `paper-search`: `search_papers`, `search_semantic`, `search_openalex`, `search_crossref`, `get_crossref_paper_by_doi`, `search_unpaywall`, `download_with_fallback`, `read_*_paper`
-- `scihub`: `search_scihub_by_doi`, `search_scihub_by_title`, `search_scihub_by_keyword`, `download_scihub_pdf` (fallback for paywalled PDFs)
+When research MCP servers are available in the active session, inspect their live tool schemas and prefer them over raw `WebFetch` or one-off script calls:
+- `arxiv`: arXiv search, abstracts, bounded Markdown/LaTeX section reading, citation graphs, BibTeX export
+- `paper-search`: multi-source academic search, DOI/open-access lookup, PDF downloads, and text extraction
+- `scihub`: fallback DOI/title lookup and PDF download for paywalled papers
 
 ---
 
@@ -218,10 +218,10 @@ Prompt: "Extract paper titles, authors, and ratings"
 
 ## PDF Access Patterns
 
-### MCP Retrieval (when enabled)
-- **arXiv**: `arxiv` `download_paper` -> `get_paper_outline` -> `read_paper_section` (or `get_paper_latex_section`) avoids full-PDF context bloat.
-- **Open access**: `paper-search` `download_with_fallback` (`use_scihub=false` by default) and `read_*_paper` handle publisher/open-access downloads and text extraction.
-- **Paywalled fallback**: `scihub` `search_scihub_by_doi` (or `search_scihub_by_title`) -> `download_scihub_pdf` when open-access PDFs are unavailable.
+### MCP Retrieval (when available)
+- **arXiv**: use `arxiv` MCP's outline/section or LaTeX reading tools to avoid full-PDF context bloat.
+- **Open access**: use `paper-search` MCP's download and text-extraction tools for publisher/open-access PDFs.
+- **Paywalled fallback**: use `scihub` MCP (DOI lookup first, then title) when open-access PDFs are unavailable.
 
 ### Direct PDF Download (arXiv)
 ```

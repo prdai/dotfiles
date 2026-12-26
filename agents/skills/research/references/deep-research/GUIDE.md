@@ -73,12 +73,13 @@ Phase N complete. Output: [list files written]. Proceeding to Phase N+1.
 
 ## Search Tools (by priority)
 
-### MCP servers (preferred when enabled; see [../mcp-tools.md](../mcp-tools.md))
-- **`paper-search`**: `search_papers` (multi-source search + dedupe), `search_semantic`, `search_openalex`, `search_crossref`, `get_crossref_paper_by_doi`, `download_with_fallback`, and `read_*_paper`. Use `paper_db.py add` if merging MCP records into `paper_db.jsonl`.
-- **`arxiv`**: `search_papers`, `get_abstract`, `citation_graph` (forward/backward snowballing), `download_paper` -> `get_paper_outline` -> `read_paper_section` / `get_paper_latex_section`, `export_citations`, and `check_alerts`.
-- **`scihub`** (paywalled fallback only): `search_scihub_by_doi` or `search_scihub_by_title` -> `download_scihub_pdf` when an open-access PDF is unavailable through `paper-search` or `arxiv`.
+### MCP servers (preferred when available)
+Inspect the live tool catalog of any active research MCP server before falling back to scripts:
+- **`paper-search`**: multi-source academic search, DOI/open-access lookup, PDF download, and text extraction (use `paper_db.py add` to merge MCP findings into `paper_db.jsonl`).
+- **`arxiv`**: arXiv search, abstracts, citation graph traversal, bounded Markdown/LaTeX section reading, BibTeX export, and topic alerts.
+- **`scihub`** (paywalled fallback only): DOI/title lookup and PDF download when an open-access PDF is unavailable through `paper-search` or `arxiv`.
 
-When MCP servers are disabled or when bulk JSONL ingestion into `paper_db.py` is faster, use the bundled Python scripts below.
+When MCP servers are unavailable or when bulk JSONL ingestion into `paper_db.py` is faster, use the bundled Python scripts below.
 
 ### 1. search_semantic_scholar.py (primary — conference papers + citation data)
 **Location**: `<skill-dir>/references/deep-research/scripts/search_semantic_scholar.py`
@@ -111,14 +112,14 @@ Optional external tool: if `paper_finder` is installed locally, it can also scra
 
 ### Phase 1: Frontier
 Search the **latest** conference proceedings and preprints to understand current trends.
-1. Search recent 1-2 years with `paper-search` (`search_papers`, `search_semantic`) and `arxiv` (`search_papers`, `check_alerts`) when enabled, or `search_semantic_scholar.py --top-conferences` (plus external `paper_finder` if installed) and `search_arxiv.py`
+1. Search recent 1-2 years with `paper-search` and `arxiv` MCP tools when available, or `search_semantic_scholar.py --top-conferences` (plus external `paper_finder` if installed) and `search_arxiv.py`
 2. WebSearch for latest accepted paper lists
 3. Identify trending directions, key breakthroughs
 -> Output: `phase1_frontier/frontier.md`, `phase1_frontier/search_results/`
 
 ### Phase 2: Survey
 Build a comprehensive landscape with broader time range. Target **35-80 papers** after filtering.
-1. Run broad multi-year queries across Semantic Scholar (`--peer-reviewed-only`), OpenAlex, and arXiv — via `paper-search` / `arxiv` MCP tools (plus `arxiv` `citation_graph` for snowballing) or the Python scripts (and `paper_finder` if available)
+1. Run broad multi-year queries across Semantic Scholar (`--peer-reviewed-only`), OpenAlex, and arXiv — via `paper-search` and `arxiv` MCP tools (including citation-graph snowballing) or the Python scripts (and `paper_finder` if available)
 2. Merge all results: `python <skill-dir>/references/deep-research/scripts/paper_db.py merge` (use `paper_db.py add` for MCP-retrieved records)
 3. Filter to 35-80 most relevant: `python <skill-dir>/references/deep-research/scripts/paper_db.py filter --min-score 0.80 --max-papers 70`
 4. Cluster by theme, write survey notes
@@ -130,9 +131,9 @@ Build a comprehensive landscape with broader time range. Target **35-80 papers**
 
 1. Select 8-15 papers from paper_db.jsonl with rationale -> write `phase3_deep_dive/selection.md`
 2. Retrieve full text (in priority order):
-   - **arXiv papers (`arxiv` MCP)**: `download_paper` -> `get_paper_outline` -> `read_paper_section` (or `list_paper_latex_sections` / `get_paper_latex_section` for equations and tables)
-   - **Open-access papers (`paper-search` MCP or script)**: `download_with_fallback` / `read_*_paper`, or `python <skill-dir>/references/deep-research/scripts/download_papers.py --jsonl paper_db.jsonl --output-dir phase3_deep_dive/papers/ --sort-by-citations --max-downloads 15`
-   - **Paywalled fallback (`scihub` MCP)**: `search_scihub_by_doi` (or `search_scihub_by_title`) -> `download_scihub_pdf` into `phase3_deep_dive/papers/` when no open-access PDF exists
+   - **arXiv papers (`arxiv` MCP)**: download and read section-by-section (Markdown outline/sections or author LaTeX source for equations and tables)
+   - **Open-access papers (`paper-search` MCP or script)**: download or extract text via `paper-search`, or run `python <skill-dir>/references/deep-research/scripts/download_papers.py --jsonl paper_db.jsonl --output-dir phase3_deep_dive/papers/ --sort-by-citations --max-downloads 15`
+   - **Paywalled fallback (`scihub` MCP)**: resolve by DOI or title and download the PDF into `phase3_deep_dive/papers/` when no open-access PDF exists
 3. For EACH selected paper, read the full text (MCP section/text tools, PDF via `Read`, or HTML via `WebFetch` on ar5iv)
 4. Write detailed structured notes per paper (see `references/note-format.md` template): problem, contributions, methodology, experiments, limitations, connections
 5. Write ALL notes -> `phase3_deep_dive/deep_dive.md`
@@ -216,7 +217,6 @@ output/{topic-slug}/
 
 ## References
 
-- `../mcp-tools.md` — Shared `paper-search`, `arxiv`, and `scihub` MCP server guide
 - `references/workflow-phases.md` — Detailed 6-phase methodology
 - `references/note-format.md` — Note templates, BibTeX format, report structure
 - `references/api-reference.md` — arXiv, Semantic Scholar, ar5iv API guide
