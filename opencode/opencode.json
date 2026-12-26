@@ -49,24 +49,6 @@
       "url": "https://docs.mcp.cloudflare.com/mcp",
       "enabled": true
     },
-    "cloudflare-bindings": {
-      "type": "remote",
-      "url": "https://bindings.mcp.cloudflare.com/mcp",
-      "enabled": false,
-      "oauth": {}
-    },
-    "cloudflare-builds": {
-      "type": "remote",
-      "url": "https://builds.mcp.cloudflare.com/mcp",
-      "enabled": false,
-      "oauth": {}
-    },
-    "cloudflare-observability": {
-      "type": "remote",
-      "url": "https://observability.mcp.cloudflare.com/mcp",
-      "enabled": false,
-      "oauth": {}
-    },
     "drawio": {
       "type": "local",
       "command": ["npx", "-y", "@drawio/mcp"],

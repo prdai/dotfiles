@@ -366,30 +366,6 @@
         "headers": []
       }
     },
-    "cloudflare-bindings": {
-      "enabled": false,
-      "transport": {
-        "type": "http",
-        "url": "https://bindings.mcp.cloudflare.com/mcp",
-        "headers": []
-      }
-    },
-    "cloudflare-builds": {
-      "enabled": false,
-      "transport": {
-        "type": "http",
-        "url": "https://builds.mcp.cloudflare.com/mcp",
-        "headers": []
-      }
-    },
-    "cloudflare-observability": {
-      "enabled": false,
-      "transport": {
-        "type": "http",
-        "url": "https://observability.mcp.cloudflare.com/mcp",
-        "headers": []
-      }
-    },
     "drawio": {
       "enabled": true,
       "transport": {
