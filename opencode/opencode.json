@@ -75,12 +75,17 @@
     },
     "paper-search": {
       "type": "local",
-      "command": ["uvx", "paper-search-mcp"],
+      "command": ["uvx", "--with", "mcp<2", "paper-search-mcp"],
       "enabled": false
     },
     "arxiv": {
       "type": "local",
       "command": ["uvx", "arxiv-mcp-server"],
+      "enabled": false
+    },
+    "scihub": {
+      "type": "local",
+      "command": ["uvx", "scihub-mcp"],
       "enabled": false
     }
   },
