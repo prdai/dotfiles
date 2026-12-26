@@ -71,12 +71,12 @@ This covers all natural-language output that lands in the project: commit messag
   - Common types: `feat` new feature, `fix` bug fix, `docs` docs only, `chore` maintenance/tooling, `refactor` no behavior change, `test` tests, `style` formatting only, `perf` performance, `build` build system.
   - Scope is a noun for the affected area (optional); omit it when it adds nothing: `fix: ...`.
   - Description is a short imperative summary in lowercase after the colon+space. No trailing period.
-- **PR body — the bare minimum that tells the reviewer what/why/how verified:**
-  - `## what changed` — a few bullets describing the behavior change.
-  - `## why` — the reason the change exists; what problem it solves.
-  - `## verification` — commands/tests run and their outcome (or state that it was not verified).
-  - `## platform notes` — only when it matters (e.g. linux vs mac, env-specific paths).
-  - Skip any section that adds nothing. One-line changes usually need only the title + a short body.
+- **PR body — written for a human scanning before opening the diff (keep the structure, cut the slop):**
+  - `## what changed` — plain, scannable bullets of the outcome and behavior change. One clear point per bullet; skip diff narration, file inventories, and parenthetical dumps the reviewer can read in the diff.
+  - `## why` — the problem or motivation directly, without restating what changed.
+  - `## verification` — the checks that actually prove the change and any real gaps; skip trivial checks and verification padding.
+  - `## platform notes` — only when a reviewer or deployer needs a heads-up (e.g. linux vs mac, env-specific paths).
+  - Be directly to the point, not artificially short: keep context a reviewer needs to judge the change, drop anything that reads like a changelog dump. Skip sections that add nothing.
 - **Commit messages are Conventional Commits too**, same title shape, single-line (no body) by default.
 - Keep it minimal and right-sized. State the details directly and stop.
 - **Follow the `writing-style` skill for all public prose.** It defines the voice, per-surface structure, and the hard bans (emoji, profanity, chat tics, AI phrasing). Generated text should read as written by the user, not by an AI.
