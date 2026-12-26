@@ -359,7 +359,7 @@
       }
     },
     "cloudflare-docs": {
-      "enabled": true,
+      "enabled": false,
       "transport": {
         "type": "http",
         "url": "https://docs.mcp.cloudflare.com/mcp",
