@@ -14,7 +14,7 @@ Identify the **latest breakthroughs** and trending directions. Understand what t
 
 ### Steps
 
-1. **Run recent searches** targeting the most recent 1-2 years. When `paper-search` or `arxiv` MCP servers are available, query them directly; otherwise run the JSONL scripts:
+1. **Run recent searches** targeting the most recent 1-2 years. When literature or preprint MCP tools are available, query them directly; otherwise run the JSONL scripts:
    ```bash
    python <skill-dir>/references/deep-research/scripts/search_semantic_scholar.py \
      --query "{topic}" --top-conferences --year-range 2025-2026 --max-results 50 \
@@ -53,7 +53,7 @@ Build a comprehensive landscape. Discover **35-80 relevant papers** spanning rec
 ### Steps
 
 1. **Search across sources** (save all to `phase2_survey/search_results/`):
-   - **MCP option**: query `paper-search` (multi-source discovery) and `arxiv` (preprints and citation-graph snowballing); add selected records with `paper_db.py add`
+   - **MCP option**: query available multi-source literature and preprint MCP tools (including citation-graph snowballing); add selected records with `paper_db.py add`
    - **Semantic Scholar (primary)**: `--peer-reviewed-only`, save to `s2_results.jsonl`
    - **OpenAlex (broad coverage)**: save to `openalex_results.jsonl`
    - **arXiv (preprints)**: save to `arxiv_results.jsonl`
@@ -110,9 +110,9 @@ Write selection with rationale → `phase3_deep_dive/selection.md`
 ### Reading Each Paper
 
 1. **Retrieve full text**:
-   - **arXiv (`arxiv` MCP)**: download and read section-by-section (Markdown outline/sections or LaTeX sections for formulas/tables)
-   - **Open access (`paper-search` MCP or script)**: download/extract via `paper-search`, or run `python <skill-dir>/references/deep-research/scripts/download_papers.py --jsonl paper_db.jsonl --output-dir phase3_deep_dive/papers/ --sort-by-citations --max-downloads 15`
-   - **Paywalled fallback (`scihub` MCP)**: resolve by DOI or title and download to `phase3_deep_dive/papers/{file}.pdf`
+   - **Preprints (MCP when available)**: download and read section-by-section (Markdown outline/sections or LaTeX sections for formulas/tables)
+   - **Open access (MCP or script)**: download/extract via available open-access paper MCP tools, or run `python <skill-dir>/references/deep-research/scripts/download_papers.py --jsonl paper_db.jsonl --output-dir phase3_deep_dive/papers/ --sort-by-citations --max-downloads 15`
+   - **Paywalled fallback**: if a fallback PDF-retrieval MCP tool is available and open access fails, resolve by DOI or title and download to `phase3_deep_dive/papers/{file}.pdf`
 
 2. **Read**: MCP section/text tools, `Read phase3_deep_dive/papers/{file}.pdf`, or `WebFetch https://ar5iv.labs.arxiv.org/html/{arxiv_id}`
 
@@ -213,7 +213,7 @@ Assemble all research into a coherent, well-cited report.
 1. **Outline**: Draft section outline
 2. **Assemble**: Pull content from all phase notes
 3. **Citations**: Ensure every claim has `[@key]`
-4. **BibTeX**: `python <skill-dir>/references/deep-research/scripts/bibtex_manager.py --jsonl paper_db.jsonl --output phase6_report/references.bib` (or the `arxiv` MCP BibTeX export tool for arXiv entries)
+4. **BibTeX**: `python <skill-dir>/references/deep-research/scripts/bibtex_manager.py --jsonl paper_db.jsonl --output phase6_report/references.bib` (or an available MCP BibTeX export tool for preprint entries)
 5. **Compile**: `python <skill-dir>/references/deep-research/scripts/compile_report.py --topic-dir ./deep-research-output/{slug}/`
 6. **Stats**: `python <skill-dir>/references/deep-research/scripts/paper_db.py stats --input paper_db.jsonl`
 

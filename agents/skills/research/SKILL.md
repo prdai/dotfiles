@@ -19,20 +19,14 @@ One entry point for academic literature, open-source repository research, novelt
 | 3-persona academic paper self-review (NeurIPS form) with reflection refinement | `references/self-review/GUIDE.md` |
 | Map reviewer comments to sections, apply targeted revisions, and verify improvements | `references/paper-revision/GUIDE.md` |
 
-## MCP servers
+## MCP tools
 
-Optional research MCP servers (`paper-search`, `arxiv`, `scihub`) may be available in the active session. Inspect their exposed tools at runtime rather than assuming fixed tool names, and fall back to the bundled Python scripts when an MCP server is unavailable or when a workflow needs bulk JSONL output for `paper_db.py`.
-
-| Server | Role |
-|---|---|
-| `paper-search` | Multi-source academic discovery, DOI/open-access lookup, PDF download, and text extraction |
-| `arxiv` | arXiv search, abstracts, local caching, bounded Markdown/LaTeX section reads, citation graphs, BibTeX export, and topic watches |
-| `scihub` | Fallback lookup and PDF download for paywalled papers unavailable through open-access sources |
+If the active session exposes academic research MCP tools (multi-source literature search, preprint/LaTeX section reading, citation graphs, BibTeX export, or full-text PDF retrieval), inspect their live tool schemas and use them first. Prefer open-access search and reading tools before any paywalled fallback retrieval. Fall back to the bundled Python scripts when matching MCP tools are unavailable or when a workflow needs bulk JSONL output for `paper_db.py`.
 
 ## Shared rules
 
 - Load guides and inner references on demand. Read only the guide needed for the active task.
-- Prefer open-access MCP servers (`paper-search`, `arxiv`) before `scihub` fallback; fall back to the bundled Python scripts when MCP servers are unavailable.
+- Prefer available open-access literature and preprint MCP tools over paywalled fallback retrieval; fall back to the bundled Python scripts when MCP tools are unavailable.
 - Replace `<skill-dir>` in script commands with the installed `research` skill directory (for example `~/.agents/skills/research`).
 - Scripts use Python 3 stdlib unless a guide names optional packages (`pymupdf` / `pymupdf4llm` / `pypdf` for PDF extraction, authenticated `gh` CLI for GitHub API queries).
 - For higher Semantic Scholar rate limits, export `SEMANTIC_SCHOLAR_API_KEY` instead of reading keys from hardcoded paths.
