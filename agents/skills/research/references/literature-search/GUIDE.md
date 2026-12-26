@@ -12,6 +12,14 @@ Search multiple academic databases to find relevant papers.
 
 - `$ARGUMENTS` — The search query (natural language)
 
+## MCP Tools (preferred when available)
+
+Inspect active MCP tool catalogs first; fall back to the Python scripts below when matching MCP tools are unavailable or when bulk JSONL files are needed.
+
+- **Multi-source discovery**: concurrent cross-database search (Semantic Scholar, OpenAlex, CrossRef, PubMed, Google Scholar, dblp, etc.), DOI/open-access resolution, PDF download, and text extraction.
+- **Preprint search, LaTeX, and BibTeX**: fielded preprint search, abstracts, section-level Markdown/LaTeX reads (instead of manual source tarballs), citation graphs, and BibTeX export.
+- **Paywalled PDF fallback**: when open-access sources cannot retrieve a needed PDF and a fallback PDF-retrieval MCP tool is available, look up by DOI (preferred) or title/keyword and download the PDF.
+
 ## Scripts
 
 ### Semantic Scholar (primary — best for ML/AI, has BibTeX)
@@ -69,12 +77,12 @@ python <skill-dir>/references/deep-research/scripts/bibtex_manager.py \
 ## Workflow
 
 1. Expand the user's query into 2-4 complementary search queries
-2. Run Semantic Scholar search (primary) with expanded queries
-3. Run arXiv for very recent preprints (< 3 months)
-4. Optionally run OpenAlex for broader coverage
+2. Run Semantic Scholar / multi-source search (via available literature MCP tools or `search_semantic_scholar.py`) with expanded queries
+3. Run arXiv search (via available preprint MCP tools or `search_arxiv.py`) for very recent preprints (< 3 months)
+4. Optionally run OpenAlex / CrossRef (via available literature MCP tools or the Python scripts) for broader coverage, and use a paywalled PDF-retrieval MCP tool only as fallback if full text of a hit is unavailable via open access
 5. Merge and deduplicate results
 6. Rank by: citations (0.3) + recency (0.3) + venue quality (0.2) + relevance (0.2)
-7. Present structured results table
+7. Present structured results table (use an available MCP BibTeX export tool or `bibtex_manager.py` for BibTeX)
 
 ## Venue Quality Tiers
 

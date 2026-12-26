@@ -432,6 +432,8 @@
         "type": "stdio",
         "command": "uvx",
         "args": [
+          "--with",
+          "mcp<2",
           "paper-search-mcp"
         ],
         "env": []
@@ -444,6 +446,17 @@
         "command": "uvx",
         "args": [
           "arxiv-mcp-server"
+        ],
+        "env": []
+      }
+    },
+    "scihub": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "scihub-mcp"
         ],
         "env": []
       }

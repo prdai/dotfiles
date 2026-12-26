@@ -1,5 +1,14 @@
 # API Reference Guide
 
+## MCP Tool Alternatives
+
+When research MCP tools are available in the active session, inspect their live tool schemas and prefer them over raw `WebFetch` or one-off script calls:
+- **Multi-source academic search**: cross-database discovery, DOI/open-access lookup, PDF downloads, and text extraction
+- **Preprint tools**: fielded preprint search, abstracts, bounded Markdown/LaTeX section reading, citation graphs, and BibTeX export
+- **Paywalled fallback**: DOI/title lookup and PDF download only when open-access PDFs are unavailable
+
+---
+
 ## arXiv API
 
 ### Base URL
@@ -208,6 +217,11 @@ Prompt: "Extract paper titles, authors, and ratings"
 ---
 
 ## PDF Access Patterns
+
+### MCP Retrieval (when available)
+- **Preprints**: use bounded outline/section or LaTeX reading tools to avoid full-PDF context bloat.
+- **Open access**: use open-access paper download and text-extraction tools for publisher/repository PDFs.
+- **Paywalled fallback**: use a fallback DOI/title PDF-retrieval tool when open-access PDFs are unavailable.
 
 ### Direct PDF Download (arXiv)
 ```

@@ -12,7 +12,14 @@ Rigorously assess whether a research idea is novel through systematic literature
 
 - `$0` — Research idea description, title, or JSON file
 
-## Scripts
+## Search Tools
+
+### MCP tools (preferred when available)
+- **Multi-source literature search**: overlap discovery across Semantic Scholar, Google Scholar, OpenAlex, and CrossRef, plus open-access download/reading to verify method details beyond abstracts.
+- **Preprint tools**: concurrent/recent preprint search, abstracts, section reads, and citation graph traversal for follow-up work.
+- **Paywalled fallback**: DOI/title lookup and PDF download when a candidate overlapping paper is paywalled and abstract-only comparison is insufficient to decide `novel` vs `not_novel`.
+
+## Scripts (fallback)
 
 ### Automated novelty check
 ```bash
@@ -41,8 +48,8 @@ python <skill-dir>/references/deep-research/scripts/search_semantic_scholar.py \
 ### Step 2: Multi-Round Literature Search (up to 10 rounds)
 For each round:
 1. Generate a targeted search query
-2. Search Semantic Scholar / arXiv / OpenAlex
-3. Review top-10 results with abstracts
+2. Search Semantic Scholar / arXiv / OpenAlex (via available literature and preprint MCP tools, or the fallback scripts)
+3. Review top-10 results with abstracts; for high-overlap candidates, inspect full methodology sections (via available MCP reading tools, or paywalled fallback retrieval if needed)
 4. Assess overlap with the idea
 5. Decide: need more searching, or ready to decide
 

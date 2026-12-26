@@ -135,7 +135,7 @@ All scripts are Python 3, stdlib-only, located in `<skill-dir>/references/github
      --output github-research-output/$SLUG/phase2_discovery/search_results/direct_urls.jsonl
    ```
 
-2. **Search Papers With Code**: For each paper with an arxiv ID:
+2. **Search Papers With Code (and available paper MCP tools)**: For each paper with an arxiv ID or DOI, run `search_paperswithcode.py`, and use available literature or preprint MCP tools (search, text search, or LaTeX reads) to locate official repository links mentioned inside the paper (with fallback PDF retrieval if repo links only appear inside a paywalled PDF):
    ```bash
    python <skill-dir>/references/github-research/scripts/search_paperswithcode.py \
      --arxiv-id 2401.12345 \

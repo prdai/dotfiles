@@ -182,6 +182,7 @@ plugin notes:
 - i-have-adhd always-on: `touch ~/.config/opencode/.i-have-adhd-always` (gitignored).
 - Excalidraw+ MCP: reads its bearer key from `secrets/excalidraw-api-key` (gitignored, `chmod 600`); create the file on a new machine or the server authenticates with an empty token.
 - Cloudflare MCP: only `cloudflare-docs` is enabled by default; `cloudflare` stays in config with `enabled: false` until authenticated/needed (keeps the tool-schema prefix smaller).
+- Research MCPs (`paper-search`, `arxiv`, `scihub`): kept `enabled: false` by default to avoid loading research tool schemas into non-research sessions. `paper-search` pins `--with mcp<2` because `paper-search-mcp` imports `mcp.server.fastmcp` from MCP v1; `scihub` uses `w8s/scihub-mcp` (`uvx scihub-mcp`).
 - TUI-only plugins (sidebars/statuslines) do not render in the desktop app and are intentionally excluded.
 - skills live in `../agents/skills/` and are shared by opencode, pi, and T3 Code; see the skills section above.
 
