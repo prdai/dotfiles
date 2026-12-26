@@ -425,6 +425,28 @@
         ],
         "env": []
       }
+    },
+    "paper-search": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "paper-search-mcp"
+        ],
+        "env": []
+      }
+    },
+    "arxiv": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "arxiv-mcp-server"
+        ],
+        "env": []
+      }
     }
   }
 }
