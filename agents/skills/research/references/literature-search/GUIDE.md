@@ -18,6 +18,7 @@ Inspect active MCP tool catalogs first; fall back to the Python scripts below wh
 
 - **Multi-source discovery**: concurrent cross-database search (Semantic Scholar, OpenAlex, CrossRef, PubMed, Google Scholar, dblp, etc.), DOI/open-access resolution, PDF download, and text extraction.
 - **Preprint search, LaTeX, and BibTeX**: fielded preprint search, abstracts, section-level Markdown/LaTeX reads (instead of manual source tarballs), citation graphs, and BibTeX export.
+- **Researcher identity & author works (ORCID)**: disambiguate authors by name, affiliation, DOI, PMID, ROR/external ID, or grant number; inspect profiles, affiliations, funding, and work lists; chain returned DOIs/PMIDs/arXiv IDs into multi-source search or reading tools. ORCID is an identity registry without citation counts or full text, and empty sections may be private or unpopulated.
 - **Paywalled PDF fallback**: when open-access sources cannot retrieve a needed PDF and a fallback PDF-retrieval MCP tool is available, look up by DOI (preferred) or title/keyword and download the PDF.
 
 ## Scripts
@@ -77,7 +78,7 @@ python <skill-dir>/references/deep-research/scripts/bibtex_manager.py \
 ## Workflow
 
 1. Expand the user's query into 2-4 complementary search queries
-2. Run Semantic Scholar / multi-source search (via available literature MCP tools or `search_semantic_scholar.py`) with expanded queries
+2. Run Semantic Scholar / multi-source search (via available literature MCP tools or `search_semantic_scholar.py`) with expanded queries; for author-targeted searches, disambiguate the researcher via available researcher-identity MCP tools first and chain their works' DOIs/PMIDs/arXiv IDs into literature or reading tools
 3. Run arXiv search (via available preprint MCP tools or `search_arxiv.py`) for very recent preprints (< 3 months)
 4. Optionally run OpenAlex / CrossRef (via available literature MCP tools or the Python scripts) for broader coverage, and use a paywalled PDF-retrieval MCP tool only as fallback if full text of a hit is unavailable via open access
 5. Merge and deduplicate results

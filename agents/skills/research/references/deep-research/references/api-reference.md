@@ -5,6 +5,7 @@
 When research MCP tools are available in the active session, inspect their live tool schemas and prefer them over raw `WebFetch` or one-off script calls:
 - **Multi-source academic search**: cross-database discovery, DOI/open-access lookup, PDF downloads, and text extraction
 - **Preprint tools**: fielded preprint search, abstracts, bounded Markdown/LaTeX section reading, citation graphs, and BibTeX export
+- **Researcher identity (ORCID)**: author disambiguation to persistent ORCID iDs, profiles, affiliations, works lists (DOIs/PMIDs/arXiv IDs ready to chain), funding, and peer-review records
 - **Paywalled fallback**: DOI/title lookup and PDF download only when open-access PDFs are unavailable
 
 ---

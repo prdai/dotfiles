@@ -74,9 +74,10 @@ Phase N complete. Output: [list files written]. Proceeding to Phase N+1.
 ## Search Tools (by priority)
 
 ### MCP tools (preferred when available)
-Inspect the live tool catalog for any active literature, preprint, or PDF-retrieval MCP tools before falling back to scripts:
+Inspect the live tool catalog for any active literature, preprint, researcher-identity, or PDF-retrieval MCP tools before falling back to scripts:
 - **Multi-source search & open-access retrieval**: query across academic indices, resolve DOIs, download open-access PDFs, and extract text directly (use `paper_db.py add` to merge MCP findings into `paper_db.jsonl`).
 - **Preprint search & bounded reading**: search preprints, inspect outlines/sections or LaTeX source, traverse citation graphs, export BibTeX, and check topic alerts.
+- **Researcher identity & provenance (ORCID)**: disambiguate authors to persistent ORCID iDs, inspect profiles, current/past affiliations, funding, peer reviews, and work lists, and chain returned DOIs/PMIDs/arXiv IDs into literature or reading tools (note that ORCID has no citation counts or full text, and empty sections may be private or unpopulated).
 - **Paywalled full-text fallback**: when an open-access PDF is unavailable and full text is needed, use a fallback DOI/title PDF-retrieval MCP tool if available.
 
 When matching MCP tools are unavailable or when bulk JSONL ingestion into `paper_db.py` is faster, use the bundled Python scripts below.
@@ -114,12 +115,12 @@ Optional external tool: if `paper_finder` is installed locally, it can also scra
 Search the **latest** conference proceedings and preprints to understand current trends.
 1. Search recent 1-2 years with available literature/preprint MCP tools, or `search_semantic_scholar.py --top-conferences` (plus external `paper_finder` if installed) and `search_arxiv.py`
 2. WebSearch for latest accepted paper lists
-3. Identify trending directions, key breakthroughs
+3. Identify trending directions, key breakthroughs, and active research groups (using available researcher-identity MCP tools when disambiguating key authors or checking affiliations)
 -> Output: `phase1_frontier/frontier.md`, `phase1_frontier/search_results/`
 
 ### Phase 2: Survey
 Build a comprehensive landscape with broader time range. Target **35-80 papers** after filtering.
-1. Run broad multi-year queries across Semantic Scholar (`--peer-reviewed-only`), OpenAlex, and arXiv — via available literature/preprint MCP tools (including citation-graph snowballing) or the Python scripts (and `paper_finder` if available)
+1. Run broad multi-year queries across Semantic Scholar (`--peer-reviewed-only`), OpenAlex, and arXiv — via available literature/preprint MCP tools (including citation-graph snowballing and optional author-works chaining from researcher-identity MCP tools) or the Python scripts (and `paper_finder` if available)
 2. Merge all results: `python <skill-dir>/references/deep-research/scripts/paper_db.py merge` (use `paper_db.py add` for MCP-retrieved records)
 3. Filter to 35-80 most relevant: `python <skill-dir>/references/deep-research/scripts/paper_db.py filter --min-score 0.80 --max-papers 70`
 4. Cluster by theme, write survey notes

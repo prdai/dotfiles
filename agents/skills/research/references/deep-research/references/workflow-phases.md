@@ -31,7 +31,7 @@ Identify the **latest breakthroughs** and trending directions. Understand what t
 3. **Write frontier notes** -> `phase1_frontier/frontier.md`
    - Key recent papers (title, venue, 1-line summary)
    - Trending directions (3-5 themes)
-   - Active research groups
+   - Active research groups (use available researcher-identity MCP tools when disambiguating authors or checking current vs past affiliations)
 
 ### Quality Checks
 - At least 10 papers from the latest 1-2 conference cycles
@@ -53,7 +53,7 @@ Build a comprehensive landscape. Discover **35-80 relevant papers** spanning rec
 ### Steps
 
 1. **Search across sources** (save all to `phase2_survey/search_results/`):
-   - **MCP option**: query available multi-source literature and preprint MCP tools (including citation-graph snowballing); add selected records with `paper_db.py add`
+   - **MCP option**: query available multi-source literature and preprint MCP tools (including citation-graph snowballing, and optional author-works chaining via researcher-identity MCP tools); add selected records with `paper_db.py add`
    - **Semantic Scholar (primary)**: `--peer-reviewed-only`, save to `s2_results.jsonl`
    - **OpenAlex (broad coverage)**: save to `openalex_results.jsonl`
    - **arXiv (preprints)**: save to `arxiv_results.jsonl`

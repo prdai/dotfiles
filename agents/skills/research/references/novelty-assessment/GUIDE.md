@@ -17,6 +17,7 @@ Rigorously assess whether a research idea is novel through systematic literature
 ### MCP tools (preferred when available)
 - **Multi-source literature search**: overlap discovery across Semantic Scholar, Google Scholar, OpenAlex, and CrossRef, plus open-access download/reading to verify method details beyond abstracts.
 - **Preprint tools**: concurrent/recent preprint search, abstracts, section reads, and citation graph traversal for follow-up work.
+- **Researcher identity (ORCID)**: check recent works, preprints, affiliations, and grant tracks of key authors or labs working on closely related ideas, pairing with multi-source literature search since ORCID work lists can be partial.
 - **Paywalled fallback**: DOI/title lookup and PDF download when a candidate overlapping paper is paywalled and abstract-only comparison is insufficient to decide `novel` vs `not_novel`.
 
 ## Scripts (fallback)

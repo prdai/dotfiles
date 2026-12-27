@@ -37,7 +37,7 @@ Categories of actions:
 - **Additional experiment**: Run new experiment, add results
 - **New analysis**: Add ablation, statistical test, or comparison
 - **Structural change**: Move, merge, or split sections
-- **Citation**: Add missing references — when literature or preprint MCP tools are available, verify metadata and BibTeX and inspect full text (using paywalled fallback retrieval if needed) before citing a reviewer-suggested paper
+- **Citation**: Add missing references — when literature, preprint, or researcher-identity MCP tools are available, disambiguate reviewer-named authors, verify metadata and BibTeX, and inspect full text (using paywalled fallback retrieval if needed) before citing a reviewer-suggested paper
 
 ### Step 3: Execute Revisions
 For each planned revision:

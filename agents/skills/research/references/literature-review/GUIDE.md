@@ -24,6 +24,7 @@ When academic research MCP tools are available, inspect their live schemas for p
 
 - **Multi-source literature MCP**: cross-database search, DOI lookup, open-access download, and text extraction
 - **Preprint MCP**: preprint search, abstracts, bounded section reads, and citation graph traversal
+- **Researcher identity MCP**: author disambiguation, affiliation and research-group verification, and author work lists chained into literature and reading tools
 - **Paywalled fallback MCP**: DOI/title lookup and PDF download when a persona question depends on details inside a paywalled paper
 
 ### Scripts (fallback, from literature-search and deep-research)

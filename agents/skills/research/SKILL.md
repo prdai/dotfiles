@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Use for academic and open-source research workflows: 6-phase systematic literature surveys, multi-source paper search (Semantic Scholar, arXiv, OpenAlex, CrossRef), multi-perspective literature reviews, GitHub repository discovery and code analysis, novelty assessment, 3-persona paper self-review, and reviewer-driven paper revision. Trigger when asked to research a topic, survey papers, search literature, analyze research repos, check idea novelty, review a paper draft, or revise a paper from peer review. Routes on demand to the matching playbook under references/."
+description: "Use for academic and open-source research workflows: 6-phase systematic literature surveys, multi-source paper search (Semantic Scholar, arXiv, OpenAlex, CrossRef), researcher identity and dossier lookup (ORCID), multi-perspective literature reviews, GitHub repository discovery and code analysis, novelty assessment, 3-persona paper self-review, and reviewer-driven paper revision. Trigger when asked to research a topic, survey papers, search literature, disambiguate authors or inspect researcher profiles/affiliations/works, analyze research repos, check idea novelty, review a paper draft, or revise a paper from peer review. Routes on demand to the matching playbook under references/."
 ---
 
 # Research
@@ -21,12 +21,13 @@ One entry point for academic literature, open-source repository research, novelt
 
 ## MCP tools
 
-If the active session exposes academic research MCP tools (multi-source literature search, preprint/LaTeX section reading, citation graphs, BibTeX export, or full-text PDF retrieval), inspect their live tool schemas and use them first. Prefer open-access search and reading tools before any paywalled fallback retrieval. Fall back to the bundled Python scripts when matching MCP tools are unavailable or when a workflow needs bulk JSONL output for `paper_db.py`.
+If the active session exposes academic research MCP tools (multi-source literature search, preprint/LaTeX section reading, citation graphs, BibTeX export, researcher-identity/ORCID lookup, or full-text PDF retrieval), inspect their live tool schemas and use them first. Prefer open-access search and reading tools before any paywalled fallback retrieval. Use researcher-identity MCP tools to disambiguate authors to persistent ORCID iDs and retrieve profiles, affiliations, works, funding, peer-review records, and provenance, then chain returned DOIs, PMIDs, or arXiv IDs into literature and full-text tools. Fall back to the bundled Python scripts when matching MCP tools are unavailable or when a workflow needs bulk JSONL output for `paper_db.py`.
 
 ## Shared rules
 
 - Load guides and inner references on demand. Read only the guide needed for the active task.
-- Prefer available open-access literature and preprint MCP tools over paywalled fallback retrieval; fall back to the bundled Python scripts when MCP tools are unavailable.
+- Prefer available open-access literature, preprint, and researcher-identity MCP tools over paywalled fallback retrieval; fall back to the bundled Python scripts when MCP tools are unavailable.
+- Treat ORCID as an identity registry, not a complete bibliography or citation index: it carries no citation counts or full text, empty sections may reflect privacy settings or unpopulated entries rather than confirmed absence, and merged records should carry forward the returned primary ORCID iD.
 - Replace `<skill-dir>` in script commands with the installed `research` skill directory (for example `~/.agents/skills/research`).
 - Scripts use Python 3 stdlib unless a guide names optional packages (`pymupdf` / `pymupdf4llm` / `pypdf` for PDF extraction, authenticated `gh` CLI for GitHub API queries).
 - For higher Semantic Scholar rate limits, export `SEMANTIC_SCHOLAR_API_KEY` instead of reading keys from hardcoded paths.
