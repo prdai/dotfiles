@@ -87,6 +87,11 @@
       "type": "local",
       "command": ["sh", "-c", "exec uv run --quiet --frozen --directory \"$HOME/.dotfiles/mcp/open-access-papers\" open-access-papers-mcp"],
       "enabled": false
+    },
+    "orcid": {
+      "type": "remote",
+      "url": "https://orcid.caseyjhand.com/mcp",
+      "enabled": false
     }
   },
   "permission": "allow"
