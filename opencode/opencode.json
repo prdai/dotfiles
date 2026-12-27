@@ -83,9 +83,9 @@
       "command": ["uvx", "arxiv-mcp-server"],
       "enabled": false
     },
-    "scihub": {
+    "open-access-papers": {
       "type": "local",
-      "command": ["uvx", "scihub-mcp"],
+      "command": ["sh", "-c", "exec uv run --quiet --frozen --directory \"$HOME/.dotfiles/mcp/open-access-papers\" open-access-papers-mcp"],
       "enabled": false
     }
   },

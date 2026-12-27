@@ -450,13 +450,14 @@
         "env": []
       }
     },
-    "scihub": {
+    "open-access-papers": {
       "enabled": false,
       "transport": {
         "type": "stdio",
-        "command": "uvx",
+        "command": "sh",
         "args": [
-          "scihub-mcp"
+          "-c",
+          "exec uv run --quiet --frozen --directory \"$HOME/.dotfiles/mcp/open-access-papers\" open-access-papers-mcp"
         ],
         "env": []
       }

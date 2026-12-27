@@ -131,6 +131,7 @@ source ~/.bashrc   # or: source ~/.zshrc
 | `kitty/` | alternate terminal emulator config |
 | `lact/` | LACT daemon config for Linux NVIDIA GPU fan curve |
 | `lazygit/` | lazygit config + custom commit keybinding |
+| `mcp/` | local MCP servers: `open-access-papers/` (OpenAlex metadata + Europe PMC open-access full text) |
 | `nvim/` | neovim config (lsp, keymaps, plugins) |
 | `obsidian/` | obsidian vimrc settings |
 | `omarchy/` | omarchy desktop config: bar layout, branding, menu entries, hooks, wallpapers |
