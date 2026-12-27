@@ -183,7 +183,7 @@ plugin notes:
 - i-have-adhd always-on: `touch ~/.config/opencode/.i-have-adhd-always` (gitignored).
 - Excalidraw+ MCP: reads its bearer key from `secrets/excalidraw-api-key` (gitignored, `chmod 600`); create the file on a new machine or the server authenticates with an empty token.
 - Cloudflare MCP: only `cloudflare-docs` is enabled by default; `cloudflare` stays in config with `enabled: false` until authenticated/needed (keeps the tool-schema prefix smaller).
-- Research MCPs (`paper-search`, `arxiv`, `open-access-papers`): kept `enabled: false` by default to avoid loading research tool schemas into non-research sessions. `paper-search` pins `--with mcp<2` because `paper-search-mcp` imports `mcp.server.fastmcp` from MCP v1; `open-access-papers` is the local server in `../mcp/open-access-papers/` (OpenAlex metadata and open-access locations, Europe PMC full text).
+- Research MCPs (`paper-search`, `arxiv`, `open-access-papers`, `orcid`): kept `enabled: false` by default to avoid loading research tool schemas into non-research sessions. `paper-search` pins `--with mcp<2` because `paper-search-mcp` imports `mcp.server.fastmcp` from MCP v1; `open-access-papers` is the local server in `../mcp/open-access-papers/` (OpenAlex metadata and open-access locations, Europe PMC full text); `orcid` connects to the hosted Streamable HTTP endpoint for `cyanheads/orcid-mcp-server` (`https://orcid.caseyjhand.com/mcp`) so it works without requiring Node >= 24 or Bun >= 1.4.4 locally.
 - TUI-only plugins (sidebars/statuslines) do not render in the desktop app and are intentionally excluded.
 - skills live in `../agents/skills/` and are shared by opencode, pi, and T3 Code; see the skills section above.
 

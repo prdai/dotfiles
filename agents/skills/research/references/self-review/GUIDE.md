@@ -89,7 +89,7 @@ Output format:
 
 ## References
 
-- Optional MCP lookup when available: use available literature and preprint MCP tools to verify cited baselines, related-work gaps, and citation accuracy, plus fallback PDF retrieval when checking a paywalled baseline's full text
+- Optional MCP lookup when available: use available literature, preprint, and researcher-identity MCP tools to verify cited baselines, author attribution, related-work gaps, and citation accuracy, plus fallback PDF retrieval when checking a paywalled baseline's full text
 - NeurIPS review form, scoring weights, personas, reflection prompts: `references/review-form.md`
 - PDF text extraction: `<skill-dir>/references/self-review/scripts/extract_pdf_text.py`
 

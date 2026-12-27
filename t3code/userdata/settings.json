@@ -461,6 +461,14 @@
         ],
         "env": []
       }
+    },
+    "orcid": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "https://orcid.caseyjhand.com/mcp",
+        "headers": []
+      }
     }
   }
 }
