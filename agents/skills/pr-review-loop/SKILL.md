@@ -30,7 +30,7 @@ Run one PR review cycle until it is approved and merged, or until the user stops
 ## Review and reply rules
 
 - Read `coding-style` before changing code: flat control flow, comments only for a non-obvious why, one concern per file, reuse before duplication, fail-fast errors with context.
-- Read `writing-style` before writing public text: direct, short, evidence first, no emoji or chat tics.
+- Read `writing-style` before writing public text: polite and respectful with reviewers without overdoing it, direct and strictly factual on evidence, no emoji or chat tics.
 - Read `leaving-pr-comments` before posting. Posting is the user's call; do not post a reply, resolve a thread, approve, or dismiss a review unless the user authorized it for that task.
 - Prefer a reply in the thread. Use one summary comment only when the review has no inline threads.
 - Do not bury a disagreement. State the evidence, name the tradeoff, and let the user pick.

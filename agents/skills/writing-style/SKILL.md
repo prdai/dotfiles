@@ -1,6 +1,6 @@
 ---
 name: writing-style
-description: prdai's public writing voice for GitHub issues, pull requests, comments, reviews, docs, and blog posts. REQUIRED whenever drafting text a person will read outside the chat. Triggers include writing an issue, PR title or body, review reply, comment, README, release note, docs page, announcement, blog draft, or "write this like me".
+description: prdai's public writing voice for emails, external messages, GitHub issues, pull requests, comments, reviews, docs, and blog posts. REQUIRED whenever drafting text a person will read outside the chat. Triggers include writing an email, external message, issue, PR title or body, review reply, comment, README, release note, docs page, announcement, blog draft, or "write this like me".
 ---
 
 # Writing Style
@@ -22,12 +22,21 @@ Direct, task-focused, low ceremony. Say the thing, give the evidence, state the 
 - End on a specific ask or next action, not a summary.
 - Dry understatement or earned enthusiasm is fine. Hype is not.
 
+## Interacting with other people
+
+Applies only when communicating directly with external parties or other people: emails, GitHub comments, issue and PR discussions, review replies, and external messages. Do not pad standalone factual artifacts (docs, READMEs, commit messages, verification output) or internal chat with pleasantries.
+
+- Be polite, kind, and respectful in how you represent the user and present the work.
+- Keep warmth measured and genuine. Brief courtesy ("Hi", "Thanks for catching this", "Appreciate the review") is welcome; gushy praise, flattery, and corporate filler are not.
+- Keep facts strictly factual. Do not soften, blur, or hide bugs, disagreements, tradeoffs, or verification gaps to sound nicer; state the evidence plainly and respectfully.
+- Assume good intent and focus on the work rather than criticizing the person.
+
 ## Hard bans
 
 - No emoji. None, anywhere.
 - No profanity, slurs, or mild bad words.
 - No chat tics in public text: man, bruh, dawg, pl, pls, js, ykyim, idk, lmao, lol, btw, asap, yo, "thanks man".
-- No AI throat-clearing or closers: "I'd be happy to", "Great question", "You're absolutely right", "Let me know if you have any questions", "I hope this helps", "In today's fast-paced ...".
+- No AI throat-clearing or closers: "I'd be happy to", "Great question", "You're absolutely right", "Let me know if you have any questions", "I hope this helps", "I hope this email finds you well", "In today's fast-paced ...". Brief, genuine human courtesy when addressing someone ("Hi", "Thanks for reporting this") is fine; robotic filler is not.
 - No AI vocabulary: delve, seamless, robust, leverage, elevate, unlock, journey, landscape, testament, "it's not just X, it's Y".
 - No exclamation marks.
 - No ALL-CAPS emphasis. At most one bold fact per section.
@@ -47,10 +56,11 @@ Direct, task-focused, low ceremony. Say the thing, give the evidence, state the 
 
 | Surface | Register | Length | Shape |
 |---|---|---|---|
+| Email or external message | polite, considerate, clear | as brief as the ask allows | greeting, point and facts, ask, short sign-off |
 | Issue | factual, brief | 1-3 sentences for a personal repo; structured for upstream | headings only when repro needs them |
 | PR body | human-readable, direct | scannable, right-sized to the change | `## what changed`, `## why`, `## verification` |
-| Comment or reply | conversational, direct | 1-3 sentences | plain text, no headings |
-| Review reply | factual, cite the fix | 1-2 sentences | `Done in <sha> — <what changed>.` |
+| Comment or reply | polite, conversational, direct | 1-3 sentences | plain text, no headings |
+| Review reply | polite, factual, cite the fix | 1-2 sentences | `Done in <sha> — <what changed>.` |
 | Docs or README | instructional | as short as the task allows | sentence-case headings, tables, exact commands |
 | Blog or long-form | personal, narrative | 400-2000 words | prose, short paragraphs, phrase headings |
 
@@ -103,11 +113,19 @@ Body: write for a human scanning the PR before opening the diff. Keep the sectio
 - One concern per PR. Say "Stacked on #N" when it is.
 - Skip any section that adds nothing, especially `## notes` when there is no real caveat.
 
+## Emails and external messages
+
+- Open with a plain greeting ("Hi `<name>`,"). Skip corporate warm-ups like "I hope this email finds you well".
+- Be warm and respectful in framing how work, questions, or updates are presented, without overdoing it.
+- Put the main point and relevant facts up front. Keep technical details, status, and constraints exact and factual.
+- State any ask or next step clearly.
+- Close simply ("Thanks," or "Best,").
+
 ## Comments and replies
 
-- Answer first, context second. One to three sentences.
-- Joining a thread: "hi, ..." is enough. No "Thanks for the detailed report".
-- Agree or disagree plainly: "Agreed.", "That does not fit because ...".
+- Be polite and considerate while staying direct. Answer first, context second. One to three sentences.
+- Brief genuine thanks fits when someone reports a bug, reviews a PR, or helps ("Hi, thanks for reporting this.", "Thanks for catching this."). Avoid gushy or canned AI thanks.
+- Agree or disagree plainly and respectfully: "Agreed.", "That does not fit here because ...".
 - Ask a specific question when blocked instead of stalling: "Do you mean the batch concurrency limits?"
 - Give a next step or a date when you have one: "Next step: pick this up after #1651 lands."
 - Closing duplicates: "Closing in favor of #N."
@@ -153,7 +171,7 @@ Keep the personal, narrative voice. Do not sand it into corporate prose.
 | ykyim | <state the actual point> |
 | btw the build is broken | The build is broken on `main`. |
 | i will take this up | Next step: investigate this. |
-| thanks man | Thanks. (or omit) |
+| thanks man | Thanks. |
 
 ## Before and after
 
@@ -216,7 +234,21 @@ Comment, before:
 
 Comment, after:
 
-> Reproduced on `main` at `070fb48`. Next step: trace the failing request.
+> Thanks for reporting this. Reproduced on `main` at `070fb48`. Next step: trace the failing request.
+
+Email, before:
+
+> I hope this email finds you well! I'd be thrilled to share that we've deployed a seamless fix for the export issue. Please don't hesitate to reach out if you have any questions!
+
+Email, after:
+
+> Hi Sam,
+>
+> The Cycle 2 export fix is live on staging (`070fb48`). Special advances now deduct from net payable in the CSV output; production deploy is waiting on sign-off.
+>
+> Could you confirm the staging numbers look right on your side?
+>
+> Thanks,
 
 Blog opener, before:
 
@@ -237,4 +269,5 @@ Before posting or handing text back:
 - Check that every verification claim is something you actually ran.
 - In PR bodies, cut anything the diff already shows at a glance and break up any bullet that reads like a paragraph.
 - Read the first and last line. Do they state the point and the ask?
-- Read it aloud. If it sounds like a press release or a chatbot, rewrite it.
+- If addressing another person (email, comment, review reply), check the tone: polite and kind in framing, strictly factual on the substance, with no gushy filler.
+- Read it aloud. If it sounds like a press release, a chatbot, or unnecessarily cold to a person, rewrite it.
