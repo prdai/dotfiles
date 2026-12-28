@@ -35,12 +35,13 @@ bots or reviewers, and written explanations used before resolving or dismissing
 feedback. Do not add it to PR descriptions, commit messages, or text the user
 explicitly asked to post verbatim without attribution.
 
-Write the comment itself in a direct style:
+Write the comment itself in a polite, direct style:
 
+- Be kind and respectful to reviewers and external contributors without overdoing it; brief genuine appreciation ("Thanks for catching this.") is fine, while gushy or canned filler is not.
 - Lead with the conclusion.
 - Cite the relevant code, behavior, check, or reproduction.
-- Keep it concise and avoid filler, canned thanks, or status narration.
-- Distinguish verified facts from judgment.
+- Keep it concise and avoid filler or status narration.
+- Distinguish verified facts from judgment, and keep factual claims exact rather than softening them.
 
 Preview the final Markdown before posting so quoting and blank lines render as
 shown. After posting, verify that GitHub returned the comment or review URL.

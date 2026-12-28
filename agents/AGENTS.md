@@ -26,7 +26,7 @@ My personal coding patterns live in the `coding-style` skill (`agents/skills/cod
 
 ## Writing Style
 
-My public voice lives in the `writing-style` skill (`agents/skills/writing-style/SKILL.md` in this repo, symlinked to `~/.agents/skills/`). REQUIRED: load and follow it whenever drafting text a person reads outside the chat: issues, PR titles and bodies, comments, review replies, docs, READMEs, release notes, and blog posts. Highlights: direct and task-focused, no first-person phrasing unless requested, short sentences, evidence over adjectives, explicit asks, no emoji, no profanity, no chat tics, no AI throat-clearing. Chat with me stays casual; public text does not.
+My public voice lives in the `writing-style` skill (`agents/skills/writing-style/SKILL.md` in this repo, symlinked to `~/.agents/skills/`). REQUIRED: load and follow it whenever drafting text a person reads outside the chat: emails, external messages, issues, PR titles and bodies, comments, review replies, docs, READMEs, release notes, and blog posts. Highlights: direct and task-focused, polite and kind when interacting with other people without overdoing it, strictly factual on substance, no first-person phrasing unless requested, short sentences, evidence over adjectives, explicit asks, no emoji, no profanity, no chat tics, no AI throat-clearing. Apply interpersonal warmth only when interacting with external people; standalone factual docs and internal chat stay plain. Chat with me stays casual; public text does not.
 
 ## Branch and PR Workflow
 
@@ -64,7 +64,7 @@ A rebase is a merge of intent, not only of text. Git resolves lines; it does not
 
 ## Generated Text and Voice
 
-This covers all natural-language output that lands in the project: commit messages, PR titles and bodies, review replies, and docs.
+This covers all natural-language output that lands in the project or goes to external parties: commit messages, PR titles and bodies, GitHub comments, review replies, emails, external messages, and docs.
 
 - **IMPORTANT: No emoji anywhere in the project.** Hard no, in any generated text or code.
 - **PR titles use Conventional Commits** (`conventionalcommits.org`, v1.0.0):  `<type>(<scope>): <imperative description>`, e.g. `feat(opencode): add codex theme`.
@@ -79,7 +79,7 @@ This covers all natural-language output that lands in the project: commit messag
   - Be directly to the point, not artificially short: keep context a reviewer needs to judge the change, drop anything that reads like a changelog dump. Skip sections that add nothing.
 - **Commit messages are Conventional Commits too**, same title shape, single-line (no body) by default.
 - Keep it minimal and right-sized. State the details directly and stop.
-- **Follow the `writing-style` skill for all public prose.** It defines the voice, per-surface structure, and the hard bans (emoji, profanity, chat tics, AI phrasing). Generated text should read as written by the user, not by an AI.
+- **Follow the `writing-style` skill for all public prose.** It defines the voice, per-surface structure, and the hard bans (emoji, profanity, chat tics, AI phrasing). When interacting with external people (emails, GitHub comments, issue/PR threads, reviews), be polite, kind, and respectful in how things are represented without being overly effusive, and keep factual statements strictly factual. Keep that courtesy scoped to interpersonal interactions rather than padding standalone factual artifacts. Generated text should read as written by the user, not by an AI.
 - The agent does not post review replies.
 
 ## Disagreement and Evidence
