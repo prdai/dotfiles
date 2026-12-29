@@ -34,3 +34,7 @@ When dotfiles changes land on `main`, sync relevant devices using `agents/skills
 - Already-symlinked files (such as `agents/AGENTS.md` and existing tool configs) update from the pull alone. When adding a new skill under `agents/skills/`, adding a new config directory, or changing non-symlinked targets (such as `t3code` desktop entries), run the matching idempotent link/install commands from `README.md` or the directory's `README.md`.
 - Ask first before touching a peer whose `~/.dotfiles` is dirty, off `main`, or cannot fast-forward; overwriting non-symlink regular files; running `sudo`; restarting services; or applying unmerged changes.
 - Report every peer's status: synced, skipped (offline, OS mismatch, dirty, off `main`, no `~/.dotfiles`), or failed with the error.
+
+## Editing agent config
+
+Keep diffs to `agents/AGENTS.md` and `agents/skills/` minimal so loaded instructions do not waste context tokens; avoid duplicating rules across files.
