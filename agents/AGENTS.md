@@ -40,6 +40,7 @@ Work happens through normal feature branches and pull requests.
 - Commits on feature branches push automatically through the global `auto-push` git hook, so no separate `git push` is needed. Amends and rebases still need a manual push, and `main` never auto-pushes.
 - After every commit, if the branch has an open PR, update its title and body so they match what the PR now contains. Stale PR details are a bug, not a follow-up.
 - The agent never replies to reviewers or posts comments on the PR unless the user authorizes it for that task. When delegated, the full watch, triage, fix, CI, reply, and re-request loop lives in the `pr-review-loop` skill; review-reply wording lives in `coding-style`'s "Agent PR review loop" section.
+- When authorized to merge a PR, use squash and merge by default (for example `gh pr merge --squash` or the harness merge tool's squash option) unless the user explicitly asks for a merge commit or rebase. If a repository disallows squash merges, ask before falling back to another method.
 - Address review feedback by pushing fixes as new commits.
 
 ## Rebasing
@@ -58,7 +59,7 @@ A rebase is a merge of intent, not only of text. Git resolves lines; it does not
 - **Commit messages are single-line subjects by default: no description/body unless the user explicitly asks for one.**
 - **IMPORTANT: Never commit private credentials, secrets, tokens, or sensitive local machine details.** Redact or ask the user how to handle it if sensitive data shows up.
 - Do not commit unless the user asks.
-- Do not squash or rewrite history unless the user explicitly asks.
+- Do not squash or rewrite local branch history unless the user explicitly asks; this does not override the squash-and-merge default when merging PRs.
 - Do not stage or commit unrelated files.
 - **Agent attribution follows the `agent-commit-provenance` skill: which `Co-authored-by` each tool gets, plus session and log URL trailers.**
 
