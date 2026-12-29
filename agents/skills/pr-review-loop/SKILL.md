@@ -41,7 +41,6 @@ Run one PR review cycle until it is approved and merged, or until the user stops
 - Rerun only failed jobs, and only after the run is complete. Identify a flake by test name; do not call a failure flaky without the log.
 - Do not force-push a PR under review unless the user asks. Keep review fixes as new commits; rebase only when the user asks or the base requires it, then say so.
 - Do not merge, approve, or resolve other people's threads on the user's behalf. A green CI result is not merge authorization.
-- When explicitly authorized to merge, use squash and merge by default unless the user asks for another merge method; if the repository disallows squash merges, ask before falling back.
 - Do not commit unrelated files, secrets, or private machine details. Preserve other work in the checkout.
 - On a stacked PR, land the base first or rebase after it lands, and say which commit the rebase is based on.
 
