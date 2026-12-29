@@ -40,6 +40,7 @@ Work happens through normal feature branches and pull requests.
 - Commits on feature branches push automatically through the global `auto-push` git hook, so no separate `git push` is needed. Amends and rebases still need a manual push, and `main` never auto-pushes.
 - After every commit, if the branch has an open PR, update its title and body so they match what the PR now contains. Stale PR details are a bug, not a follow-up.
 - The agent never replies to reviewers or posts comments on the PR unless the user authorizes it for that task. When delegated, the full watch, triage, fix, CI, reply, and re-request loop lives in the `pr-review-loop` skill; review-reply wording lives in `coding-style`'s "Agent PR review loop" section.
+- When merging PRs, squash and merge by default unless explicitly told otherwise.
 - Address review feedback by pushing fixes as new commits.
 
 ## Rebasing
