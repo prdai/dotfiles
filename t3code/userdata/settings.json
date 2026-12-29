@@ -346,7 +346,7 @@
       "enabled": false,
       "transport": {
         "type": "http",
-        "url": "https://huggingface.co/mcp",
+        "url": "https://huggingface.co/mcp?login",
         "headers": []
       }
     },
