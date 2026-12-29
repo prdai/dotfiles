@@ -34,7 +34,7 @@
   "mcp": {
     "huggingface": {
       "type": "remote",
-      "url": "https://huggingface.co/mcp",
+      "url": "https://huggingface.co/mcp?login",
       "enabled": false,
       "oauth": {}
     },
