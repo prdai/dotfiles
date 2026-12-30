@@ -43,6 +43,7 @@ From a local checkout, run `npx skills add .` in the repo root.
 | [pr-review-loop](agents/skills/pr-review-loop/SKILL.md) | Follow pull request feedback and CI through review. |
 | [research](agents/skills/research/SKILL.md) | Route academic literature, GitHub research, novelty, and paper review workflows. |
 | [stop-slop](agents/skills/stop-slop/SKILL.md) | Remove formulaic language from prose. |
+| [swarm](agents/skills/swarm/SKILL.md) | Fan out parallel workers and return one consolidated report. |
 | [tailscale-remote](agents/skills/tailscale-remote/SKILL.md) | Offload commands and ephemeral workspaces to idle Tailscale peers over SSH. |
 | [writing-style](agents/skills/writing-style/SKILL.md) | Follow the writing style used in public project updates. |
 

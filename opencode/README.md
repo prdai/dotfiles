@@ -86,6 +86,7 @@ repo skills are not duplicated outside `agents/skills/`.
 | `diagnose-crash` | basecamp/omarchy (MIT, system) | diagnose a segfault or abort from a systemd-coredump core dump |
 | `figma` | figma/mcp-server-guide + openai/skills curated (Figma Developer Terms), patched locally | umbrella router for design-to-code, screens, design systems, diagrams, specs, and new files; playbooks live under `references/`; terms in `LICENSE.txt` |
 | `research` | lingzhi227/agent-research-skills (license unverified), adapted locally | umbrella router for deep research, literature search/review, GitHub research, novelty assessment, self-review, and paper revision; guides and scripts live under `references/` |
+| `swarm` | backnotprop/pstack (MIT), adapted locally | fan out N parallel workers for coverage, races, gauntlets, or exploration and return one consolidated report |
 
 the root [README](../README.md#skills) lists every skill, and
 [ATTRIBUTION.md](../agents/skills/ATTRIBUTION.md) covers adapted ones. they are vendored
