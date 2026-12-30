@@ -2,15 +2,16 @@
 
 Some skills in this directory adapt work from other repositories.
 
-## cursor/plugins
+## cursor/plugins and backnotprop/pstack
 
-Adapted from [cursor/plugins](https://github.com/cursor/plugins) `pstack`, which is MIT licensed.
+Adapted from [cursor/plugins](https://github.com/cursor/plugins) `pstack` and its upstream [backnotprop/pstack](https://github.com/backnotprop/pstack), which are MIT licensed.
 
 | Skill | Source |
 |---|---|
 | `arena` | https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md |
 | `no-comments` | https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md |
 | `stop-slop` (unslop rules) | https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md |
+| `swarm` | https://github.com/backnotprop/pstack/blob/main/skills/swarm/SKILL.md (commit `d164eec`; mirrored at `cursor/plugins/pstack/skills/swarm/SKILL.md`) |
 
 ## anthropics/skills
 

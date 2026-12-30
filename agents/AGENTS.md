@@ -166,10 +166,10 @@ How to spawn a subagent:
 
 ### Usage limits
 
-Before spawning subagents, reviews, councils, or arenas, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each provider pool by its tightest active window (`remainingPercent` where `resetsAt` has not passed; check separate pools when a provider splits them, and never copy emails or account ids):
+Before spawning subagents, reviews, councils, arenas, or swarms, run `t3 usage limits` (or `opencode-mystatus` in OpenCode; if unavailable, note it and use defaults). Judge each provider pool by its tightest active window (`remainingPercent` where `resetsAt` has not passed; check separate pools when a provider splits them, and never copy emails or account ids):
 
 - Skip exhausted pools (`0%`); avoid fan-outs, high effort, or expensive tiers on low-headroom pools (`<20%` not resetting soon), substituting another available model from a configured provider pool with headroom and stating the swap.
-- Stay within configured providers. For explicit user picks or project overrides (`Council:`, `Arena:`), report low or exhausted quota and reset time instead of silently substituting.
+- Stay within configured providers. For explicit user picks or project overrides (`Council:`, `Arena:`, `Swarm:`), report low or exhausted quota and reset time instead of silently substituting.
 
 ## Review Rounds
 
