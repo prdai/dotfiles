@@ -161,7 +161,8 @@ Claude is the main thread. Other model families run as subagents, and their outp
 How to spawn a subagent:
 
 - **In T3 Code**, use `delegate_task` with the provider (`codex`, `opencode`, `antigravity`, etc.) and model id chosen from `orchestrator_capabilities`. The child runs as a thread the user can watch.
-- **Elsewhere**, use the CLI in the background with a model id available in that harness. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m <model> --sandbox workspace-write "<brief>"`, `opencode run -m <model> "<brief>"`, or `gemini -m <model> --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
+- **Codex reasoning effort**: run `codex` models with `low` reasoning effort (`target.options: { reasoningEffort: "low" }` in `delegate_task`, `--effort low` in `codex exec`) unless explicitly asked otherwise.
+- **Elsewhere**, use the CLI in the background with a model id available in that harness. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m <model> --effort low --sandbox workspace-write "<brief>"`, `opencode run -m <model> "<brief>"`, or `gemini -m <model> --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
 - Claude subagents use the harness's native tool on the current flagship Claude model. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on a current Claude model instead. It counts as Claude output for review purposes.
 
 ### Usage limits

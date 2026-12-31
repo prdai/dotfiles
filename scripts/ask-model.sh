@@ -23,7 +23,7 @@ case "$model" in
     trap 'rm -f "$out"' EXIT
     # codex streams progress on stdout; keep it out of the answer but visible on stderr.
     codex exec --skip-git-repo-check --sandbox read-only --ephemeral \
-      -m "$model" -o "$out" - <<<"$prompt" >&2
+      -m "$model" --effort low -o "$out" - <<<"$prompt" >&2
     cat "$out"
     echo
     ;;
