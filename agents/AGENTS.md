@@ -13,6 +13,7 @@ Project-specific context (domain, architecture, requirements) lives in the proje
 - **IMPORTANT: Follow the user's requested scope exactly. Do not defy explicit user instructions.** If the user says not to edit, commit, push, delete, refactor, or implement something, do not do it.
 - Do not expand the task into broad implementation work unless the user asks for that broader scope.
 - Preserve existing work unless the user explicitly asks for destructive cleanup.
+- Clean up after yourself before handing work back: once no longer needed, remove downloads, temporary files, scratch scripts, and other artifacts you introduced unless the user asked to keep them or the final result depends on them.
 - Prefer small, reviewable changes over large rewrites.
 - Communicate what you are doing before making edits.
 - Explain why actions are taken, not only what changed. Connect each meaningful change to the reason it was needed and the effect it has on the project.
