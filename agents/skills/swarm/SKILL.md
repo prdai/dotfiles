@@ -23,14 +23,16 @@ Open a todolist with one entry per phase before launching anything:
 2. Choose the shape: partition into slices, race N workers on identical briefs,
    or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or
    `best-of` before spawning.
-3. Pick the worker model(s).
+3. Pick each worker's model and reasoning effort.
    - Call `orchestrator_capabilities` once per thread before the first
      `delegate_task`, then check provider usage limits per `AGENTS.md` ->
      "Usage limits" (`t3 usage limits`, or `opencode-mystatus` outside T3 Code)
      before choosing models, worker count, and reasoning effort.
-   - Choose workers from configured providers in `AGENTS.md` -> "Models and
-     Routing" (never hardcode model names). Omit `model` to inherit the parent
-     model when workers stay on the parent provider.
+   - Choose model tier and reasoning effort per slice or arm from configured
+     providers in `AGENTS.md` -> "Models and Routing" (never hardcode model
+     names). Match each worker to its specific task instead of inheriting a
+     heavy parent model across routine slices; omit `model` only when the parent
+     model and effort fit that slice.
    - If a preferred provider pool is exhausted (`0%` remaining) or low on
      headroom (`<20%` on an active window not resetting soon), avoid fanning out
      multiple workers or high reasoning effort on it; swap to another available
@@ -83,7 +85,7 @@ before reporting. Do not paste raw worker dumps.
 
 Return one consolidated in-chat report with:
 
-- result table (slice or arm, status, key evidence)
+- result table (slice or arm, model/effort, status, key evidence)
 - issue one-liners
 - gaps or dropouts
 - race rule when used

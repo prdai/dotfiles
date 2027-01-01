@@ -24,10 +24,10 @@ lookups, brainstorming without stakes, or anything cheap to reverse.
 
 The agent proposes, the user confirms. Check provider usage limits first
 (`AGENTS.md` → "Usage limits"), then state which criterion matched, the proposed
-voices with any quota-driven substitutions (or that limits could not be checked),
-and the cost (four voices, two rounds, eight model calls), then wait for an
-explicit yes. Manual triggers: "council", "council this", "run the council",
-"critical check", "pressure-test this".
+voices (model, effort, brief task fit) with any quota-driven substitutions (or
+that limits could not be checked), and the cost (four voices, two rounds, eight
+model calls), then wait for an explicit yes. Manual triggers: "council",
+"council this", "run the council", "critical check", "pressure-test this".
 
 ## Before a review round
 
@@ -41,14 +41,16 @@ implementation and explore new ideas, skip fixes to code being replaced.
 Discover available providers and models at runtime (`orchestrator_capabilities`
 in T3 Code, or installed CLI catalogs such as `opencode models` outside T3
 Code) and pick four voices from distinct model families across the configured
-providers in `AGENTS.md` → "Models and Routing". Balance strong reasoning
-models with a fast/cheap voice where quota or cost warrants it.
+providers in `AGENTS.md` → "Models and Routing". Tailor each voice's model tier
+and reasoning effort to the specific decision or review (domain fit, stakes,
+context size, and quota; Round 2 can use lighter effort when critiques are
+straightforward).
 
-In T3 Code, voices run via read-only `delegate_task` on the chosen providers
-and models (or through `~/.dotfiles/scripts/ask-model.sh <model>` for CLI-backed
-voices). Outside T3 Code, every voice runs through
-`~/.dotfiles/scripts/ask-model.sh <model>`, which routes by model id prefix to
-Claude Code, Codex, Gemini CLI, or opencode in read-only mode.
+In T3 Code, voices run via read-only `delegate_task` on the chosen providers,
+models, and effort options (or through `~/.dotfiles/scripts/ask-model.sh <model> [effort]`
+for CLI-backed voices). Outside T3 Code, every voice runs through
+`~/.dotfiles/scripts/ask-model.sh <model> [effort]`, which routes by model id
+prefix to Claude Code, Codex, Gemini CLI, or opencode in read-only mode.
 
 Any voice from the same family as the chair runs in a fresh session with no
 chair context, but still shares the chair's training. Keep that in mind when it
@@ -120,10 +122,10 @@ Run all four in parallel, one background job each:
 mkdir -p /tmp/council
 brief=/tmp/council/brief.md
 ask=~/.dotfiles/scripts/ask-model.sh
-"$ask" "$VOICE_1" < "$brief" > /tmp/council/voice-1.md 2> /tmp/council/voice-1.err &
-"$ask" "$VOICE_2" < "$brief" > /tmp/council/voice-2.md 2> /tmp/council/voice-2.err &
-"$ask" "$VOICE_3" < "$brief" > /tmp/council/voice-3.md 2> /tmp/council/voice-3.err &
-"$ask" "$VOICE_4" < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
+"$ask" "$VOICE_1" "${EFFORT_1:-}" < "$brief" > /tmp/council/voice-1.md 2> /tmp/council/voice-1.err &
+"$ask" "$VOICE_2" "${EFFORT_2:-}" < "$brief" > /tmp/council/voice-2.md 2> /tmp/council/voice-2.err &
+"$ask" "$VOICE_3" "${EFFORT_3:-}" < "$brief" > /tmp/council/voice-3.md 2> /tmp/council/voice-3.err &
+"$ask" "$VOICE_4" "${EFFORT_4:-}" < "$brief" > /tmp/council/voice-4.md 2> /tmp/council/voice-4.err &
 wait
 ```
 

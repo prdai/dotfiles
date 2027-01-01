@@ -19,16 +19,16 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric: 3-6 concrete, gradeable criteria for success on this task.
    The rubric is your picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners.
+3. Pick the runners and their reasoning effort.
    - Call `orchestrator_capabilities` once per thread before the first
      `delegate_task`, then check provider usage limits per `AGENTS.md` →
      "Usage limits" (`t3 usage limits`) before choosing models, counts, and
      reasoning effort.
-   - Default trio: pick three capable models across distinct configured
-     providers from the live `orchestrator_capabilities` catalog (one candidate
-     per provider, matched to the task per `AGENTS.md` → "Models and Routing").
-     Runners come only from configured providers in `AGENTS.md` → "Models and
-     Routing".
+   - Default trio: pick three models across distinct configured providers from
+     the live `orchestrator_capabilities` catalog (one candidate per provider),
+     tailoring each runner's model tier and reasoning effort to the specific
+     artifact per `AGENTS.md` → "Models and Routing". Runners come only from
+     configured providers in `AGENTS.md` → "Models and Routing".
    - If a preferred provider pool is exhausted (`0%` remaining) or low on
      headroom (`<20%` on an active window not resetting soon), swap that slot to
      another currently-available model on a configured provider pool with
@@ -43,7 +43,8 @@ Every candidate gets the same prompt, so the prompt is the contract.
    - Spawn more runners when the arena covers multiple design directions. Use the
      same model N times when the work is generation-bound rather than
      judgment-sensitive.
-   - Set reasoning level and speed per runner to fit the job and remaining quota.
+   - Match reasoning effort and speed per runner to artifact difficulty and
+     remaining quota rather than defaulting every runner to max effort.
 4. Give each candidate its own output location. Use `isolation: "worktree"` on
    `delegate_task` so candidates cannot see or clobber each other's edits. If
    worktrees are unavailable, use `/tmp/arena-<slug>/candidate-<n>/`.
@@ -65,13 +66,14 @@ dropout.
 
 ## Phase C: Cross-judge
 
-After all candidates complete, spawn one read-only judge. Pick a strong
-reasoning model from the live catalog on a configured provider other than the
-one running this agent, choosing a provider pool with headroom from the Phase A
-usage check (or a fresh `t3 usage limits` check) and stepping down or switching
+After all candidates complete, spawn one read-only judge from the live catalog
+on a configured provider other than the one running this agent, matching its
+model and reasoning effort to the rubric's difficulty and modality per
+`AGENTS.md` → "Models and Routing". Pick a provider pool with headroom from the
+Phase A usage check (or a fresh `t3 usage limits` check) and step down or switch
 to another non-parent provider if the first choice's pool is tight or exhausted.
 
-Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model>`
+Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model> [effort]`
 using a model available in that provider's CLI.
 
 If the parent's provider cannot be determined, try configured providers in
@@ -139,7 +141,7 @@ One synthesized artifact, plus a short synthesis note alongside it:
 - each graft with its source candidate
 - what was rejected and why
 - convergence or dropouts
-- any quota-driven runner or judge swaps (or that usage limits could not be checked)
+- runners and judge used (model and effort), plus any quota-driven swaps (or that usage limits could not be checked)
 - the verification result
 
 Origin: adapted from cursor/plugins pstack arena for this repo's providers and
