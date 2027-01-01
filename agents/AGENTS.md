@@ -141,7 +141,7 @@ The orchestrator (the main thread) owns the context and the plan. Its main job i
 - **Write self-contained briefs.** Exact scope, repository and paths, constraints, verification step, and report format. A child has none of your context.
 - **Reconcile at the end.** Account for every dispatched change: done, blocked, or dropped with a stated reason. Silently forgetting the last task is a failure.
 - **Review every reply yourself.** Read each child's output, cross-check it against the source, and only then report. Do not relay unreviewed work. A child that hits a real decision returns options instead of guessing.
-- **Route by task type.** Check provider usage limits first, then pick the subagent model from "Models and Routing" below. Give the cheapest model with headroom that can do the task the job.
+- **Route by task type.** Check provider usage limits first, then pick both the subagent model and its reasoning effort for the specific task from "Models and Routing" below. Give the cheapest model and lowest effort with headroom that fits the job.
 
 ## Models and Routing
 
@@ -150,20 +150,20 @@ Claude is the main thread. Other model families run as subagents, and their outp
 - **In T3 Code**, call `orchestrator_capabilities` once per thread before the first `delegate_task` to read the live provider and model catalog, alongside `t3 usage limits`.
 - **Elsewhere**, inspect the models available in the installed harness or CLI (for example `opencode models` or the harness's configured catalog/default) before picking a model id.
 
-| Job | Preferred provider / account | Model choice from live catalog |
-|---|---|---|
-| Main thread, Claude subagents, and reviews of other families | Claude subscription (fallback: Antigravity when rate-limited) | Flagship current Claude model |
-| Long context and multimodal: whole-repo reads, long docs, screenshots, video | Antigravity (Google AI) | Current long-context / multimodal model |
-| Code: well-specified implementation, refactors, tests | ChatGPT Pro (`codex`) | Standard current coding model |
-| Hard code: design-heavy changes, tricky debugging | ChatGPT Pro (`codex`) | Higher-tier coding/reasoning model, only when the standard tier falls short or the task warrants higher quota cost |
-| Research: docs, library behavior, multi-source synthesis | OpenCode Go (`opencode`) | Strongest current research/reasoning model |
-| Cheap lookups: scouting, grep-and-summarize, classification, titles | OpenCode Go (`opencode`), or a fast tier on any provider with headroom | Cheapest, fastest current model |
+| Job | Preferred provider / account | Model choice from live catalog | Reasoning effort |
+|---|---|---|---|
+| Main thread, Claude subagents, and reviews of other families | Claude subscription (fallback: Antigravity when rate-limited) | Flagship current Claude model | `medium` default; `low` for routine checks, `high` for subtle architecture or security reviews |
+| Long context and multimodal: whole-repo reads, long docs, screenshots, video | Antigravity (Google AI) | Current long-context / multimodal model | `low` for extraction or summarization; `medium` to `high` for deep cross-file or visual analysis |
+| Code: well-specified implementation, refactors, tests | ChatGPT Pro (`codex`) | Standard current coding model | `low` default |
+| Hard code: design-heavy changes, tricky debugging | ChatGPT Pro (`codex`) | Higher-tier coding/reasoning model, only when the standard tier falls short or the task warrants higher quota cost | `medium` to `high` when the task warrants it and quota has headroom |
+| Research: docs, library behavior, multi-source synthesis | OpenCode Go (`opencode`) | Strongest current research/reasoning model | `medium` to `high` for synthesis; `low` for targeted lookups |
+| Cheap lookups: scouting, grep-and-summarize, classification, titles | OpenCode Go (`opencode`), or a fast tier on any provider with headroom | Cheapest, fastest current model | `low` (or `none` where supported) |
 
 How to spawn a subagent:
 
-- **In T3 Code**, use `delegate_task` with the provider (`codex`, `opencode`, `antigravity`, etc.) and model id chosen from `orchestrator_capabilities`. The child runs as a thread the user can watch.
-- **Codex reasoning effort**: run `codex` models with `low` reasoning effort (`target.options: { reasoningEffort: "low" }` in `delegate_task`, `--effort low` in `codex exec`) unless explicitly asked otherwise.
-- **Elsewhere**, use the CLI in the background with a model id available in that harness. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> < brief.md`. For work that edits files, run `codex exec -m <model> --effort low --sandbox workspace-write "<brief>"`, `opencode run -m <model> "<brief>"`, or `gemini -m <model> --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
+- **In T3 Code**, use `delegate_task` with the provider (`codex`, `opencode`, `antigravity`, etc.), model id, and reasoning-effort option chosen from `orchestrator_capabilities` (each provider exposes its own option key and allowed values, such as `reasoningEffort`, `effort`, `thought_level`, or `variant`). The child runs as a thread the user can watch.
+- **Reasoning effort**: match effort to the specific task and remaining quota rather than inheriting the parent's setting or using a fixed default. Keep `codex` models at `low` by default (`target.options: { reasoningEffort: "low" }` in `delegate_task`, `--effort low` in `codex exec`); raise only when task difficulty warrants the extra quota and the pool has headroom.
+- **Elsewhere**, use the CLI in the background with a model id available in that harness. For read-only questions and reviews, run `~/.dotfiles/scripts/ask-model.sh <model> [effort] < brief.md`. For work that edits files, run `codex exec -m <model> --effort <level> --sandbox workspace-write "<brief>"` (default `low`), `opencode run -m <model>[#<variant>] "<brief>"`, or `gemini -m <model> --approval-mode auto_edit -p "<brief>"`. Never run these synchronously on the main thread.
 - Claude subagents use the harness's native tool on the current flagship Claude model. When the Claude subscription is rate-limited in T3 Code, use `delegate_task` with the `antigravity` provider on a current Claude model instead. It counts as Claude output for review purposes.
 
 ### Usage limits
