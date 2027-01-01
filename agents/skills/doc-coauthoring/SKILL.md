@@ -91,10 +91,9 @@ Predict 5-10 questions a reader would ask while trying to use the doc.
 
 With subagents available, run the testing yourself: give each subagent only the
 document and one question, then summarize what the reader got right and wrong.
-Route reader-test subagents by document complexity per `AGENTS.md` → "Models
-and Routing" (fast/cheap model at `low` effort for standard docs; stronger
-reasoning only for dense specs or protocols). Add a pass for ambiguity, unstated
-assumptions, and internal contradictions.
+Match subagent model and reasoning effort to doc complexity per `AGENTS.md` →
+"Models and Routing". Add a pass for ambiguity, unstated assumptions, and
+internal contradictions.
 
 Without subagents, hand the user the questions and have them paste the doc into a
 fresh chat session, then ask that session the same questions plus the three

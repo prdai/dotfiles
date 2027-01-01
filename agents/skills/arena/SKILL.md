@@ -19,30 +19,21 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric: 3-6 concrete, gradeable criteria for success on this task.
    The rubric is your picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners and their reasoning effort for the specific artifact.
+3. Pick the runners and their reasoning effort.
    - Call `orchestrator_capabilities` once per thread before the first
      `delegate_task`, then check provider usage limits per `AGENTS.md` →
      "Usage limits" (`t3 usage limits`) before choosing models, counts, and
      reasoning effort.
    - Default trio: pick three models across distinct configured providers from
      the live `orchestrator_capabilities` catalog (one candidate per provider),
-     tailoring each provider's model tier and live effort option
-     (`reasoningEffort`, `effort`, `thought_level`, `variant`) to the artifact
-     per `AGENTS.md` → "Models and Routing": coding models for implementations
-     or refactors, long-context/multimodal models for UI/visual or repo-wide
-     artifacts, and strong reasoning/writing models for architecture, specs, or
-     complex algorithms. Runners come only from configured providers in
-     `AGENTS.md` → "Models and Routing".
-   - Match reasoning effort and speed per runner to artifact difficulty and
-     quota: `medium` to `high` for subtle architecture, concurrency, or
-     correctness tradeoffs; `low` to `medium` for generation-bound variants, UI
-     explorations, or straightforward prototypes. Do not default every runner to
-     max effort or the heaviest tier when the task does not need it.
+     tailoring each runner's model tier and reasoning effort to the specific
+     artifact per `AGENTS.md` → "Models and Routing". Runners come only from
+     configured providers in `AGENTS.md` → "Models and Routing".
    - If a preferred provider pool is exhausted (`0%` remaining) or low on
-     headroom (`<20%` on an active window not resetting soon), step down effort
-     or swap that slot to another currently-available model on a configured
-     provider pool with headroom. Do not fan out multiple copies or high
-     reasoning effort on a low-headroom provider.
+     headroom (`<20%` on an active window not resetting soon), swap that slot to
+     another currently-available model on a configured provider pool with
+     headroom. Do not fan out multiple copies or high reasoning effort on a
+     low-headroom provider.
    - A project overrides the trio in its `AGENTS.md` with
      `Arena: providerInstanceId:model:option=value, ...`. Use the override when it
      is in context.
@@ -52,6 +43,8 @@ Every candidate gets the same prompt, so the prompt is the contract.
    - Spawn more runners when the arena covers multiple design directions. Use the
      same model N times when the work is generation-bound rather than
      judgment-sensitive.
+   - Match reasoning effort and speed per runner to artifact difficulty and
+     remaining quota rather than defaulting every runner to max effort.
 4. Give each candidate its own output location. Use `isolation: "worktree"` on
    `delegate_task` so candidates cannot see or clobber each other's edits. If
    worktrees are unavailable, use `/tmp/arena-<slug>/candidate-<n>/`.
@@ -73,18 +66,15 @@ dropout.
 
 ## Phase C: Cross-judge
 
-After all candidates complete, spawn one read-only judge on a configured
-provider other than the one running this agent. Match the judge's model and
-reasoning effort to the rubric (higher reasoning for subtle correctness,
-architecture, or security criteria; long-context/multimodal for large diffs,
-long docs, or visual artifacts; lighter effort for straightforward rubrics),
-choosing a provider pool with headroom from the Phase A usage check (or a fresh
-`t3 usage limits` check) and stepping down or switching to another non-parent
-provider if the first choice's pool is tight or exhausted.
+After all candidates complete, spawn one read-only judge from the live catalog
+on a configured provider other than the one running this agent, matching its
+model and reasoning effort to the rubric's difficulty and modality per
+`AGENTS.md` → "Models and Routing". Pick a provider pool with headroom from the
+Phase A usage check (or a fresh `t3 usage limits` check) and step down or switch
+to another non-parent provider if the first choice's pool is tight or exhausted.
 
-Outside T3 Code, run the judge with
-`~/.dotfiles/scripts/ask-model.sh <model> [effort]` using a model available in
-that provider's CLI.
+Outside T3 Code, run the judge with `~/.dotfiles/scripts/ask-model.sh <model> [effort]`
+using a model available in that provider's CLI.
 
 If the parent's provider cannot be determined, try configured providers in
 catalog order and say the vendor check did not run. If every candidate judge

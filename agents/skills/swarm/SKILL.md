@@ -23,35 +23,27 @@ Open a todolist with one entry per phase before launching anything:
 2. Choose the shape: partition into slices, race N workers on identical briefs,
    or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or
    `best-of` before spawning.
-3. Pick each worker's model and reasoning effort for its specific task.
+3. Pick each worker's model and reasoning effort.
    - Call `orchestrator_capabilities` once per thread before the first
      `delegate_task`, then check provider usage limits per `AGENTS.md` ->
      "Usage limits" (`t3 usage limits`, or `opencode-mystatus` outside T3 Code)
      before choosing models, worker count, and reasoning effort.
-   - Choose models and effort from configured providers in `AGENTS.md` ->
-     "Models and Routing" (never hardcode model names) using each model's live
-     effort option (`reasoningEffort`, `effort`, `thought_level`, `variant`).
-   - Match model tier and reasoning effort to each slice or role rather than
-     inheriting one heavy model across the whole fan-out: fast/cheap models at
-     `low` effort for scouting, search, classification, or mechanical sweeps;
-     coding models at `low` (default) to `medium` effort for well-specified
-     code/test slices; stronger reasoning models at `medium` to `high` effort
-     only for hard debugging, security audits, or design-heavy slices;
-     long-context/multimodal models for repo-wide reads or visual checks. Omit
-     `model` to inherit the parent only when the parent model and effort
-     genuinely fit that slice.
+   - Choose model tier and reasoning effort per slice or arm from configured
+     providers in `AGENTS.md` -> "Models and Routing" (never hardcode model
+     names). Match each worker to its specific task instead of inheriting a
+     heavy parent model across routine slices; omit `model` only when the parent
+     model and effort fit that slice.
    - If a preferred provider pool is exhausted (`0%` remaining) or low on
      headroom (`<20%` on an active window not resetting soon), avoid fanning out
-     multiple workers or high reasoning effort on it; step down effort or swap
-     to another available model on a configured provider pool with headroom and
-     note the swap.
+     multiple workers or high reasoning effort on it; swap to another available
+     model on a configured provider pool with headroom and note the swap.
    - A project overrides worker selection in its `AGENTS.md` with
      `Swarm: providerInstanceId:model:option=value, ...`. Use the override when
      it is in context. If a user-named or overridden model is unavailable,
      exhausted, or critically low on quota, report the remaining percentage and
      reset time instead of substituting silently.
-   - For a model race, name each arm's model and reasoning effort up front so
-     every contender fits the task and remaining quota.
+   - For a model race, name each arm's model up front. Match each worker's
+     reasoning level to the job and remaining quota.
 4. Give each writing worker its own writable location (`isolation: "worktree"`
    on `delegate_task`, or a dedicated path such as `/tmp/swarm-<slug>/worker-<n>/`
    when worktrees are unavailable). When workers verify or measure commits, each

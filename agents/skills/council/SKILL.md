@@ -24,11 +24,10 @@ lookups, brainstorming without stakes, or anything cheap to reverse.
 
 The agent proposes, the user confirms. Check provider usage limits first
 (`AGENTS.md` → "Usage limits"), then state which criterion matched, the proposed
-voices with each voice's reasoning effort and brief task-fit rationale plus any
-quota-driven substitutions (or that limits could not be checked), and the cost
-(four voices, two rounds, eight model calls), then wait for an explicit yes.
-Manual triggers: "council", "council this", "run the council", "critical check",
-"pressure-test this".
+voices (model, effort, brief task fit) with any quota-driven substitutions (or
+that limits could not be checked), and the cost (four voices, two rounds, eight
+model calls), then wait for an explicit yes. Manual triggers: "council",
+"council this", "run the council", "critical check", "pressure-test this".
 
 ## Before a review round
 
@@ -39,29 +38,17 @@ implementation and explore new ideas, skip fixes to code being replaced.
 
 ## Voices
 
-Discover available providers, models, and effort options at runtime
-(`orchestrator_capabilities` in T3 Code, or installed CLI catalogs such as
-`opencode models` outside T3 Code) and pick four voices from distinct model
-families across the configured providers in `AGENTS.md` → "Models and Routing".
+Discover available providers and models at runtime (`orchestrator_capabilities`
+in T3 Code, or installed CLI catalogs such as `opencode models` outside T3
+Code) and pick four voices from distinct model families across the configured
+providers in `AGENTS.md` → "Models and Routing". Tailor each voice's model tier
+and reasoning effort to the specific decision or review (domain fit, stakes,
+context size, and quota; Round 2 can use lighter effort when critiques are
+straightforward).
 
-Tailor both the model tier and reasoning effort of each voice to the specific
-decision or review at hand rather than using a fixed lineup:
-
-- Match model strengths to the task: coding/systems models for code, infra, or
-  migration reviews; long-context/multimodal models for repo-wide diffs, long
-  specs, or visual/UI checks; strong research/reasoning models for architecture,
-  API contracts, or policy tradeoffs.
-- Set each voice's reasoning effort via its live catalog option
-  (`reasoningEffort`, `effort`, `thought_level`, `variant`) or CLI effort arg:
-  use higher effort (`medium` to `high`) for subtle, adversarial, or
-  irreversible decisions, and lighter effort (`low` to `medium`) for bounded
-  reviews, sanity-check voices, or tight quota. Round 2 peer review can use
-  lighter effort than Round 1 when critiques are straightforward.
-
-In T3 Code, voices run via read-only `delegate_task` with the chosen provider,
-model, and effort `target.options` (or through
-`~/.dotfiles/scripts/ask-model.sh <model> [effort]` for CLI-backed voices).
-Outside T3 Code, every voice runs through
+In T3 Code, voices run via read-only `delegate_task` on the chosen providers,
+models, and effort options (or through `~/.dotfiles/scripts/ask-model.sh <model> [effort]`
+for CLI-backed voices). Outside T3 Code, every voice runs through
 `~/.dotfiles/scripts/ask-model.sh <model> [effort]`, which routes by model id
 prefix to Claude Code, Codex, Gemini CLI, or opencode in read-only mode.
 
